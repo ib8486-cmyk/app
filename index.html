@@ -5,96 +5,134 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>مدرس اللغة العربية إحسان قسّام</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f4c5c;
-      --primary-light: #1b6b80;
-      --accent: #d97706;
-      --bg: #f4f6f8;
+      --primary: #0c3b47;
+      --primary-light: #16596b;
+      --gold: #c59b27;
+      --gold-light: #fef3c7;
+      --bg: #f6f4ef;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
-      --success: #16a34a;
+      --success: #15803d;
       --danger: #dc2626;
-      --border: #e2e8f0;
+      --border: #e5e0d5;
     }
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 85px; }
+    body {
+      margin: 0; background-color: var(--bg); color: var(--text); padding-bottom: 85px;
+      background-image: radial-gradient(#d6cfc2 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+    }
     .hidden { display: none !important; }
-    
+    .amiri { font-family: 'Amiri', serif; letter-spacing: 0; }
+
+    /* Decorative Arabic Calligraphy Watermark */
+    .arabic-pattern-bg {
+      position: relative; overflow: hidden;
+    }
+    .arabic-pattern-bg::before {
+      content: "ض  ق  ن  ع  ب  ل  ا  ء  ي  م";
+      position: absolute; top: -8px; left: -10px; right: -10px;
+      font-family: 'Amiri', serif; font-size: 38px; font-weight: 700;
+      color: rgba(255, 255, 255, 0.06); white-space: nowrap; pointer-events: none;
+      letter-spacing: 14px;
+    }
+
     /* Header */
     .header {
       background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: white; padding: 16px; position: sticky; top: 0; z-index: 50;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: space-between;
+      color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 3px 12px rgba(12, 59, 71, 0.22); border-bottom: 3px solid var(--gold);
+      display: flex; align-items: center; justify-content: space-between;
     }
-    .profile-box { display: flex; align-items: center; gap: 12px; }
+    .profile-box { display: flex; align-items: center; gap: 12px; position: relative; z-index: 2; }
     .avatar {
       width: 50px; height: 50px; border-radius: 50%; object-fit: cover;
-      border: 2px solid #fbbf24; background: #fff; display: flex; align-items: center; justify-content: center;
-      color: var(--primary); font-weight: 800; font-size: 20px; overflow: hidden;
+      border: 2px solid var(--gold); background: #fff; display: flex; align-items: center; justify-content: center;
+      color: var(--primary); font-family: 'Amiri', serif; font-weight: 700; font-size: 24px; overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
     }
-    .header-title h1 { margin: 0; font-size: 16px; font-weight: 800; }
-    .header-title p { margin: 2px 0 0; font-size: 12px; opacity: 0.9; }
+    .header-title h1 { margin: 0; font-family: 'Amiri', serif; font-size: 20px; font-weight: 700; color: #fff; }
+    .header-title p { margin: 1px 0 0; font-size: 11px; color: #fde68a; font-weight: 600; }
     .sync-btn {
-      background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 12px;
-      border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(253, 230, 138, 0.4); color: white;
+      padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; position: relative; z-index: 2;
     }
 
     /* Container & Cards */
     .container { max-width: 600px; margin: 0 auto; padding: 14px; }
     .card {
-      background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04); border: 1px solid var(--border);
+      background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04); border: 1px solid var(--border);
     }
-    .card-title { font-size: 15px; font-weight: 800; color: var(--primary); margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
+    .card-title { font-size: 15px; font-weight: 800; color: var(--primary); margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
     /* Inputs & Buttons */
     label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--text); }
     input, select, textarea {
-      width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
       font-size: 14px; margin-bottom: 12px; background: #fff; outline: none;
     }
-    input:focus, select:focus { border-color: var(--primary); }
+    input[type="checkbox"] { width: 19px; height: 19px; margin: 0; accent-color: var(--danger); cursor: pointer; }
+    input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(12,59,71,0.1); }
     .btn {
-      width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 14px;
-      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 11px; border: none; border-radius: 10px; font-size: 14px;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      text-decoration: none; transition: 0.15s;
     }
+    .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); color: white; }
+    .btn-gold { background: linear-gradient(135deg, #b45309, var(--gold)); color: white; }
     .btn-success { background: var(--success); color: white; }
-    .btn-accent { background: var(--accent); color: white; }
     .btn-danger { background: var(--danger); color: white; }
-    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+    .btn-outline { background: #fff; border: 1px solid var(--primary); color: var(--primary); }
     .btn-sm { padding: 6px 10px; font-size: 12px; width: auto; border-radius: 8px; }
 
     /* Badges & Filters */
-    .tabs-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
     .pill {
-      padding: 7px 14px; border-radius: 20px; background: #e2e8f0; color: var(--text);
-      font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; border: none;
+      padding: 6px 12px; border-radius: 20px; background: #e7e2d8; color: var(--text);
+      font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; border: none;
     }
     .pill.active { background: var(--primary); color: white; }
-    .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap; }
     .badge-paid { background: #dcfce7; color: #166534; }
     .badge-unpaid { background: #fee2e2; color: #991b1b; }
-    .badge-inactive { background: #f1f5f9; color: #475569; }
+    .badge-branch { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
 
-    /* Student Item */
+    /* Student Item & Dynamic Name Colors */
     .student-item {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px;
-      background: #fff; position: relative;
+      border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px;
+      background: #fff; position: relative; transition: 0.2s;
     }
-    .student-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-    .student-name { font-weight: 800; font-size: 15px; color: var(--text); }
-    .student-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .student-item.is-paid { border-right: 4px solid var(--success); }
+    .student-item.is-unpaid { border-right: 4px solid var(--danger); }
+    .student-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .student-name { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .name-paid { color: #15803d !important; }
+    .name-unpaid { color: #dc2626 !important; }
+    .student-meta { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
     .actions-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+    /* Course Folder Card */
+    .course-card {
+      border: 1px solid var(--border); border-right: 4px solid var(--gold); border-radius: 14px;
+      padding: 14px; margin-bottom: 10px; background: #fff; cursor: pointer; transition: 0.15s;
+      position: relative; overflow: hidden;
+    }
+    .course-card::after {
+      content: "ض"; position: absolute; left: 12px; bottom: -10px;
+      font-family: 'Amiri', serif; font-size: 64px; color: rgba(197, 155, 39, 0.08); pointer-events: none;
+    }
+    .course-card:active { transform: scale(0.99); background: #faf8f5; }
 
     /* Months Grid */
     .months-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     .month-box {
       border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center;
-      cursor: pointer; background: #f8fafc; transition: 0.2s;
+      cursor: pointer; background: #faf8f5; transition: 0.2s;
     }
     .month-box.paid { background: #dcfce7; border-color: #22c55e; color: #14532d; }
     .month-box .m-name { font-weight: 800; font-size: 13px; }
@@ -103,8 +141,8 @@
     /* Bottom Nav */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
-      padding: 8px 4px; z-index: 50; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+      border-top: 2px solid var(--gold); display: flex; justify-content: space-around;
+      padding: 8px 4px; z-index: 50; box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
     }
     .nav-item {
       background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
@@ -113,6 +151,14 @@
     .nav-item.active { color: var(--primary); }
     .nav-icon { font-size: 18px; }
 
+    /* Bulk Bar */
+    .bulk-bar {
+      position: fixed; bottom: 66px; left: 12px; right: 12px; max-width: 576px; margin: 0 auto;
+      background: var(--primary); color: #fff; padding: 10px 14px; border-radius: 12px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 60;
+      border: 1px solid var(--gold); box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    }
+
     /* Modal & Loader */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 100;
@@ -120,63 +166,78 @@
     }
     .modal-box {
       background: #fff; border-radius: 16px; width: 100%; max-width: 460px; max-height: 88vh;
-      overflow-y: auto; padding: 18px; position: relative;
+      overflow-y: auto; padding: 18px; position: relative; border-top: 4px solid var(--gold);
     }
     .loader-overlay {
-      position: fixed; inset: 0; background: rgba(255,255,255,0.85); z-index: 200;
+      position: fixed; inset: 0; background: rgba(246, 244, 239, 0.9); z-index: 200;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       font-weight: 800; color: var(--primary);
     }
     .login-screen {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, var(--primary), #092c36); padding: 20px;
+      background: linear-gradient(145deg, #07262e, var(--primary)); padding: 20px; position: relative; overflow: hidden;
     }
-    .login-card { background: #fff; border-radius: 18px; padding: 26px; width: 100%; max-width: 380px; text-align: center; }
+    .login-screen::before {
+      content: "أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي";
+      position: absolute; inset: 10px; font-family: 'Amiri', serif; font-size: 42px; line-height: 2.2;
+      color: rgba(255,255,255,0.04); text-align: center; pointer-events: none;
+    }
+    .login-card {
+      background: #fff; border-radius: 20px; padding: 26px; width: 100%; max-width: 380px;
+      text-align: center; border: 2px solid var(--gold); position: relative; z-index: 2;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .ornament-divider {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      color: var(--gold); font-size: 14px; margin: 8px 0 14px;
+    }
+    .ornament-divider::before, .ornament-divider::after {
+      content: ""; height: 1px; flex: 1; background: linear-gradient(to left, transparent, var(--gold), transparent);
+    }
   </style>
 </head>
 <body>
 
 <div id="loader" class="loader-overlay hidden">
-  <div style="font-size: 32px; margin-bottom: 10px;">⏳</div>
+  <div style="font-size: 36px; margin-bottom: 8px;">✒️</div>
   <div id="loader-text">جارٍ المزامنة مع السحابة...</div>
 </div>
 
 <!-- 1. شاشة تسجيل الدخول للإدارة -->
 <div id="view-login" class="login-screen hidden">
   <div class="login-card">
-    <div id="login-avatar" class="avatar" style="width:80px;height:80px;margin:0 auto 14px;font-size:28px;">إ</div>
-    <h2 style="margin:0 0 4px; color:var(--primary); font-size:19px;">مدرس اللغة العربية إحسان قسّام</h2>
-    <p style="margin:0 0 18px; color:var(--muted); font-size:13px;">مركز الريادة - نظام إدارة الدورات والأقساط</p>
-    <input type="password" id="login-pass" placeholder="أدخل كلمة المرور (الافتراضية 1234)" style="text-align:center; font-size:16px;" />
+    <div id="login-avatar" class="avatar" style="width:84px;height:84px;margin:0 auto 12px;font-size:34px;">ض</div>
+    <div style="font-size:12px; color:var(--gold); font-weight:800;">✒️ ديوان اللغة العربية</div>
+    <h2 class="amiri" style="margin:2px 0; color:var(--primary); font-size:24px;">مدرس اللغة العربية إحسان قسّام</h2>
+    <p style="margin:0; color:var(--muted); font-size:12px;">مركز الريادة - جبلة</p>
+    <div class="ornament-divider">❖</div>
+    <input type="password" id="login-pass" placeholder="أدخل كلمة المرور" style="text-align:center; font-size:16px;" />
     <button class="btn btn-primary" onclick="attemptLogin()">دخول إلى لوحة الإدارة</button>
   </div>
 </div>
 
-<!-- 2. شاشة استمارة التسجيل الذاتي للطلاب الجدد -->
-<div id="view-register" class="container hidden" style="padding-top:30px;">
-  <div class="card" style="text-align:center;">
-    <div id="reg-avatar" class="avatar" style="width:74px;height:74px;margin:0 auto 10px;font-size:26px;">إ</div>
-    <h2 style="margin:0; color:var(--primary); font-size:18px;">مدرس اللغة العربية إحسان قسّام</h2>
-    <p style="margin:4px 0 16px; color:var(--muted); font-size:13px;">استمارة التسجيل الأولي في الدورات - مركز الريادة (جبلة)</p>
-    <div style="text-align:right;">
-      <label>الاسم الثلاثي للطالب *</label>
-      <input type="text" id="reg-name" placeholder="اكتب اسمك الثلاثي الكامل" />
-      <label>رقم الهاتف (واتساب) *</label>
-      <input type="tel" id="reg-phone" placeholder="مثال: 0933XXXXXX" />
-      <label>الدورة المطلوبة *</label>
-      <select id="reg-course"><option value="">جارٍ تحميل الدورات...</option></select>
-      <div id="reg-course-info" style="font-size:12px; color:var(--primary); margin-bottom:12px; background:#f0f9ff; padding:8px; border-radius:8px;" class="hidden"></div>
-      <button class="btn btn-success" onclick="submitRegistration()">إرسال طلب التسجيل</button>
+<!-- 2. شاشة استمارة التسجيل الذاتي لمرة واحدة -->
+<div id="view-register" class="container hidden" style="padding-top:24px;">
+  <div class="card" style="text-align:center; border-top:4px solid var(--gold);">
+    <div id="reg-avatar" class="avatar" style="width:76px;height:76px;margin:0 auto 10px;font-size:30px;">ض</div>
+    <div style="font-size:12px; color:var(--gold); font-weight:800;">✒️ دعوة تسجيل خاصة</div>
+    <h2 class="amiri" style="margin:2px 0; color:var(--primary); font-size:22px;">مدرس اللغة العربية إحسان قسّام</h2>
+    <p style="margin:0; color:var(--muted); font-size:12px;">استمارة التسجيل الأولي - مركز الريادة (جبلة)</p>
+    <div class="ornament-divider">❖</div>
+    <div id="reg-form-body" style="text-align:right;">
+      <p style="text-align:center; color:var(--muted); font-size:13px;">جارٍ التحقق من صلاحية رابط الدعوة...</p>
     </div>
   </div>
 </div>
 
 <!-- 3. شاشة كشف حساب الطالب الشخصي -->
 <div id="view-statement" class="container hidden" style="padding-top:24px;">
-  <div class="card">
-    <div style="text-align:center; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:14px;">
-      <h2 style="margin:0; color:var(--primary); font-size:18px;">مدرس اللغة العربية إحسان قسّام</h2>
-      <p style="margin:4px 0 0; color:var(--muted); font-size:12px;">كشف الأقساط الشهرية ومواعيد الدورة</p>
+  <div class="card" style="border-top:4px solid var(--gold);">
+    <div style="text-align:center; padding-bottom:8px;">
+      <div style="font-size:12px; color:var(--gold); font-weight:800;">✒️ السجل الأكاديمي والمالي</div>
+      <h2 class="amiri" style="margin:2px 0; color:var(--primary); font-size:22px;">مدرس اللغة العربية إحسان قسّام</h2>
+      <p style="margin:0; color:var(--muted); font-size:12px;">كشف الأقساط الشهرية ومواعيد الدورة</p>
+      <div class="ornament-divider">❖</div>
     </div>
     <div id="statement-content">جارٍ التحقق من البيانات...</div>
   </div>
@@ -184,30 +245,70 @@
 
 <!-- 4. لوحة الإدارة الرئيسية -->
 <div id="view-admin" class="hidden">
-  <div class="header">
+  <div class="header arabic-pattern-bg">
     <div class="profile-box">
-      <div id="header-avatar" class="avatar">إ</div>
+      <div id="header-avatar" class="avatar">ض</div>
       <div class="header-title">
         <h1>مدرس اللغة العربية إحسان قسّام</h1>
-        <p id="header-subtitle">مركز الريادة - جبلة</p>
+        <p id="header-subtitle">✒️ مركز الريادة - جبلة</p>
       </div>
     </div>
     <button class="sync-btn" onclick="syncFromCloud()">🔄 تحديث</button>
   </div>
 
   <div class="container">
-    <!-- تبويب 1: الطلاب والأقساط -->
-    <div id="tab-students">
+    <!-- تبويب 1: الدورات والمواعيد وطلاب كل دورة -->
+    <div id="tab-courses">
+      <div id="courses-overview">
+        <div class="card" style="padding:12px 15px;">
+          <div class="card-title" style="margin:0;">
+            <span>📚 الدورات والمواعيد (اضغط على الدورة لعرض طلابها)</span>
+            <button class="btn btn-primary btn-sm" onclick="openCourseModal()">+ دورة</button>
+          </div>
+        </div>
+        <div id="courses-list"></div>
+      </div>
+
+      <div id="course-detail-view" class="hidden">
+        <div class="card" style="padding:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <button class="btn btn-sm" style="background:#e7e2d8;" onclick="closeCourseDetail()">➡️ رجوع للدورات</button>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="editActiveCourse()">✏️ المواعيد</button>
+              <button class="btn btn-primary btn-sm" onclick="openStudentModal(null, state.openedCourseName)">+ إضافة طالب</button>
+            </div>
+          </div>
+          <h3 id="cd-title" class="amiri" style="margin:0 0 2px; color:var(--primary); font-size:20px;"></h3>
+          <p id="cd-meta" style="margin:0 0 10px; font-size:12px; color:var(--muted);"></p>
+          
+          <div style="display:flex; gap:6px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
+            <select id="cd-month" onchange="renderCourseStudents()" style="margin:0; width:135px; padding:6px 8px; font-size:12px;"></select>
+            <button class="pill active" id="cd-filter-all" onclick="setCoursePayFilter('all')">الكل</button>
+            <button class="pill" id="cd-filter-paid" onclick="setCoursePayFilter('paid')">🟢 المسددون</button>
+            <button class="pill" id="cd-filter-unpaid" onclick="setCoursePayFilter('unpaid')">🔴 غير المسددين</button>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="text" id="cd-search" oninput="renderCourseStudents()" placeholder="🔍 ابحث داخل هذه الدورة..." style="margin:0; flex:1; padding:8px 10px; font-size:13px;" />
+            <button class="btn btn-sm" style="background:#fee2e2; color:var(--danger);" onclick="toggleBulkMode('course')">☑️ تحديد للحذف</button>
+          </div>
+        </div>
+        <div id="cd-summary" style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px; padding:0 4px;"></div>
+        <div id="cd-students-list"></div>
+      </div>
+    </div>
+
+    <!-- تبويب 2: جميع الطلاب والأقساط -->
+    <div id="tab-students" class="hidden">
       <div class="card" style="padding:12px;">
         <div style="display:flex; gap:8px; margin-bottom:10px;">
           <select id="filter-course" onchange="renderStudents()" style="margin:0; flex:1;"></select>
           <select id="filter-month" onchange="renderStudents()" style="margin:0; width:135px;"></select>
         </div>
-        <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; align-items:center;">
           <button class="pill active" id="st-filter-all" onclick="setPayFilter('all')">الكل</button>
-          <button class="pill" id="st-filter-paid" onclick="setPayFilter('paid')">✅ المسددون</button>
-          <button class="pill" id="st-filter-unpaid" onclick="setPayFilter('unpaid')">❌ غير المسددين</button>
-          <button class="pill" id="st-filter-inactive" onclick="setPayFilter('inactive')">🚫 المنسحبون</button>
+          <button class="pill" id="st-filter-paid" onclick="setPayFilter('paid')">🟢 المسددون</button>
+          <button class="pill" id="st-filter-unpaid" onclick="setPayFilter('unpaid')">🔴 غير المسددين</button>
+          <button class="pill" style="background:#fee2e2; color:var(--danger); margin-right:auto;" onclick="toggleBulkMode('all')">☑️ تحديد للحذف</button>
         </div>
         <div style="display:flex; gap:8px;">
           <input type="text" id="search-student" oninput="renderStudents()" placeholder="🔍 ابحث باسم الطالب أو رقمه..." style="margin:0; flex:1;" />
@@ -218,30 +319,22 @@
       <div id="students-list"></div>
     </div>
 
-    <!-- تبويب 2: طلبات التسجيل الجديدة -->
+    <!-- تبويب 3: طلبات التسجيل الجديدة وروابط الدعوة لمرة واحدة -->
     <div id="tab-requests" class="hidden">
-      <div class="card">
+      <div class="card" style="border-right:4px solid var(--gold);">
         <div class="card-title">
-          <span>🔗 رابط التسجيل الذاتي للطلاب الجدد</span>
+          <span>🎟️ توليد رابط تسجيل خاص (صالح لمرة واحدة فقط)</span>
         </div>
-        <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">انسخ هذا الرابط وأرسله لأي طالب جديد عبر واتساب ليملاً بياناته وتنزل هنا تلقائياً:</p>
+        <p style="font-size:12px; color:var(--muted); margin:0 0 12px; line-height:1.6;">
+          لحماية التطبيق من التسجيلات الوهمية أو المكررة، كل رابط يتم توليده هنا يعمل <b>لطالب واحد ولمرة واحدة فقط</b>، ويحترق تلقائياً فور إرسال الطالب لبياناته:
+        </p>
         <div style="display:flex; gap:8px;">
-          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="copyRegLink()">📋 نسخ رابط الاستمارة</button>
-          <button class="btn btn-outline btn-sm" onclick="shareRegWhatsApp()">واتساب</button>
+          <button class="btn btn-gold btn-sm" style="flex:1;" onclick="generateOneTimeInvite('copy')">📋 توليد ونسخ رابط لمرة واحدة</button>
+          <button class="btn btn-success btn-sm" onclick="generateOneTimeInvite('wa')">📲 إرسال عبر واتساب</button>
         </div>
+        <div id="last-invite-box" class="hidden" style="margin-top:10px; padding:8px 10px; background:#fef3c7; border-radius:8px; font-size:11px; color:#92400e; word-break:break-all;"></div>
       </div>
       <div id="requests-list"></div>
-    </div>
-
-    <!-- تبويب 3: الدورات والمواعيد -->
-    <div id="tab-courses" class="hidden">
-      <div class="card">
-        <div class="card-title">
-          <span>📚 إدارة الدورات والمواعيد</span>
-          <button class="btn btn-primary btn-sm" onclick="openCourseModal()">+ دورة جديدة</button>
-        </div>
-        <div id="courses-list"></div>
-      </div>
     </div>
 
     <!-- تبويب 4: الإعدادات والحماية -->
@@ -251,27 +344,39 @@
         <label>صورتك الشخصية (تظهر في الواجهة واستمارة الطلاب)</label>
         <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" />
         <label>تغيير كلمة المرور الخاصة بالتطبيق</label>
-        <input type="password" id="new-password" placeholder="اتركه فارغاً إذا لم ترد التغيير" />
+        <input type="password" id="new-password" placeholder="أدخل كلمة مرور قوية (أحرف وأرقام)" />
         <button class="btn btn-success" onclick="saveSettings()">حفظ الإعدادات والصورة في السحابة</button>
       </div>
       <div class="card">
-        <div class="card-title">🛡️ حالة الاتصال السحابي</div>
-        <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">جميع بياناتك محفوظة بأمان في ملف Google Sheets الخاص بحسابك.</p>
+        <div class="card-title">🛡️ حالة الحماية السحابية</div>
+        <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
+          التطبيق محمي بقفل تلقائي لمدة 15 دقيقة عند إدخال كلمة مرور خاطئة 5 مرات، وروابط الدعوة تعمل لمرة واحدة فقط.
+        </p>
         <button class="btn btn-danger btn-sm" onclick="logout()">تسجيل الخروج وقفل التطبيق</button>
       </div>
     </div>
   </div>
 
+  <!-- شريط الحذف الجماعي العائم -->
+  <div id="bulk-action-bar" class="bulk-bar hidden">
+    <span style="font-size:13px; font-weight:700;">المحددون: <b id="bulk-count">0</b> طالب</span>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" onclick="selectAllVisible()">تحديد الكل</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteSelectedStudents()">🗑️ حذف نهائي</button>
+      <button class="btn btn-sm" style="background:rgba(0,0,0,0.3); color:#fff;" onclick="cancelBulkMode()">إلغاء</button>
+    </div>
+  </div>
+
   <!-- شريط التنقل السفلي -->
   <div class="bottom-nav">
-    <button class="nav-item active" id="nav-students" onclick="switchTab('students')">
-      <span class="nav-icon">👥</span><span>الطلاب والأقساط</span>
+    <button class="nav-item active" id="nav-courses" onclick="switchTab('courses')">
+      <span class="nav-icon">📚</span><span>الدورات وطلابها</span>
+    </button>
+    <button class="nav-item" id="nav-students" onclick="switchTab('students')">
+      <span class="nav-icon">👥</span><span>كل الطلاب</span>
     </button>
     <button class="nav-item" id="nav-requests" onclick="switchTab('requests')">
       <span class="nav-icon">📩</span><span>طلبات جديدة <span id="req-badge" style="color:var(--danger);"></span></span>
-    </button>
-    <button class="nav-item" id="nav-courses" onclick="switchTab('courses')">
-      <span class="nav-icon">📅</span><span>الدورات والمواعيد</span>
     </button>
     <button class="nav-item" id="nav-settings" onclick="switchTab('settings')">
       <span class="nav-icon">⚙️</span><span>الإعدادات</span>
@@ -289,17 +394,21 @@
     <input type="hidden" id="st-id" />
     <label>الاسم الثلاثي للطالب *</label>
     <input type="text" id="st-name" placeholder="الاسم الكامل" />
-    <label>رقم الهاتف (واتساب) *</label>
+    <label>رقم هاتف الطالب (واتساب / رسائل) *</label>
     <input type="tel" id="st-phone" placeholder="09XXXXXXXX" />
+    <label>رقم هاتف أحد الوالدين (اختياري للتواصل عند الحاجة)</label>
+    <input type="tel" id="st-parent-phone" placeholder="09XXXXXXXX" />
     <label>الدورة *</label>
     <select id="st-course" onchange="onStudentCourseChange()"></select>
+    <div id="st-branch-wrap" class="hidden">
+      <label>فرع البكالوريا *</label>
+      <select id="st-branch">
+        <option value="علمي">علمي</option>
+        <option value="أدبي">أدبي</option>
+      </select>
+    </div>
     <label>القسط الشهري الثابت (بالليرة السورية ل.س) *</label>
     <input type="number" id="st-fee" placeholder="مثال: 200000" />
-    <label>حالة الطالب في الدورة</label>
-    <select id="st-status">
-      <option value="نشط">نشط (يحق له متابعة كشف الحساب)</option>
-      <option value="منسحب">منسحب / مفصول (يتم حظر دخوله فوراً)</option>
-    </select>
     <button class="btn btn-primary" onclick="saveStudent()">حفظ بيانات الطالب</button>
   </div>
 </div>
@@ -328,7 +437,7 @@
     </div>
     <input type="hidden" id="c-id" />
     <label>اسم الدورة *</label>
-    <input type="text" id="c-name" placeholder="مثال: البكالوريا العلمي" />
+    <input type="text" id="c-name" placeholder="مثال: البكالوريا" />
     <label>القسط الشهري الافتراضي (ل.س)</label>
     <input type="number" id="c-fee" placeholder="0 لنظام الخاص" />
     <label>تاريخ انطلاق الدورة</label>
@@ -342,7 +451,6 @@
 </div>
 
 <script>
-  // رابط قاعدة البيانات السحابية الخاص بالأستاذ إحسان قسّام
   const API_URL = "https://script.google.com/macros/s/AKfycbxn7vCd-HaK8cK_xv45pXwsG88GeJDoiKsMRGbfG5UsUtv0RRHDjAxdWBJkurEv5RG8NA/exec";
 
   const MONTHS = [
@@ -361,8 +469,14 @@
     requests: [],
     photo: "",
     payFilter: "all",
+    coursePayFilter: "all",
+    openedCourseName: null,
     activeStudentId: null,
-    tempPhoto: undefined
+    tempPhoto: undefined,
+    bulkMode: false,
+    bulkScope: "course",
+    selectedIds: new Set(),
+    activeInviteCode: ""
   };
 
   function showLoader(txt = "جارٍ المزامنة مع السحابة...") {
@@ -385,15 +499,42 @@
     return window.location.href.split("?")[0];
   }
 
-  // التوجيه عند فتح الصفحة (إدارة / تسجيل طالب / كشف حساب طالب)
+  function isBaccalaureateCourse(courseName) {
+    const n = String(courseName || "");
+    return (n.includes("بكالوريا") || n.includes("البكالوريا")) && !n.includes("بحرية");
+  }
+
+  function parseStudentMeta(st) {
+    let parentPhone = st.parentPhone || "";
+    let branch = st.branch || "";
+    const rawStatus = String(st.status || "");
+    if (rawStatus.includes("META:")) {
+      const parts = rawStatus.replace("META:", "").split("|");
+      parts.forEach(p => {
+        if (p.startsWith("P=")) parentPhone = p.substring(2);
+        if (p.startsWith("B=")) branch = p.substring(2);
+      });
+    }
+    return { parentPhone, branch };
+  }
+
+  function serializeStudentStatus(parentPhone, branch) {
+    const parts = [];
+    if (parentPhone) parts.push("P=" + parentPhone.trim());
+    if (branch) parts.push("B=" + branch.trim());
+    return parts.length > 0 ? "META:" + parts.join("|") : "نشط";
+  }
+
+  // التوجيه عند فتح الصفحة
   window.onload = async function() {
     const params = new URLSearchParams(window.location.search);
     const mode = params.get("mode");
     const token = params.get("token");
+    const invite = params.get("invite");
 
     if (mode === "register") {
       document.getElementById("view-register").classList.remove("hidden");
-      await loadPublicCourses();
+      await initOneTimeRegisterPage(invite);
       return;
     }
 
@@ -410,7 +551,6 @@
     }
   };
 
-  // --- منطق تسجيل الدخول والمزامنة ---
   async function attemptLogin() {
     const pass = document.getElementById("login-pass").value.trim();
     if (!pass) return alert("يرجى إدخال كلمة المرور");
@@ -438,7 +578,10 @@
       }
       localStorage.setItem("ihsan_pass", state.password);
       state.courses = data.courses || [];
-      state.students = data.students || [];
+      state.students = (data.students || []).map(st => {
+        const meta = parseStudentMeta(st);
+        return { ...st, parentPhone: meta.parentPhone, branch: meta.branch };
+      });
       state.requests = data.requests || [];
       state.photo = data.photo || "";
 
@@ -456,11 +599,16 @@
   async function pushToCloud(newPass = "") {
     showLoader("جارٍ حفظ التغييرات في السحابة...");
     try {
+      const studentsToSave = state.students.map(st => ({
+        ...st,
+        status: serializeStudentStatus(st.parentPhone, st.branch)
+      }));
+
       const payload = {
         action: "save_all",
         password: state.password,
         courses: state.courses,
-        students: state.students,
+        students: studentsToSave,
         requests: state.requests
       };
       if (newPass) payload.newPassword = newPass;
@@ -500,105 +648,281 @@
       if (state.photo) {
         el.innerHTML = `<img src="${state.photo}" style="width:100%;height:100%;object-fit:cover;">`;
       } else {
-        el.innerText = "إ";
+        el.innerText = "ض";
       }
     });
   }
 
-  // --- التنقل بين التبويبات ---
   function switchTab(tab) {
-    ["students", "requests", "courses", "settings"].forEach(t => {
+    cancelBulkMode();
+    ["courses", "students", "requests", "settings"].forEach(t => {
       document.getElementById(`tab-${t}`).classList.add("hidden");
       document.getElementById(`nav-${t}`).classList.remove("active");
     });
     document.getElementById(`tab-${tab}`).classList.remove("hidden");
     document.getElementById(`nav-${tab}`).classList.add("active");
+    if (tab === "courses" && state.openedCourseName) renderCourseStudents();
   }
 
   function initAdminFilters() {
+    const curMonth = String(new Date().getMonth() + 1);
+    const monthsOpts = MONTHS.map(m => `<option value="${m.id}" ${m.id === curMonth ? "selected" : ""}>شهر ${m.name}</option>`).join("");
+
     const cSel = document.getElementById("filter-course");
     cSel.innerHTML = `<option value="ALL">جميع الدورات (${state.courses.length})</option>` +
       state.courses.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
 
-    const mSel = document.getElementById("filter-month");
-    const curMonth = String(new Date().getMonth() + 1);
-    mSel.innerHTML = MONTHS.map(m => `<option value="${m.id}" ${m.id === curMonth ? "selected" : ""}>شهر ${m.name}</option>`).join("");
+    document.getElementById("filter-month").innerHTML = monthsOpts;
+    document.getElementById("cd-month").innerHTML = monthsOpts;
   }
 
   function renderAll() {
+    renderCourses();
+    if (state.openedCourseName) renderCourseStudents();
     renderStudents();
     renderRequests();
-    renderCourses();
     const pendingCount = state.requests.filter(r => r.status === "قيد الانتظار").length;
     document.getElementById("req-badge").innerText = pendingCount > 0 ? `(${pendingCount})` : "";
   }
 
-  // --- إدارة الطلاب والأقساط ---
-  function setPayFilter(f) {
-    state.payFilter = f;
-    ["all", "paid", "unpaid", "inactive"].forEach(k => {
-      document.getElementById(`st-filter-${k}`).classList.toggle("active", k === f);
-    });
-    renderStudents();
+  // --- بناء بطاقة الطالب الموحدة ---
+  function buildStudentCardHTML(st, monthFilter, showCourseName = true) {
+    const isPaid = !!(st.payments && st.payments[monthFilter]);
+    const nameClass = isPaid ? "name-paid" : "name-unpaid";
+    const cardClass = isPaid ? "is-paid" : "is-unpaid";
+    const badgeHtml = isPaid
+      ? `<span class="badge badge-paid">🟢 مسدد شهر ${monthFilter}</span>`
+      : `<span class="badge badge-unpaid">🔴 غير مسدد شهر ${monthFilter}</span>`;
+
+    const branchBadge = st.branch ? `<span class="badge badge-branch">${st.branch}</span>` : "";
+    const parentLine = st.parentPhone
+      ? `<div class="student-meta">👨‍👩‍👦 ولي الأمر: <b>${st.parentPhone}</b> — <a href="tel:${st.parentPhone}" style="color:var(--primary);text-decoration:none;font-weight:700;">اتصال</a> | <a href="sms:${st.parentPhone}" style="color:var(--primary);text-decoration:none;font-weight:700;">رسالة نصية</a> | <a href="javascript:void(0)" onclick="chatParentWA('${st.id}')" style="color:#15803d;text-decoration:none;font-weight:700;">واتساب</a></div>`
+      : "";
+
+    const checkboxHtml = state.bulkMode
+      ? `<input type="checkbox" ${state.selectedIds.has(st.id) ? "checked" : ""} onchange="toggleSelectStudent('${st.id}')" />`
+      : "";
+
+    return `
+      <div class="student-item ${cardClass}">
+        <div class="student-top">
+          <div style="display:flex; gap:10px; align-items:flex-start;">
+            ${checkboxHtml}
+            <div>
+              <div class="student-name ${nameClass}">${st.name} ${branchBadge}</div>
+              <div class="student-meta">
+                ${showCourseName ? `📚 ${st.course} | ` : ""}💰 ${formatSYP(st.fee)} | 📞 ${st.phone}
+              </div>
+              ${parentLine}
+            </div>
+          </div>
+          ${badgeHtml}
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-success btn-sm" onclick="openPaymentsModal('${st.id}')">💳 الأقساط</button>
+          <a href="tel:${st.phone}" class="btn btn-outline btn-sm">📞 اتصال</a>
+          <a href="sms:${st.phone}" class="btn btn-outline btn-sm">✉️ رسالة نصية</a>
+          <button class="btn btn-outline btn-sm" onclick="chatStudentWA('${st.id}')">💬 واتساب</button>
+          <button class="btn btn-sm" style="background:#f1f5f9;" onclick="openStudentModal('${st.id}')">✏️ تعديل</button>
+          <button class="btn btn-sm" style="background:#fee2e2; color:var(--danger);" onclick="deleteSingleStudent('${st.id}')">🗑️ حذف</button>
+        </div>
+      </div>
+    `;
   }
 
-  function renderStudents() {
-    const courseFilter = document.getElementById("filter-course").value;
-    const monthFilter = document.getElementById("filter-month").value;
-    const query = document.getElementById("search-student").value.trim().toLowerCase();
-
-    let list = state.students.filter(st => {
-      if (courseFilter !== "ALL" && st.course !== courseFilter) return false;
-      if (query && !st.name.toLowerCase().includes(query) && !String(st.phone).includes(query)) return false;
-
-      const isPaid = !!(st.payments && st.payments[monthFilter]);
-      const isActive = st.status === "نشط";
-
-      if (state.payFilter === "inactive") return !isActive;
-      if (!isActive) return false;
-      if (state.payFilter === "paid") return isPaid;
-      if (state.payFilter === "unpaid") return !isPaid;
-      return true;
-    });
-
-    const activeCount = state.students.filter(s => s.status === "نشط" && (courseFilter === "ALL" || s.course === courseFilter)).length;
-    const paidCount = state.students.filter(s => s.status === "نشط" && (courseFilter === "ALL" || s.course === courseFilter) && s.payments && s.payments[monthFilter]).length;
-    document.getElementById("students-summary").innerText = `الطلاب النشطون: ${activeCount} | المسددون لشهر (${monthFilter}): ${paidCount} | المتبقون: ${activeCount - paidCount}`;
-
-    const container = document.getElementById("students-list");
-    if (list.length === 0) {
-      container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">لا يوجد طلاب مطابقون للبحث أو التصفية الحالية.</div>`;
-      return;
-    }
-
-    container.innerHTML = list.map(st => {
-      const isPaid = !!(st.payments && st.payments[monthFilter]);
-      const isActive = st.status === "نشط";
-      let badgeHtml = !isActive
-        ? `<span class="badge badge-inactive">منسحب / محظور</span>`
-        : (isPaid ? `<span class="badge badge-paid">✅ مسدد شهر ${monthFilter}</span>` : `<span class="badge badge-unpaid">⏳ غير مسدد شهر ${monthFilter}</span>`);
-
+  // --- تبويب الدورات وطلاب كل دورة ---
+  function renderCourses() {
+    const curMonth = String(new Date().getMonth() + 1);
+    const container = document.getElementById("courses-list");
+    container.innerHTML = state.courses.map(c => {
+      const cStudents = state.students.filter(s => s.course === c.name);
+      const paidNow = cStudents.filter(s => s.payments && s.payments[curMonth]).length;
       return `
-        <div class="student-item">
-          <div class="student-top">
-            <div>
-              <div class="student-name">${st.name}</div>
-              <div class="student-meta">📚 ${st.course} | 💰 ${formatSYP(st.fee)} | 📞 ${st.phone}</div>
-            </div>
-            ${badgeHtml}
+        <div class="course-card" onclick="openCourseDetail('${c.name}')">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <div class="amiri" style="font-weight:700; font-size:19px; color:var(--primary);">📚 ${c.name}</div>
+            <span class="badge" style="background:#f6f4ef; color:var(--text); border:1px solid var(--border);">👥 ${cStudents.length} طالب</span>
           </div>
-          <div class="actions-row">
-            <button class="btn btn-success btn-sm" onclick="openPaymentsModal('${st.id}')">💳 الأقساط والشهور</button>
-            <a href="tel:${st.phone}" class="btn btn-outline btn-sm" style="text-decoration:none;">📞 اتصال</a>
-            <button class="btn btn-outline btn-sm" onclick="chatStudentWA('${st.id}')">💬 واتساب</button>
-            <button class="btn btn-sm" style="background:#f1f5f9;" onclick="openStudentModal('${st.id}')">✏️ تعديل</button>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">
+            💰 القسط: ${formatSYP(c.fee)} | 🗓️ الانطلاق: ${c.startDate || "غير محدد"}
+          </div>
+          <div style="font-size:12px; color:var(--text); margin-bottom:8px;">
+            ⏰ ${c.schedule || "الأيام غير محددة"} (${c.time || "الساعة غير محددة"})
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px dashed var(--border); font-size:12px; font-weight:700;">
+            <span>الشهر الحالي (${curMonth}): <span style="color:var(--success);">🟢 ${paidNow}</span> / <span style="color:var(--danger);">🔴 ${cStudents.length - paidNow}</span></span>
+            <span style="color:var(--primary);">عرض الطلاب ⬅️</span>
           </div>
         </div>
       `;
     }).join("");
   }
 
-  function openStudentModal(id = null) {
+  function openCourseDetail(courseName) {
+    cancelBulkMode();
+    state.openedCourseName = courseName;
+    const c = state.courses.find(item => item.name === courseName) || {};
+    document.getElementById("courses-overview").classList.add("hidden");
+    document.getElementById("course-detail-view").classList.remove("hidden");
+    document.getElementById("cd-title").innerText = `دورة: ${courseName}`;
+    document.getElementById("cd-meta").innerText = `🗓️ ${c.schedule || "الأيام غير محددة"} | ⏰ ${c.time || "الساعة غير محددة"} | 💰 القسط: ${formatSYP(c.fee)}`;
+    renderCourseStudents();
+  }
+
+  function closeCourseDetail() {
+    cancelBulkMode();
+    state.openedCourseName = null;
+    document.getElementById("course-detail-view").classList.add("hidden");
+    document.getElementById("courses-overview").classList.remove("hidden");
+    renderCourses();
+  }
+
+  function editActiveCourse() {
+    const c = state.courses.find(item => item.name === state.openedCourseName);
+    if (c) openCourseModal(c.id);
+  }
+
+  function setCoursePayFilter(f) {
+    state.coursePayFilter = f;
+    ["all", "paid", "unpaid"].forEach(k => {
+      document.getElementById(`cd-filter-${k}`).classList.toggle("active", k === f);
+    });
+    renderCourseStudents();
+  }
+
+  function getFilteredCourseStudents() {
+    const monthFilter = document.getElementById("cd-month").value;
+    const query = document.getElementById("cd-search").value.trim().toLowerCase();
+    return state.students.filter(st => {
+      if (st.course !== state.openedCourseName) return false;
+      if (query && !st.name.toLowerCase().includes(query) && !String(st.phone).includes(query)) return false;
+      const isPaid = !!(st.payments && st.payments[monthFilter]);
+      if (state.coursePayFilter === "paid") return isPaid;
+      if (state.coursePayFilter === "unpaid") return !isPaid;
+      return true;
+    });
+  }
+
+  function renderCourseStudents() {
+    const monthFilter = document.getElementById("cd-month").value;
+    const allInCourse = state.students.filter(s => s.course === state.openedCourseName);
+    const paidCount = allInCourse.filter(s => s.payments && s.payments[monthFilter]).length;
+    document.getElementById("cd-summary").innerText = `إجمالي طلاب الدورة: ${allInCourse.length} | 🟢 مسددون (${monthFilter}): ${paidCount} | 🔴 غير مسددين: ${allInCourse.length - paidCount}`;
+
+    const list = getFilteredCourseStudents();
+    const container = document.getElementById("cd-students-list");
+    if (list.length === 0) {
+      container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">لا يوجد طلاب مسجلون في هذه الدورة حالياً.</div>`;
+      return;
+    }
+    container.innerHTML = list.map(st => buildStudentCardHTML(st, monthFilter, false)).join("");
+  }
+
+  // --- تبويب كل الطلاب ---
+  function setPayFilter(f) {
+    state.payFilter = f;
+    ["all", "paid", "unpaid"].forEach(k => {
+      document.getElementById(`st-filter-${k}`).classList.toggle("active", k === f);
+    });
+    renderStudents();
+  }
+
+  function getFilteredAllStudents() {
+    const courseFilter = document.getElementById("filter-course").value;
+    const monthFilter = document.getElementById("filter-month").value;
+    const query = document.getElementById("search-student").value.trim().toLowerCase();
+
+    return state.students.filter(st => {
+      if (courseFilter !== "ALL" && st.course !== courseFilter) return false;
+      if (query && !st.name.toLowerCase().includes(query) && !String(st.phone).includes(query)) return false;
+      const isPaid = !!(st.payments && st.payments[monthFilter]);
+      if (state.payFilter === "paid") return isPaid;
+      if (state.payFilter === "unpaid") return !isPaid;
+      return true;
+    });
+  }
+
+  function renderStudents() {
+    const courseFilter = document.getElementById("filter-course").value;
+    const monthFilter = document.getElementById("filter-month").value;
+
+    const scoped = state.students.filter(s => courseFilter === "ALL" || s.course === courseFilter);
+    const paidCount = scoped.filter(s => s.payments && s.payments[monthFilter]).length;
+    document.getElementById("students-summary").innerText = `العدد: ${scoped.length} | 🟢 مسددون (${monthFilter}): ${paidCount} | 🔴 غير مسددين: ${scoped.length - paidCount}`;
+
+    const list = getFilteredAllStudents();
+    const container = document.getElementById("students-list");
+    if (list.length === 0) {
+      container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">لا يوجد طلاب مطابقون للبحث الحالي.</div>`;
+      return;
+    }
+    container.innerHTML = list.map(st => buildStudentCardHTML(st, monthFilter, true)).join("");
+  }
+
+  // --- الحذف الفردي والجماعي ---
+  async function deleteSingleStudent(id) {
+    const st = state.students.find(s => s.id === id);
+    if (!st) return;
+    if (!confirm(`هل أنت متأكد من حذف الطالب (${st.name}) نهائياً؟\nستُزال جميع بياناته وأقساطه ولن يتمكن من دخول الرابط مجدداً.`)) return;
+
+    state.students = state.students.filter(s => s.id !== id);
+    if (await pushToCloud()) renderAll();
+  }
+
+  function toggleBulkMode(scope) {
+    if (state.bulkMode && state.bulkScope === scope) {
+      cancelBulkMode();
+      return;
+    }
+    state.bulkMode = true;
+    state.bulkScope = scope;
+    state.selectedIds.clear();
+    updateBulkUI();
+    renderAll();
+  }
+
+  function cancelBulkMode() {
+    state.bulkMode = false;
+    state.selectedIds.clear();
+    document.getElementById("bulk-action-bar").classList.add("hidden");
+    renderAll();
+  }
+
+  function toggleSelectStudent(id) {
+    if (state.selectedIds.has(id)) state.selectedIds.delete(id);
+    else state.selectedIds.add(id);
+    updateBulkUI();
+  }
+
+  function selectAllVisible() {
+    const visible = state.bulkScope === "course" ? getFilteredCourseStudents() : getFilteredAllStudents();
+    visible.forEach(st => state.selectedIds.add(st.id));
+    updateBulkUI();
+    renderAll();
+  }
+
+  function updateBulkUI() {
+    const bar = document.getElementById("bulk-action-bar");
+    if (!state.bulkMode) {
+      bar.classList.add("hidden");
+      return;
+    }
+    bar.classList.remove("hidden");
+    document.getElementById("bulk-count").innerText = state.selectedIds.size;
+  }
+
+  async function deleteSelectedStudents() {
+    const count = state.selectedIds.size;
+    if (count === 0) return alert("يرجى تحديد طالب واحد على الأقل للحذف.");
+    if (!confirm(`تحذير: سيتم حذف (${count}) طالب نهائياً وإزالة كافة بياناتهم وسجلاتهم من التطبيق والسحابة.\nهل تريد المتابعة؟`)) return;
+
+    state.students = state.students.filter(st => !state.selectedIds.has(st.id));
+    cancelBulkMode();
+    if (await pushToCloud()) renderAll();
+  }
+
+  // --- إضافة وتعديل طالب ---
+  function openStudentModal(id = null, defaultCourse = null) {
     const cSel = document.getElementById("st-course");
     cSel.innerHTML = state.courses.map(c => `<option value="${c.name}" data-fee="${c.fee}">${c.name}</option>`).join("");
 
@@ -608,50 +932,59 @@
       document.getElementById("st-id").value = st.id;
       document.getElementById("st-name").value = st.name;
       document.getElementById("st-phone").value = st.phone;
+      document.getElementById("st-parent-phone").value = st.parentPhone || "";
       document.getElementById("st-course").value = st.course;
+      toggleBranchField("st-branch-wrap", st.course);
+      if (st.branch) document.getElementById("st-branch").value = st.branch;
       document.getElementById("st-fee").value = st.fee;
-      document.getElementById("st-status").value = st.status || "نشط";
     } else {
       document.getElementById("st-modal-title").innerText = "إضافة طالب جديد";
       document.getElementById("st-id").value = "";
       document.getElementById("st-name").value = "";
       document.getElementById("st-phone").value = "";
+      document.getElementById("st-parent-phone").value = "";
+      if (defaultCourse) document.getElementById("st-course").value = defaultCourse;
       onStudentCourseChange();
-      document.getElementById("st-status").value = "نشط";
     }
     document.getElementById("modal-student").classList.remove("hidden");
+  }
+
+  function toggleBranchField(wrapId, courseName) {
+    const wrap = document.getElementById(wrapId);
+    if (isBaccalaureateCourse(courseName)) wrap.classList.remove("hidden");
+    else wrap.classList.add("hidden");
   }
 
   function onStudentCourseChange() {
     const sel = document.getElementById("st-course");
     const opt = sel.options[sel.selectedIndex];
-    if (opt) document.getElementById("st-fee").value = opt.getAttribute("data-fee") || 0;
+    if (opt) {
+      document.getElementById("st-fee").value = opt.getAttribute("data-fee") || 0;
+      toggleBranchField("st-branch-wrap", opt.value);
+    }
   }
 
   async function saveStudent() {
     const id = document.getElementById("st-id").value;
     const name = document.getElementById("st-name").value.trim();
     const phone = document.getElementById("st-phone").value.trim();
+    const parentPhone = document.getElementById("st-parent-phone").value.trim();
     const course = document.getElementById("st-course").value;
+    const branch = isBaccalaureateCourse(course) ? document.getElementById("st-branch").value : "";
     const fee = Number(document.getElementById("st-fee").value || 0);
-    const status = document.getElementById("st-status").value;
 
     if (!name || !phone) return alert("يرجى إدخال اسم الطالب ورقم هاتفه.");
 
     if (id) {
       const idx = state.students.findIndex(s => s.id === id);
       if (idx > -1) {
-        // إذا تم إخراج الطالب أو حظره، نغير التوكن لإبطال أي رابط قديم فوراً
-        let token = state.students[idx].token;
-        if (status !== "نشط") token = "REVOKED-" + Date.now();
-        else if (!token || token.startsWith("REVOKED")) token = "TK-" + Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
-
-        state.students[idx] = { ...state.students[idx], name, phone, course, fee, status, token };
+        state.students[idx] = { ...state.students[idx], name, phone, parentPhone, course, branch, fee };
       }
     } else {
       state.students.push({
         id: "ST-" + Date.now(),
-        name, phone, course, fee, status,
+        name, phone, parentPhone, course, branch, fee,
+        status: "نشط",
         token: "TK-" + Math.random().toString(36).substring(2, 10) + Date.now().toString(36),
         payments: {}
       });
@@ -666,7 +999,7 @@
     state.activeStudentId = studentId;
     const st = state.students.find(s => s.id === studentId);
     document.getElementById("pay-modal-title").innerText = `أقساط: ${st.name}`;
-    document.getElementById("pay-modal-sub").innerText = `الدورة: ${st.course} | القسط الشهري: ${formatSYP(st.fee)}`;
+    document.getElementById("pay-modal-sub").innerText = `الدورة: ${st.course} ${st.branch ? `(${st.branch})` : ""} | القسط: ${formatSYP(st.fee)}`;
     renderMonthsGrid(st);
     document.getElementById("modal-payments").classList.remove("hidden");
   }
@@ -693,14 +1026,14 @@
       delete st.payments[monthId];
       if (await pushToCloud()) {
         renderMonthsGrid(st);
-        renderStudents();
+        renderAll();
       }
     } else {
       const today = new Date().toLocaleDateString("ar-SY");
       st.payments[monthId] = { amount: st.fee, date: today };
       if (await pushToCloud()) {
         renderMonthsGrid(st);
-        renderStudents();
+        renderAll();
         if (confirm(`تم تثبيت دفع شهر ${monthName} بنجاح.\nهل تريد إرسال رسالة إثبات الدفع وكشف الحساب للطالب عبر واتساب الآن؟`)) {
           sendReceiptWA(st, monthName, today);
         }
@@ -710,9 +1043,10 @@
 
   function sendReceiptWA(st, monthName, dateStr) {
     const statementLink = `${getBaseAppUrl()}?mode=statement&token=${st.token}`;
+    const courseLabel = st.branch ? `${st.course} (${st.branch})` : st.course;
     const msg = `السلام عليكم طالبي المتميز *${st.name}* 🌹\n` +
       `نثبت لكم تسديد القسط الشهري بنجاح:\n` +
-      `• *الدورة:* ${st.course}\n` +
+      `• *الدورة:* ${courseLabel}\n` +
       `• *الشهر المسدد:* ${monthName}\n` +
       `• *المبلغ:* ${formatSYP(st.fee)}\n` +
       `• *تاريخ الدفع:* ${dateStr}\n\n` +
@@ -736,17 +1070,41 @@
     window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
-  // --- إدارة طلبات التسجيل الذاتي ---
-  function copyRegLink() {
-    const link = `${getBaseAppUrl()}?mode=register`;
-    navigator.clipboard.writeText(link);
-    alert("تم نسخ رابط استمارة التسجيل بنجاح! يمكنك لصقه وإرساله لأي طالب.");
+  function chatParentWA(id) {
+    const st = state.students.find(s => s.id === id);
+    if (!st || !st.parentPhone) return;
+    const msg = `السلام عليكم، معك الأستاذ إحسان قسّام مدرس اللغة العربية للطالب ${st.name}...`;
+    window.open(`https://wa.me/${cleanPhone(st.parentPhone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
-  function shareRegWhatsApp() {
-    const link = `${getBaseAppUrl()}?mode=register`;
-    const msg = `أهلاً بك في دورات *مدرس اللغة العربية إحسان قسّام* (مركز الريادة - جبلة) 🌹\nيرجى تعبئة بياناتك عبر الرابط التالي لتثبيت تسجيلك المبدئي والتواصل معك فور تحديد المواعيد:\n${link}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+  // --- توليد رابط تسجيل لمرة واحدة وإدارة الطلبات ---
+  async function generateOneTimeInvite(actionType) {
+    showLoader("جارٍ توليد رابط دعوة فريد لمرة واحدة...");
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "create_invite", password: state.password })
+      });
+      const data = await res.json();
+      hideLoader();
+      if (data.error) return alert(data.error);
+
+      const inviteLink = `${getBaseAppUrl()}?mode=register&invite=${data.invite}`;
+      const box = document.getElementById("last-invite-box");
+      box.innerHTML = `✅ <b>تم توليد رابط صالح لطالب واحد فقط:</b><br>${inviteLink}`;
+      box.classList.remove("hidden");
+
+      if (actionType === "copy") {
+        navigator.clipboard.writeText(inviteLink);
+        alert("تم توليد رابط الدعوة ونسخه! أرسله الآن للطالب (صالح للاستخدام مرة واحدة فقط).");
+      } else {
+        const msg = `أهلاً بك في دورات *مدرس اللغة العربية إحسان قسّام* (مركز الريادة - جبلة) 🌹\nيرجى تعبئة بياناتك عبر هذا الرابط الخاص (صالح للاستخدام مرة واحدة فقط) لتثبيت تسجيلك المبدئي:\n${inviteLink}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+      }
+    } catch (e) {
+      hideLoader();
+      alert("تعذر توليد الرابط، تأكد من اتصال الإنترنت.");
+    }
   }
 
   function renderRequests() {
@@ -757,7 +1115,6 @@
     }
 
     container.innerHTML = state.requests.map((r, idx) => {
-      const courseObj = state.courses.find(c => c.name === r.course) || {};
       return `
         <div class="student-item">
           <div class="student-top">
@@ -770,6 +1127,7 @@
           <div class="actions-row">
             ${r.status !== 'مقبول' ? `<button class="btn btn-success btn-sm" onclick="acceptRequest(${idx})">✅ قبول وتثبيت</button>` : ''}
             <button class="btn btn-primary btn-sm" onclick="sendScheduleToRequest(${idx})">📅 إرسال المواعيد واتساب</button>
+            <a href="sms:${r.phone}" class="btn btn-outline btn-sm">✉️ رسالة نصية</a>
             <button class="btn btn-danger btn-sm" onclick="deleteRequest(${idx})">🗑️ حذف</button>
           </div>
         </div>
@@ -779,14 +1137,23 @@
 
   async function acceptRequest(idx) {
     const r = state.requests[idx];
-    const courseObj = state.courses.find(c => c.name === r.course);
+    let courseName = r.course;
+    let branch = "";
+    if (r.course.includes(" - ")) {
+      const parts = r.course.split(" - ");
+      courseName = parts[0].trim();
+      branch = parts[1].trim();
+    }
+    const courseObj = state.courses.find(c => c.name === courseName);
     const fee = courseObj ? courseObj.fee : 0;
 
     state.students.push({
       id: "ST-" + Date.now(),
       name: r.name,
       phone: r.phone,
-      course: r.course,
+      parentPhone: "",
+      course: courseName,
+      branch: branch,
       fee: fee,
       status: "نشط",
       token: "TK-" + Math.random().toString(36).substring(2, 10) + Date.now().toString(36),
@@ -794,14 +1161,15 @@
     });
     state.requests[idx].status = "مقبول";
     if (await pushToCloud()) {
-      alert(`تم نقل الطالب (${r.name}) إلى قائمة الطلاب النشطين في دورة (${r.course}).`);
+      alert(`تم نقل الطالب (${r.name}) إلى دورة (${courseName}).`);
       renderAll();
     }
   }
 
   function sendScheduleToRequest(idx) {
     const r = state.requests[idx];
-    const c = state.courses.find(item => item.name === r.course) || {};
+    const baseCourseName = r.course.split(" - ")[0].trim();
+    const c = state.courses.find(item => item.name === baseCourseName) || {};
     const msg = `السلام عليكم طالبي المتميز *${r.name}* 🌹\n` +
       `نرحب بك في دورة *(${r.course})* في مركز الريادة - جبلة، ونعلمك بمواعيد الدورة المعتمدة:\n` +
       `• *تاريخ الانطلاق:* ${c.startDate || "سيحدد قريباً"}\n` +
@@ -817,25 +1185,7 @@
     if (await pushToCloud()) renderAll();
   }
 
-  // --- إدارة الدورات والمواعيد ---
-  function renderCourses() {
-    const container = document.getElementById("courses-list");
-    container.innerHTML = state.courses.map(c => `
-      <div class="student-item">
-        <div class="student-top">
-          <div>
-            <div class="student-name">${c.name}</div>
-            <div class="student-meta">💰 القسط: ${formatSYP(c.fee)}</div>
-            <div class="student-meta" style="color:var(--primary); margin-top:4px;">
-              🗓️ الانطلاق: ${c.startDate || "غير محدد"} | ⏰ ${c.schedule || "غير محدد"} (${c.time || "غير محدد"})
-            </div>
-          </div>
-          <button class="btn btn-outline btn-sm" onclick="openCourseModal('${c.id}')">✏️ المواعيد</button>
-        </div>
-      </div>
-    `).join("");
-  }
-
+  // --- تعديل الدورات ---
   function openCourseModal(id = null) {
     if (id) {
       const c = state.courses.find(item => item.id === id);
@@ -870,7 +1220,14 @@
 
     if (id) {
       const idx = state.courses.findIndex(c => c.id === id);
-      if (idx > -1) state.courses[idx] = { id, name, fee, startDate, schedule, time };
+      if (idx > -1) {
+        const oldName = state.courses[idx].name;
+        state.courses[idx] = { id, name, fee, startDate, schedule, time };
+        if (oldName !== name) {
+          state.students.forEach(st => { if (st.course === oldName) st.course = name; });
+          if (state.openedCourseName === oldName) state.openedCourseName = name;
+        }
+      }
     } else {
       state.courses.push({ id: "C-" + Date.now(), name, fee, startDate, schedule, time });
     }
@@ -878,6 +1235,7 @@
     closeModal("modal-course");
     if (await pushToCloud()) {
       initAdminFilters();
+      if (state.openedCourseName) openCourseDetail(state.openedCourseName);
       renderAll();
     }
   }
@@ -914,18 +1272,50 @@
 
   function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
-  // --- منطق واجهة الطالب (التسجيل الذاتي + كشف الحساب) ---
+  // --- واجهة الطالب (التسجيل الذاتي لمرة واحدة + كشف الحساب) ---
   let publicCoursesCache = [];
-  async function loadPublicCourses() {
+  async function initOneTimeRegisterPage(inviteCode) {
+    const body = document.getElementById("reg-form-body");
+    if (!inviteCode) {
+      body.innerHTML = `<div style="text-align:center; padding:16px; color:var(--danger); font-weight:700;">🚫 عذراً، لا يمكن فتح استمارة التسجيل إلا عبر رابط دعوة خاص من الأستاذ إحسان قسّام.</div>`;
+      return;
+    }
+    state.activeInviteCode = inviteCode;
+
     try {
-      const res = await fetch(`${API_URL}?action=public_courses`);
+      const res = await fetch(`${API_URL}?action=check_invite&invite=${encodeURIComponent(inviteCode)}`);
       const data = await res.json();
+      if (data.error) {
+        body.innerHTML = `<div style="text-align:center; padding:16px; color:var(--danger); font-weight:700;">🚫 ${data.error}</div>`;
+        return;
+      }
+
       publicCoursesCache = data.courses || [];
+      body.innerHTML = `
+        <label>الاسم الثلاثي للطالب *</label>
+        <input type="text" id="reg-name" placeholder="اكتب اسمك الثلاثي الكامل" />
+        <label>رقم هاتف الطالب (واتساب) *</label>
+        <input type="tel" id="reg-phone" placeholder="مثال: 0933XXXXXX" />
+        <label>الدورة المطلوبة *</label>
+        <select id="reg-course">
+          <option value="">-- اختر الدورة --</option>
+          ${publicCoursesCache.map(c => `<option value="${c.name}">${c.name}</option>`).join("")}
+        </select>
+        <div id="reg-branch-wrap" class="hidden">
+          <label>الفرع لطلاب البكالوريا *</label>
+          <select id="reg-branch">
+            <option value="علمي">علمي</option>
+            <option value="أدبي">أدبي</option>
+          </select>
+        </div>
+        <div id="reg-course-info" style="font-size:12px; color:var(--primary); margin-bottom:12px; background:#f0f9ff; padding:8px; border-radius:8px;" class="hidden"></div>
+        <button class="btn btn-success" onclick="submitRegistration()">إرسال طلب التسجيل</button>
+      `;
+
       const sel = document.getElementById("reg-course");
-      sel.innerHTML = `<option value="">-- اختر الدورة --</option>` +
-        publicCoursesCache.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
       sel.onchange = function() {
         const c = publicCoursesCache.find(item => item.name === sel.value);
+        toggleBranchField("reg-branch-wrap", sel.value);
         const info = document.getElementById("reg-course-info");
         if (c && (c.startDate || c.schedule || c.time)) {
           info.innerHTML = `📅 <b>مواعيد الدورة:</b> الانطلاق (${c.startDate || "قريباً"}) | الأيام (${c.schedule || "قريباً"}) | الساعة (${c.time || "قريباً"})`;
@@ -935,27 +1325,35 @@
         }
       };
     } catch (e) {
-      alert("تعذر تحميل قائمة الدورات.");
+      body.innerHTML = `<div style="text-align:center; color:var(--danger);">تعذر الاتصال بالسيرفر، تأكد من اتصال الإنترنت.</div>`;
     }
   }
 
   async function submitRegistration() {
     const name = document.getElementById("reg-name").value.trim();
     const phone = document.getElementById("reg-phone").value.trim();
-    const course = document.getElementById("reg-course").value;
-    if (!name || !phone || !course) return alert("يرجى تعبئة جميع الحقول المطلوبة.");
+    const baseCourse = document.getElementById("reg-course").value;
+    if (!name || !phone || !baseCourse) return alert("يرجى تعبئة جميع الحقول المطلوبة.");
+
+    const course = isBaccalaureateCourse(baseCourse)
+      ? `${baseCourse} - ${document.getElementById("reg-branch").value}`
+      : baseCourse;
 
     showLoader("جارٍ إرسال طلبك للأستاذ إحسان قسّام...");
     try {
       const res = await fetch(API_URL, {
         method: "POST",
-        body: JSON.stringify({ action: "register_request", name, phone, course })
+        body: JSON.stringify({ action: "register_request", invite: state.activeInviteCode, name, phone, course })
       });
       const data = await res.json();
       hideLoader();
+      if (data.error) {
+        alert(data.error);
+        return;
+      }
       if (data.status === "ok") {
-        document.getElementById("view-register").innerHTML = `
-          <div class="card" style="text-align:center; padding:30px 16px;">
+        document.getElementById("reg-form-body").innerHTML = `
+          <div style="text-align:center; padding:20px 10px;">
             <div style="font-size:46px; margin-bottom:10px;">✅</div>
             <h3 style="color:var(--success); margin:0 0 8px;">تم استلام طلب تسجيلك بنجاح!</h3>
             <p style="font-size:14px; color:var(--text);">شكراً لك <b>${name}</b>، تم تسجيل رغبتك في دورة <b>(${course})</b>، وسيتواصل معك <b>الأستاذ إحسان قسّام</b> عبر الواتساب فور اعتماد المواعيد.</p>
@@ -990,7 +1388,7 @@
       }).join("");
 
       box.innerHTML = `
-        <div style="background:#f8fafc; padding:12px; border-radius:10px; margin-bottom:14px; font-size:13px;">
+        <div style="background:#faf8f5; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px; font-size:13px;">
           <div>👤 <b>الطالب:</b> ${data.name}</div>
           <div style="margin-top:4px;">📚 <b>الدورة:</b> ${data.course} | 💰 <b>القسط الشهري:</b> ${formatSYP(data.fee)}</div>
           <div style="margin-top:4px; color:var(--primary);">🗓️ <b>المواعيد:</b> ${cInfo.schedule || "غير محدد"} | ⏰ ${cInfo.time || "غير محدد"}</div>
