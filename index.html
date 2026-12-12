@@ -16,13 +16,18 @@
     :root {
       --primary: #0c3b47;
       --primary-light: #16596b;
+      --burgundy: #6b1426;
+      --royal-blue: #102a4c;
       --gold: #c59b27;
       --gold-light: #fef3c7;
+      --ivory: #fbf8f1;
+      --cream: #f4eee1;
       --bg: #f6f4ef;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
       --success: #15803d;
+      --warning: #b45309;
       --danger: #dc2626;
       --border: #e5e0d5;
     }
@@ -72,12 +77,10 @@
       background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px;
       box-shadow: 0 3px 10px rgba(0,0,0,0.04); border: 1px solid var(--border);
     }
-    .card-title { font-size: 15px; font-weight: 800; color: var(--primary); margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-title { font-size: 15px; font-weight: 800; color: var(--primary); margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Financial Summary Grid */
-    .fin-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0;
-    }
+    .fin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
     .fin-box {
       background: #faf8f5; border: 1px solid var(--border); border-radius: 10px; padding: 8px 6px; text-align: center;
     }
@@ -100,6 +103,7 @@
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); color: white; }
     .btn-gold { background: linear-gradient(135deg, #b45309, var(--gold)); color: white; }
+    .btn-burgundy { background: linear-gradient(135deg, var(--burgundy), #8f1d35); color: white; }
     .btn-success { background: var(--success); color: white; }
     .btn-danger { background: var(--danger); color: white; }
     .btn-outline { background: #fff; border: 1px solid var(--primary); color: var(--primary); }
@@ -113,8 +117,11 @@
     .pill.active { background: var(--primary); color: white; }
     .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap; }
     .badge-paid { background: #dcfce7; color: #166534; }
+    .badge-partial { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .badge-unpaid { background: #fee2e2; color: #991b1b; }
     .badge-branch { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .badge-private { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+    .badge-tasmee { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
 
     /* Student Item & Dynamic Name Colors */
     .student-item {
@@ -122,13 +129,37 @@
       background: #fff; position: relative; transition: 0.2s;
     }
     .student-item.is-paid { border-right: 4px solid var(--success); }
+    .student-item.is-partial { border-right: 4px solid #d97706; }
     .student-item.is-unpaid { border-right: 4px solid var(--danger); }
     .student-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
     .student-name { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .name-paid { color: #15803d !important; }
+    .name-partial { color: #b45309 !important; }
     .name-unpaid { color: #dc2626 !important; }
     .student-meta { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+    .student-schedule-pill {
+      display: inline-block; margin-top: 5px; padding: 4px 9px; border-radius: 8px;
+      background: #e0f2fe; color: #075985; font-size: 11px; font-weight: 700; border: 1px solid #bae6fd;
+    }
     .actions-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+    /* Installment History Item (Tasmee / Flexible) */
+    .inst-row {
+      display: flex; justify-content: space-between; align-items: center; padding: 9px 12px;
+      border: 1px solid #bbf7d0; background: #f0fdf4; border-radius: 10px; margin-bottom: 6px;
+    }
+    .inst-row-info { font-size: 13px; }
+
+    /* Private Schedule Board */
+    .priv-board {
+      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .priv-board-title { font-size: 12px; font-weight: 800; color: #075985; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .priv-board-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12px; padding: 4px 0; border-bottom: 1px dashed #cbd5e1;
+    }
+    .priv-board-row:last-child { border-bottom: none; }
 
     /* Course Folder Card */
     .course-card {
@@ -151,6 +182,25 @@
     .month-box.paid { background: #dcfce7; border-color: #22c55e; color: #14532d; }
     .month-box .m-name { font-weight: 800; font-size: 13px; }
     .month-box .m-status { font-size: 11px; margin-top: 2px; }
+
+    /* Private Sessions Days Grid (1 to 31) */
+    .days-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px;
+    }
+    .day-cell {
+      border: 1px solid var(--border); border-radius: 10px; padding: 9px 2px; text-align: center;
+      cursor: pointer; background: #faf8f5; font-weight: 800; font-size: 14px; color: var(--text);
+      transition: 0.15s; user-select: none;
+    }
+    .day-cell:active { transform: scale(0.94); }
+    .day-cell.attended {
+      background: #15803d; border-color: #166534; color: #ffffff;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
+    }
+    .session-summary-card {
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 12px;
+      margin-top: 12px; display: flex; justify-content: space-between; align-items: center;
+    }
 
     /* Bottom Nav */
     .bottom-nav {
@@ -175,12 +225,12 @@
 
     /* Modal & Loader */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 100;
-      display: flex; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-box {
-      background: #fff; border-radius: 16px; width: 100%; max-width: 460px; max-height: 88vh;
-      overflow-y: auto; padding: 18px; position: relative; border-top: 4px solid var(--gold);
+      background: #fff; border-radius: 16px; width: 100%; max-width: 480px; max-height: 90vh;
+      overflow-y: auto; padding: 16px; position: relative; border-top: 4px solid var(--gold);
     }
     .loader-overlay {
       position: fixed; inset: 0; background: rgba(246, 244, 239, 0.9); z-index: 200;
@@ -215,6 +265,21 @@
       border: 1px solid var(--border); border-radius: 10px; margin-bottom: 6px; background: #faf8f5;
     }
     .bc-item.sent { background: #dcfce7; border-color: #86efac; }
+
+    /* Gender Switcher in Certificate Modal */
+    .gender-toggle {
+      display: flex; gap: 8px; margin-bottom: 10px;
+    }
+    .gender-btn {
+      flex: 1; padding: 8px; border-radius: 10px; border: 1px solid var(--border);
+      background: #faf8f5; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text);
+    }
+    .gender-btn.active-male {
+      background: var(--royal-blue); color: #fff; border-color: var(--royal-blue);
+    }
+    .gender-btn.active-female {
+      background: var(--burgundy); color: #fde68a; border-color: var(--burgundy);
+    }
   </style>
 </head>
 <body>
@@ -257,7 +322,7 @@
     <div style="text-align:center; padding-bottom:8px;">
       <div style="font-size:12px; color:var(--gold); font-weight:800;">✒️ السجل الأكاديمي والمالي</div>
       <h2 class="amiri" style="margin:2px 0; color:var(--primary); font-size:22px;">مدرس اللغة العربية إحسان قسّام</h2>
-      <p style="margin:0; color:var(--muted); font-size:12px;">كشف الأقساط الشهرية ومواعيد الدورة</p>
+      <p style="margin:0; color:var(--muted); font-size:12px;">كشف الأقساط والجلسات ومواعيد الدورة</p>
       <div class="ornament-divider">❖</div>
     </div>
     <div id="statement-content">جارٍ التحقق من البيانات...</div>
@@ -283,8 +348,11 @@
       <div id="courses-overview">
         <div class="card" style="padding:12px 15px;">
           <div class="card-title" style="margin:0;">
-            <span>📚 الدورات والمواعيد (اضغط على الدورة لعرض طلابها)</span>
-            <button class="btn btn-primary btn-sm" onclick="openCourseModal()">+ دورة</button>
+            <span>📚 الدورات والتسميع والخاص</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-gold btn-sm" onclick="openMasterScheduleModal()">📅 البرنامج الأسبوعي</button>
+              <button class="btn btn-primary btn-sm" onclick="openCourseModal()">+ دورة جديدة</button>
+            </div>
           </div>
         </div>
         <div id="courses-list"></div>
@@ -307,6 +375,9 @@
             <a id="cd-wa-group-link" href="#" target="_blank" style="color:#15803d; font-weight:800; text-decoration:none;">فتح المجموعة ↗️</a>
           </div>
 
+          <!-- لوحة جدول مواعيد طلاب الدروس الخاصة -->
+          <div id="cd-private-schedule-board" class="priv-board hidden"></div>
+
           <!-- الملخص المالي الشامل للدورة -->
           <div class="fin-grid" id="cd-financial-summary"></div>
           
@@ -314,6 +385,7 @@
             <select id="cd-month" onchange="renderCourseStudents()" style="margin:0; width:135px; padding:6px 8px; font-size:12px;"></select>
             <button class="pill active" id="cd-filter-all" onclick="setCoursePayFilter('all')">الكل</button>
             <button class="pill" id="cd-filter-paid" onclick="setCoursePayFilter('paid')">🟢 المسددون</button>
+            <button class="pill" id="cd-filter-partial" onclick="setCoursePayFilter('partial')" style="display:none;">🟡 دفعة جزئية</button>
             <button class="pill" id="cd-filter-unpaid" onclick="setCoursePayFilter('unpaid')">🔴 غير المسددين</button>
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
@@ -424,6 +496,21 @@
   </div>
 </div>
 
+<!-- نافذة البرنامج الأسبوعي الشامل -->
+<div id="modal-master-schedule" class="modal-bg hidden">
+  <div class="modal-box" style="text-align:center;">
+    <div class="card-title">
+      <span>📅 البرنامج الأسبوعي الشامل للدورات والخاص</span>
+      <button class="btn btn-sm" style="background:#eee;" onclick="closeModal('modal-master-schedule')">✕</button>
+    </div>
+    <p style="font-size:11px; color:var(--muted); margin:-6px 0 10px;">
+      يجمع تلقائياً مواعيد جميع الدورات والتسميع والدروس الخاصة موزعة على أيام الأسبوع:
+    </p>
+    <canvas id="schedule-canvas" width="1080" height="1350" style="width:100%; border-radius:12px; border:2px solid var(--gold); margin-bottom:12px; box-shadow:0 4px 14px rgba(0,0,0,0.12);"></canvas>
+    <button class="btn btn-gold" onclick="downloadMasterSchedule()">⬇️ حفظ البرنامج الأسبوعي كصورة على الهاتف</button>
+  </div>
+</div>
+
 <!-- نافذة إضافة / تعديل طالب -->
 <div id="modal-student" class="modal-bg hidden">
   <div class="modal-box">
@@ -447,23 +534,67 @@
         <option value="أدبي">أدبي</option>
       </select>
     </div>
-    <label>القسط الشهري الثابت (بالليرة السورية ل.س) *</label>
+    <div id="st-private-schedule-wrap" class="hidden">
+      <label>أيام وساعات دروس الطالب الأسبوعية (لمنع التعارض)</label>
+      <input type="text" id="st-private-schedule" oninput="checkPrivateScheduleConflict()" placeholder="مثال: السبت 1:00 ، الأحد 2:00 ، الخميس 4:00" />
+      <div id="st-conflict-alert" class="hidden" style="margin:-6px 0 12px; padding:8px 10px; background:#fee2e2; color:#991b1b; border-radius:8px; font-size:12px; font-weight:700;"></div>
+    </div>
+    <label id="st-fee-label">القسط الشهري الثابت (بالليرة السورية ل.س) *</label>
     <input type="number" id="st-fee" placeholder="مثال: 200000" />
     <button class="btn btn-primary" onclick="saveStudent()">حفظ بيانات الطالب</button>
   </div>
 </div>
 
-<!-- نافذة إدارة دفعات الطالب الشهرية -->
+<!-- نافذة إدارة دفعات الطالب (شهري / جلسات خاص / دفعات مرنة للتسميع) -->
 <div id="modal-payments" class="modal-bg hidden">
   <div class="modal-box">
     <div class="card-title">
-      <span id="pay-modal-title">سجل الأقساط الشهرية</span>
+      <span id="pay-modal-title">سجل الأقساط والدفعات</span>
       <button class="btn btn-sm" style="background:#eee;" onclick="closeModal('modal-payments')">✕</button>
     </div>
     <p id="pay-modal-sub" style="font-size:12px; color:var(--muted); margin:-6px 0 12px;"></p>
-    <div class="months-grid" id="pay-months-grid"></div>
+
+    <!-- 1. وضع الدورات الشهرية العادية -->
+    <div id="standard-payments-view">
+      <div class="months-grid" id="pay-months-grid"></div>
+    </div>
+
+    <!-- 2. وضع الدروس الخاصة (شبكة أيام الشهر 1 - 31) -->
+    <div id="private-sessions-view" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <label style="margin:0;">اختر الشهر لتسجيل الجلسات:</label>
+        <select id="ps-month-select" onchange="renderPrivateDaysGrid()" style="margin:0; width:155px; padding:6px 10px; font-size:13px;"></select>
+      </div>
+      <div style="font-size:11px; color:var(--muted); margin-bottom:6px;">
+        اضغط على رقم اليوم لتثبيت حضور الجلسة (بالأخضر)، واضغط مجدداً للتراجع:
+      </div>
+      <div class="days-grid" id="ps-days-grid"></div>
+      <div class="session-summary-card" id="ps-summary-box"></div>
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn btn-primary btn-sm" style="flex:1;" onclick="savePrivateSessions()">💾 حفظ الجلسات</button>
+        <button class="btn btn-success btn-sm" style="flex:1;" onclick="sendPrivateReceiptWA()">📲 إرسال كشف الجلسات واتساب</button>
+      </div>
+    </div>
+
+    <!-- 3. وضع دورة التسميع / الدفعات المرنة المفتوحة -->
+    <div id="tasmee-payments-view" class="hidden">
+      <div class="fin-grid" id="tasmee-modal-summary" style="margin-top:0;"></div>
+
+      <div style="background:#faf8f5; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
+        <label style="color:var(--primary);">➕ تسجيل دفعة جديدة للطالب (أي مبلغ يسدده):</label>
+        <div style="display:flex; gap:8px; margin-bottom:8px;">
+          <input type="number" id="ts-new-amount" placeholder="المبلغ المدفوع (ل.س)" style="margin:0; flex:1;" />
+          <input type="text" id="ts-new-note" placeholder="ملاحظة (مثال: دفعة أولى)" style="margin:0; flex:1;" />
+        </div>
+        <button class="btn btn-success btn-sm" style="width:100%;" onclick="addFlexibleInstallment()">✅ تثبيت الدفعة وحساب المتبقي</button>
+      </div>
+
+      <div style="font-size:12px; font-weight:800; color:var(--primary); margin-bottom:6px;">سجل الدفعات المسددة:</div>
+      <div id="tasmee-installments-list" style="max-height:190px; overflow-y:auto;"></div>
+    </div>
+
     <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:8px;">
-      <button class="btn btn-success btn-sm" style="width:100%;" onclick="sendFullStatementWA()">📲 إرسال رابط كشف الحساب للطالب</button>
+      <button class="btn btn-success btn-sm" style="width:100%;" onclick="sendFullStatementWA()">📲 إرسال رابط كشف الحساب الدائم للطالب</button>
       <button id="btn-send-group-wa" class="btn btn-gold btn-sm hidden" style="width:100%;" onclick="sendCourseGroupWA()">💬 إرسال رابط مجموعة الواتساب للدورة</button>
     </div>
   </div>
@@ -478,15 +609,21 @@
     </div>
     <input type="hidden" id="c-id" />
     <label>اسم الدورة *</label>
-    <input type="text" id="c-name" placeholder="مثال: البكالوريا" />
-    <label>القسط الشهري الافتراضي (ل.س)</label>
-    <input type="number" id="c-fee" placeholder="0 لنظام الخاص" />
+    <input type="text" id="c-name" placeholder="مثال: البكالوريا أو دورة تسميع أو دروس خاصة" />
+    <label>نوع المحاسبة المالية *</label>
+    <select id="c-billing-type" onchange="onCourseBillingTypeChange()">
+      <option value="monthly">قسط شهري ثابت</option>
+      <option value="installments">دورة تسميع / رسم إجمالي (دفعات مرنة ومتعددة)</option>
+      <option value="session">دروس خاصة (حساب بالجلسة الواحدة)</option>
+    </select>
+    <label id="c-fee-label">القسط الشهري الافتراضي (ل.س)</label>
+    <input type="number" id="c-fee" placeholder="مثال: 200000" />
     <label>تاريخ انطلاق الدورة</label>
     <input type="text" id="c-start" placeholder="مثال: 15 / 12 / 2026" />
-    <label>أيام الدوام</label>
-    <input type="text" id="c-schedule" placeholder="مثال: السبت - الاثنين - الأربعاء" />
-    <label>ساعة الدورة</label>
-    <input type="text" id="c-time" placeholder="مثال: الساعة 4:00 عصراً" />
+    <label>أيام الدوام (مثال: السبت - الاثنين - الأربعاء)</label>
+    <input type="text" id="c-schedule" placeholder="السبت - الاثنين - الأربعاء" />
+    <label>ساعة الدورة (مثال: 4:00 عصراً)</label>
+    <input type="text" id="c-time" placeholder="4:00 عصراً" />
     <label>رابط مجموعة / مجتمع الواتساب للدورة (اختياري)</label>
     <input type="url" id="c-wa-link" placeholder="https://chat.whatsapp.com/..." dir="ltr" />
     <button class="btn btn-primary" onclick="saveCourse()">حفظ بيانات الدورة</button>
@@ -504,7 +641,7 @@
     <label>الفئة المستهدفة</label>
     <select id="bc-target" onchange="renderBroadcastList()">
       <option value="all">جميع طلاب الدورة</option>
-      <option value="unpaid">الطلاب غير المسددين للشهر الحالي فقط</option>
+      <option value="unpaid">الطلاب غير المسددين / المتبقي عليهم رصيد</option>
     </select>
     <label>نص الرسالة (سيتم إدراج اسم كل طالب تلقائياً في بدايتها)</label>
     <textarea id="bc-text" rows="3" placeholder="اكتب رسالتك هنا... مثال: نذكركم بأن موعد الحصة القادمة غداً الساعة الرابعة عصراً."></textarea>
@@ -515,18 +652,22 @@
   </div>
 </div>
 
-<!-- نافذة شهادة التقدير وإشعار التفوق الرقمي -->
+<!-- نافذة بطاقة الشكر والتقدير الملكية (مذكّر / مؤنّث) -->
 <div id="modal-cert" class="modal-bg hidden">
   <div class="modal-box" style="text-align:center;">
     <div class="card-title">
-      <span>🏆 شهادة تقدير وتفوق رقمية</span>
+      <span>🏆 بطاقة شكر وتقدير ملكية</span>
       <button class="btn btn-sm" style="background:#eee;" onclick="closeModal('modal-cert')">✕</button>
     </div>
-    <label style="text-align:right;">سبب التكريم (قابل للتعديل)</label>
-    <input type="text" id="cert-reason" oninput="drawCertificateCanvas()" value="لتفوقه العلمي واجتهاده المتميز في مادة اللغة العربية" />
-    <canvas id="cert-canvas" width="900" height="630" style="width:100%; border-radius:12px; border:2px solid var(--gold); margin-bottom:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1);"></canvas>
+    <div class="gender-toggle">
+      <button type="button" id="btn-gender-male" class="gender-btn active-male" onclick="setCertGender('male')">👦 طالب (مذكّر)</button>
+      <button type="button" id="btn-gender-female" class="gender-btn" onclick="setCertGender('female')">👧 طالبة (مؤنّث)</button>
+    </div>
+    <label style="text-align:right;">عبارة التقدير (قابلة للتعديل)</label>
+    <input type="text" id="cert-reason" oninput="drawCertificateCanvas()" value="لتفوّقه العلمي واجتهاده المتميّز في رحاب اللغة العربية" />
+    <canvas id="cert-canvas" width="1080" height="760" style="width:100%; border-radius:12px; border:2px solid var(--gold); margin-bottom:12px; box-shadow:0 6px 18px rgba(107,20,38,0.2);"></canvas>
     <div style="display:flex; gap:8px;">
-      <button class="btn btn-gold" style="flex:1;" onclick="downloadCertificate()">⬇️ حفظ الشهادة كصورة</button>
+      <button class="btn btn-burgundy" style="flex:1;" onclick="downloadCertificate()">⬇️ حفظ البطاقة كصورة</button>
       <button class="btn btn-success" style="flex:1;" onclick="shareCertificateWA()">📲 إرسال عبر واتساب</button>
     </div>
   </div>
@@ -536,13 +677,15 @@
   const API_URL = "https://script.google.com/macros/s/AKfycbxn7vCd-HaK8cK_xv45pXwsG88GeJDoiKsMRGbfG5UsUtv0RRHDjAxdWBJkurEv5RG8NA/exec";
 
   const MONTHS = [
-    { id: "1", name: "كانون الثاني (1)" }, { id: "2", name: "شباط (2)" },
-    { id: "3", name: "آذار (3)" }, { id: "4", name: "نيسان (4)" },
-    { id: "5", name: "أيار (5)" }, { id: "6", name: "حزيران (6)" },
-    { id: "7", name: "تموز (7)" }, { id: "8", name: "آب (8)" },
-    { id: "9", name: "أيلول (9)" }, { id: "10", name: "تشرين الأول (10)" },
-    { id: "11", name: "تشرين الثاني (11)" }, { id: "12", name: "كانون الأول (12)" }
+    { id: "1", name: "كانون الثاني (1)", days: 31 }, { id: "2", name: "شباط (2)", days: 29 },
+    { id: "3", name: "آذار (3)", days: 31 }, { id: "4", name: "نيسان (4)", days: 30 },
+    { id: "5", name: "أيار (5)", days: 31 }, { id: "6", name: "حزيران (6)", days: 30 },
+    { id: "7", name: "تموز (7)", days: 31 }, { id: "8", name: "آب (8)", days: 31 },
+    { id: "9", name: "أيلول (9)", days: 30 }, { id: "10", name: "تشرين الأول (10)", days: 31 },
+    { id: "11", name: "تشرين الثاني (11)", days: 30 }, { id: "12", name: "كانون الأول (12)", days: 31 }
   ];
+
+  const WEEK_DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
 
   let state = {
     password: localStorage.getItem("ihsan_pass") || "",
@@ -555,6 +698,7 @@
     openedCourseName: null,
     activeStudentId: null,
     certStudent: null,
+    certGender: "male",
     tempPhoto: undefined,
     bulkMode: false,
     bulkScope: "course",
@@ -623,44 +767,79 @@
     return (n.includes("بكالوريا") || n.includes("البكالوريا")) && !n.includes("بحرية");
   }
 
-  // استخراج البيانات الإضافية من حقل status للطالب
+  function getCourseBillingType(courseObj) {
+    if (!courseObj) return "monthly";
+    if (courseObj.billingType) return courseObj.billingType;
+    const nameStr = String(courseObj.name || "");
+    if (nameStr.includes("خاص")) return "session";
+    if (nameStr.includes("تسميع")) return "installments";
+    return "monthly";
+  }
+
+  function isSessionCourse(courseObj) {
+    return getCourseBillingType(courseObj) === "session";
+  }
+
+  function isInstallmentCourse(courseObj) {
+    return getCourseBillingType(courseObj) === "installments";
+  }
+
   function parseStudentMeta(st) {
     let parentPhone = st.parentPhone || "";
     let branch = st.branch || "";
+    let privSchedule = st.privSchedule || "";
     const rawStatus = String(st.status || "");
     if (rawStatus.includes("META:")) {
       const parts = rawStatus.replace("META:", "").split("|");
       parts.forEach(p => {
         if (p.startsWith("P=")) parentPhone = p.substring(2);
         if (p.startsWith("B=")) branch = p.substring(2);
+        if (p.startsWith("S=")) privSchedule = p.substring(2);
       });
     }
-    return { parentPhone, branch };
+    return { parentPhone, branch, privSchedule };
   }
 
-  function serializeStudentStatus(parentPhone, branch) {
+  function serializeStudentStatus(parentPhone, branch, privSchedule) {
     const parts = [];
     if (parentPhone) parts.push("P=" + parentPhone.trim());
     if (branch) parts.push("B=" + branch.trim());
+    if (privSchedule) parts.push("S=" + privSchedule.replace(/\|/g, "،").trim());
     return parts.length > 0 ? "META:" + parts.join("|") : "نشط";
   }
 
-  // استخراج وحفظ رابط مجموعة الواتساب للدورة داخل حقل time دون الحاجة لتعديل السيرفر
   function parseCourseData(c) {
     let timeText = String(c.time || "");
     let waLink = c.waLink || "";
+    let billingType = c.billingType || "";
+
+    if (timeText.includes("||TYPE:session")) {
+      billingType = "session";
+      timeText = timeText.replace("||TYPE:session", "").trim();
+    } else if (timeText.includes("||TYPE:installments")) {
+      billingType = "installments";
+      timeText = timeText.replace("||TYPE:installments", "").trim();
+    } else if (!billingType) {
+      const n = String(c.name || "");
+      if (n.includes("خاص")) billingType = "session";
+      else if (n.includes("تسميع")) billingType = "installments";
+      else billingType = "monthly";
+    }
+
     if (timeText.includes("||WA:")) {
       const split = timeText.split("||WA:");
       timeText = split[0].trim();
       waLink = split[1].trim();
     }
-    return { ...c, time: timeText, waLink };
+    return { ...c, time: timeText, waLink, billingType };
   }
 
-  function serializeCourseTime(timeText, waLink) {
-    const t = String(timeText || "").trim();
-    const w = String(waLink || "").trim();
-    return w ? `${t} ||WA:${w}` : t;
+  function serializeCourseTime(timeText, waLink, billingType) {
+    let res = String(timeText || "").trim();
+    if (billingType === "session") res += " ||TYPE:session";
+    else if (billingType === "installments") res += " ||TYPE:installments";
+    if (waLink && waLink.trim()) res += ` ||WA:${waLink.trim()}`;
+    return res.trim();
   }
 
   window.onload = async function() {
@@ -717,7 +896,7 @@
       state.courses = (data.courses || []).map(parseCourseData);
       state.students = (data.students || []).map(st => {
         const meta = parseStudentMeta(st);
-        return { ...st, parentPhone: meta.parentPhone, branch: meta.branch };
+        return { ...st, parentPhone: meta.parentPhone, branch: meta.branch, privSchedule: meta.privSchedule };
       });
       state.requests = data.requests || [];
       state.photo = data.photo || "";
@@ -738,12 +917,12 @@
     try {
       const studentsToSave = state.students.map(st => ({
         ...st,
-        status: serializeStudentStatus(st.parentPhone, st.branch)
+        status: serializeStudentStatus(st.parentPhone, st.branch, st.privSchedule)
       }));
 
       const coursesToSave = state.courses.map(c => ({
         ...c,
-        time: serializeCourseTime(c.time, c.waLink)
+        time: serializeCourseTime(c.time, c.waLink, c.billingType)
       }));
 
       const payload = {
@@ -816,6 +995,7 @@
 
     document.getElementById("filter-month").innerHTML = monthsOpts;
     document.getElementById("cd-month").innerHTML = monthsOpts;
+    document.getElementById("ps-month-select").innerHTML = monthsOpts;
   }
 
   function renderAll() {
@@ -827,27 +1007,110 @@
     document.getElementById("req-badge").innerText = pendingCount > 0 ? `(${pendingCount})` : "";
   }
 
-  // --- بناء بطاقة الطالب الموحدة (مع التذكير التلقائي بالأقساط والشهادة الرقمية) ---
+  // حساب الحالة المالية للطالب حسب نوع الدورة (شهري / جلسات خاص / دفعات مرنة للتسميع)
+  function getStudentMonthStatus(st, monthId) {
+    const cObj = state.courses.find(c => c.name === st.course);
+    const bType = getCourseBillingType(cObj);
+
+    if (bType === "session") {
+      const payEntry = st.payments && st.payments[monthId];
+      const daysArr = (payEntry && Array.isArray(payEntry.days)) ? payEntry.days : [];
+      const count = daysArr.length;
+      const totalAmount = count * Number(st.fee || 0);
+      return { billingType: "session", hasActivity: count > 0, isFullPaid: count > 0, isPartial: false, sessionCount: count, daysArr, totalAmount, remainingAmount: 0, installments: [] };
+    }
+
+    if (bType === "installments") {
+      const instList = (st.payments && Array.isArray(st.payments.installments)) ? st.payments.installments : [];
+      const paidSum = instList.reduce((acc, item) => acc + Number(item.amount || 0), 0);
+      const totalRequired = Number(st.fee || 0);
+      const remaining = Math.max(0, totalRequired - paidSum);
+      const isFull = totalRequired > 0 ? paidSum >= totalRequired : paidSum > 0;
+      const isPart = paidSum > 0 && !isFull;
+      return {
+        billingType: "installments",
+        hasActivity: paidSum > 0,
+        isFullPaid: isFull,
+        isPartial: isPart,
+        sessionCount: instList.length,
+        daysArr: [],
+        totalAmount: paidSum,
+        remainingAmount: remaining,
+        installments: instList
+      };
+    }
+
+    // شهري ثابت
+    const payEntry = st.payments && st.payments[monthId];
+    return {
+      billingType: "monthly",
+      hasActivity: !!payEntry,
+      isFullPaid: !!payEntry,
+      isPartial: false,
+      sessionCount: 0,
+      daysArr: [],
+      totalAmount: payEntry ? Number(payEntry.amount || st.fee || 0) : 0,
+      remainingAmount: payEntry ? 0 : Number(st.fee || 0),
+      installments: []
+    };
+  }
+
+  // --- بناء بطاقة الطالب الموحدة ---
   function buildStudentCardHTML(st, monthFilter, showCourseName = true) {
-    const isPaid = !!(st.payments && st.payments[monthFilter]);
-    const nameClass = isPaid ? "name-paid" : "name-unpaid";
-    const cardClass = isPaid ? "is-paid" : "is-unpaid";
-    const badgeHtml = isPaid
-      ? `<span class="badge badge-paid">🟢 مسدد شهر ${monthFilter}</span>`
-      : `<span class="badge badge-unpaid">🔴 غير مسدد شهر ${monthFilter}</span>`;
+    const mStat = getStudentMonthStatus(st, monthFilter);
+    let nameClass = "name-unpaid";
+    let cardClass = "is-unpaid";
+    if (mStat.isFullPaid) {
+      nameClass = "name-paid";
+      cardClass = "is-paid";
+    } else if (mStat.isPartial) {
+      nameClass = "name-partial";
+      cardClass = "is-partial";
+    }
+
+    let badgeHtml = "";
+    let feeLine = "";
+    if (mStat.billingType === "session") {
+      badgeHtml = mStat.sessionCount > 0
+        ? `<span class="badge badge-paid">🟢 ${mStat.sessionCount} جلسة (${formatSYP(mStat.totalAmount)})</span>`
+        : `<span class="badge badge-unpaid">⚪ 0 جلسات شهر ${monthFilter}</span>`;
+      feeLine = `سعر الجلسة: ${formatSYP(st.fee)}`;
+    } else if (mStat.billingType === "installments") {
+      if (mStat.isFullPaid) {
+        badgeHtml = `<span class="badge badge-paid">🟢 مسدد بالكامل (${formatSYP(mStat.totalAmount)})</span>`;
+      } else if (mStat.isPartial) {
+        badgeHtml = `<span class="badge badge-partial">🟡 مدفوع ${formatSYP(mStat.totalAmount)} | باقي ${formatSYP(mStat.remainingAmount)}</span>`;
+      } else {
+        badgeHtml = `<span class="badge badge-unpaid">🔴 غير مسدد (باقي ${formatSYP(st.fee)})</span>`;
+      }
+      feeLine = `الرسم الكلي: ${formatSYP(st.fee)} (${mStat.installments.length} دفعات)`;
+    } else {
+      badgeHtml = mStat.hasActivity
+        ? `<span class="badge badge-paid">🟢 مسدد شهر ${monthFilter}</span>`
+        : `<span class="badge badge-unpaid">🔴 غير مسدد شهر ${monthFilter}</span>`;
+      feeLine = `القسط: ${formatSYP(st.fee)}`;
+    }
 
     const branchBadge = st.branch ? `<span class="badge badge-branch">${st.branch}</span>` : "";
+    const privScheduleTag = (mStat.billingType === "session" && st.privSchedule)
+      ? `<div><span class="student-schedule-pill">⏰ المواعيد: ${st.privSchedule}</span></div>`
+      : "";
+
     const parentLine = st.parentPhone
       ? `<div class="student-meta">👨‍👩‍👦 ولي الأمر: <b>${st.parentPhone}</b> — <a href="tel:${st.parentPhone}" style="color:var(--primary);text-decoration:none;font-weight:700;">اتصال</a> | <a href="sms:${st.parentPhone}" style="color:var(--primary);text-decoration:none;font-weight:700;">رسالة نصية</a> | <a href="javascript:void(0)" onclick="chatParentWA('${st.id}')" style="color:#15803d;text-decoration:none;font-weight:700;">واتساب</a></div>`
       : "";
 
-    const remindBtn = !isPaid
-      ? `<button class="btn btn-sm" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a;" onclick="sendPaymentReminderWA('${st.id}', '${monthFilter}')">🔔 تذكير بالقسط</button>`
+    const remindBtn = (mStat.billingType !== "session" && !mStat.isFullPaid)
+      ? `<button class="btn btn-sm" style="background:#fef3c7; color:#92400e; border:1px solid #fde68a;" onclick="sendPaymentReminderWA('${st.id}', '${monthFilter}')">🔔 تذكير بالرصيد</button>`
       : "";
 
     const checkboxHtml = state.bulkMode
       ? `<input type="checkbox" ${state.selectedIds.has(st.id) ? "checked" : ""} onchange="toggleSelectStudent('${st.id}')" />`
       : "";
+
+    let payBtnText = "💳 الأقساط";
+    if (mStat.billingType === "session") payBtnText = "🗓️ الجلسات";
+    else if (mStat.billingType === "installments") payBtnText = "💰 الدفعات";
 
     return `
       <div class="student-item ${cardClass}">
@@ -857,17 +1120,18 @@
             <div>
               <div class="student-name ${nameClass}">${st.name} ${branchBadge}</div>
               <div class="student-meta">
-                ${showCourseName ? `📚 ${st.course} | ` : ""}💰 ${formatSYP(st.fee)} | 📞 ${st.phone}
+                ${showCourseName ? `📚 ${st.course} | ` : ""}💰 ${feeLine} | 📞 ${st.phone}
               </div>
+              ${privScheduleTag}
               ${parentLine}
             </div>
           </div>
           ${badgeHtml}
         </div>
         <div class="actions-row">
-          <button class="btn btn-success btn-sm" onclick="openPaymentsModal('${st.id}')">💳 الأقساط</button>
+          <button class="btn btn-success btn-sm" onclick="openPaymentsModal('${st.id}')">${payBtnText}</button>
           ${remindBtn}
-          <button class="btn btn-gold btn-sm" onclick="openCertificateModal('${st.id}')">🏆 شهادة</button>
+          <button class="btn btn-burgundy btn-sm" onclick="openCertificateModal('${st.id}')">🏆 بطاقة تكريم</button>
           <a href="tel:${st.phone}" class="btn btn-outline btn-sm">📞 اتصال</a>
           <a href="sms:${st.phone}" class="btn btn-outline btn-sm">✉️ نصية</a>
           <button class="btn btn-outline btn-sm" onclick="chatStudentWA('${st.id}')">💬 واتساب</button>
@@ -878,14 +1142,231 @@
     `;
   }
 
-  // --- التذكير التلقائي بالأقساط ---
+  // --- البرنامج الأسبوعي الشامل ---
+  function normalizeArabicDay(d) {
+    return String(d || "").replace(/[أإآ]/g, "ا").trim();
+  }
+
+  function parseScheduleItemsForMaster(text, labelTitle, categoryType) {
+    const items = [];
+    const norm = String(text || "");
+    if (!norm.trim()) return items;
+
+    const dayRegex = /(السبت|الأحد|الاحد|الاثنين|الإثنين|الثلاثاء|الأربعاء|الاربعاء|الخميس|الجمعة)/g;
+    const matches = [...norm.matchAll(dayRegex)];
+    if (matches.length === 0) return items;
+
+    for (let i = 0; i < matches.length; i++) {
+      const rawDay = matches[i][0];
+      const normDay = normalizeArabicDay(rawDay);
+      const startIdx = matches[i].index + rawDay.length;
+      const endIdx = (i + 1 < matches.length) ? matches[i + 1].index : norm.length;
+      let segment = norm.substring(startIdx, endIdx).replace(/^[\s،,\-\/:]+|[\s،,\-\/:]+$/g, "").trim();
+
+      items.push({
+        dayKey: normDay,
+        timeText: segment,
+        title: labelTitle,
+        type: categoryType
+      });
+    }
+    return items;
+  }
+
+  function buildWeeklyScheduleMap() {
+    const map = {};
+    WEEK_DAYS.forEach(d => { map[normalizeArabicDay(d)] = []; });
+
+    state.courses.forEach(c => {
+      if (isSessionCourse(c)) return;
+      const schedStr = String(c.schedule || "").trim();
+      const timeStr = String(c.time || "").trim();
+      if (!schedStr) return;
+
+      const entries = parseScheduleItemsForMaster(schedStr, c.name, "course");
+      entries.forEach(ent => {
+        const finalTime = ent.timeText ? ent.timeText : (timeStr || "غير محدد");
+        if (map[ent.dayKey]) {
+          map[ent.dayKey].push({
+            title: `📚 دورة: ${ent.title}`,
+            time: finalTime,
+            type: "course"
+          });
+        }
+      });
+    });
+
+    state.students.forEach(st => {
+      const cObj = state.courses.find(c => c.name === st.course);
+      if (!isSessionCourse(cObj) || !st.privSchedule) return;
+
+      const entries = parseScheduleItemsForMaster(st.privSchedule, st.name, "private");
+      entries.forEach(ent => {
+        if (map[ent.dayKey]) {
+          map[ent.dayKey].push({
+            title: `👤 خاص: ${ent.title}`,
+            time: ent.timeText || "موعد خاص",
+            type: "private"
+          });
+        }
+      });
+    });
+
+    return map;
+  }
+
+  function openMasterScheduleModal() {
+    document.getElementById("modal-master-schedule").classList.remove("hidden");
+    drawMasterScheduleCanvas();
+  }
+
+  function drawMasterScheduleCanvas() {
+    const canvas = document.getElementById("schedule-canvas");
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    const scheduleMap = buildWeeklyScheduleMap();
+
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+    bgGrad.addColorStop(0, "#fbf8f1");
+    bgGrad.addColorStop(1, "#f2eadb");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = "#102a4c";
+    ctx.lineWidth = 14;
+    ctx.strokeRect(20, 20, w - 40, h - 40);
+    ctx.strokeStyle = "#c59b27";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(36, 36, w - 72, h - 72);
+
+    const headGrad = ctx.createLinearGradient(50, 50, w - 50, 195);
+    headGrad.addColorStop(0, "#102a4c");
+    headGrad.addColorStop(1, "#6b1426");
+    ctx.fillStyle = headGrad;
+    ctx.beginPath();
+    ctx.roundRect(54, 54, w - 108, 145, 18);
+    ctx.fill();
+    ctx.strokeStyle = "#c59b27";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = "#fde68a";
+    ctx.font = "bold 24px Cairo, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("✒️ ديوان اللغة العربية — مركز الريادة (جبلة)", w / 2, 102);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 44px Amiri, serif";
+    ctx.fillText("البرنامج الأسبوعي الشامل للدورات والدروس الخاصة", w / 2, 155);
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "600 20px Cairo, sans-serif";
+    ctx.fillText("إعداد وإشراف: مدرس اللغة العربية إحسان قسّام", w / 2, 186);
+
+    let startY = 220;
+    const rowHeight = 145;
+    const rowGap = 10;
+
+    WEEK_DAYS.forEach((dayName) => {
+      const dayKey = normalizeArabicDay(dayName);
+      const slots = scheduleMap[dayKey] || [];
+
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.roundRect(54, startY, w - 108, rowHeight, 14);
+      ctx.fill();
+      ctx.strokeStyle = "#d6cfc2";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = slots.length > 0 ? "#6b1426" : "#64748b";
+      ctx.beginPath();
+      ctx.roundRect(w - 235, startY + 10, 170, rowHeight - 20, 12);
+      ctx.fill();
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "bold 32px Amiri, serif";
+      ctx.textAlign = "center";
+      ctx.fillText(dayName, w - 150, startY + rowHeight / 2 + 10);
+
+      ctx.textAlign = "right";
+      if (slots.length === 0) {
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "600 22px Cairo, sans-serif";
+        ctx.fillText("لا توجد مواعيد مجدولة في هذا اليوم", w - 260, startY + rowHeight / 2 + 8);
+      } else {
+        let curX = w - 255;
+        let curY = startY + 18;
+
+        slots.slice(0, 4).forEach((sl, sIdx) => {
+          const boxW = 365;
+          const boxH = slots.length <= 2 ? 108 : 50;
+          if (sIdx === 2) {
+            curX = w - 255;
+            curY += 56;
+          }
+
+          ctx.fillStyle = sl.type === "course" ? "#eef2ff" : "#fef9c3";
+          ctx.strokeStyle = sl.type === "course" ? "#102a4c" : "#c59b27";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(curX - boxW, curY, boxW, boxH, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = sl.type === "course" ? "#102a4c" : "#6b1426";
+          ctx.font = slots.length <= 2 ? "bold 21px Cairo, sans-serif" : "bold 17px Cairo, sans-serif";
+          const titleShort = sl.title.length > 26 ? sl.title.substring(0, 26) + "..." : sl.title;
+          ctx.fillText(titleShort, curX - 14, curY + (slots.length <= 2 ? 42 : 22));
+
+          ctx.fillStyle = "#334155";
+          ctx.font = slots.length <= 2 ? "700 19px Cairo, sans-serif" : "600 15px Cairo, sans-serif";
+          ctx.fillText(`⏰ ${sl.time}`, curX - 14, curY + (slots.length <= 2 ? 80 : 42));
+
+          curX -= (boxW + 14);
+        });
+      }
+
+      startY += rowHeight + rowGap;
+    });
+
+    ctx.fillStyle = "#64748b";
+    ctx.font = "600 18px Cairo, sans-serif";
+    ctx.textAlign = "center";
+    const todayStr = new Date().toLocaleDateString("ar-SY");
+    ctx.fillText(`تم التوليد تلقائياً من نظام الإدارة الذكي — ${todayStr}`, w / 2, h - 46);
+  }
+
+  function downloadMasterSchedule() {
+    const canvas = document.getElementById("schedule-canvas");
+    const link = document.createElement("a");
+    link.download = `البرنامج_الاسبوعي_احسان_قسام.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+
+  // --- التذكير التلقائي بالأقساط أو المتبقي ---
   function sendPaymentReminderWA(studentId, monthId) {
     const st = state.students.find(s => s.id === studentId);
     if (!st) return;
-    const monthObj = MONTHS.find(m => m.id === String(monthId));
-    const monthName = monthObj ? monthObj.name : monthId;
+    const mStat = getStudentMonthStatus(st, monthId);
     const statementLink = `${getBaseAppUrl()}?mode=statement&token=${st.token}`;
 
+    if (mStat.billingType === "installments") {
+      const msg = `السلام عليكم طالبي المتميز *${st.name}* 🌹\n` +
+        `نود تذكيركم بلطف بالرصيد المالي لدورة *(${st.course})*:\n` +
+        `• *الرسم الكلي للدورة:* ${formatSYP(st.fee)}\n` +
+        `• *المبلغ المسدد حتى الآن:* ${formatSYP(mStat.totalAmount)}\n` +
+        `• *المبلغ المتبقي:* ${formatSYP(mStat.remainingAmount)}\n\n` +
+        `📊 للاطلاع على سجل دفعاتك ومواعيد الدورة، تفضل بزيارة رابطك الخاص:\n${statementLink}\n\n` +
+        `مع تمنياتي لك بالتوفيق والنجاح،\n*مدرس اللغة العربية إحسان قسّام*`;
+      window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
+      return;
+    }
+
+    const monthObj = MONTHS.find(m => m.id === String(monthId));
+    const monthName = monthObj ? monthObj.name : monthId;
     const msg = `السلام عليكم طالبي المتميز *${st.name}* 🌹\n` +
       `نود تذكيركم بلطف باستحقاق القسط الشهري لدورة *(${st.course})*:\n` +
       `• *الشهر المستحق:* ${monthName}\n` +
@@ -895,94 +1376,208 @@
     window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
-  // --- شهادة التقدير والتفوق الرقمية ---
+  // --- بطاقة التقدير والتفوق الملكية (مذكّر / مؤنّث تلقائي + يدوي) ---
+  function detectFemaleName(fullName) {
+    const firstName = String(fullName || "").trim().split(/\s+/)[0] || "";
+    if (!firstName) return false;
+    const maleExceptions = ["حمزة", "أسامة", "اسامة", "قتيبة", "عبيدة", "حذيفة", "معاوية", "طلحة", "عكرمة", "سلمة", "عقبة", "عروة"];
+    if (maleExceptions.includes(firstName)) return false;
+    if (firstName.endsWith("ة") || firstName.endsWith("ى")) return true;
+    const commonFemale = [
+      "زينب", "مريم", "نور", "سارة", "سارا", "ريم", "رغد", "شهد", "ملك", "ملاك", "جود", "جودي",
+      "لين", "ليان", "لينا", "دانا", "تالا", "تولين", "سدرة", "سيلين", "آية", "اية", "إيمان", "ايمان",
+      "بيان", "حنين", "دعاء", "رؤى", "رنا", "رهف", "روان", "زينة", "سحر", "سمر", "سمية", "سناء",
+      "شام", "ضحى", "عائشة", "علا", "غزل", "فاطمة", "فرح", "قمر", "لجين", "لمى", "ليلى", "مرام",
+      "مرح", "منار", "منى", "مها", "مي", "نغم", "نهى", "هبة", "هدى", "هديل", "هناء", "هيا", "وعد", "ياسمين", "يارا"
+    ];
+    return commonFemale.includes(firstName);
+  }
+
   function openCertificateModal(studentId) {
     const st = state.students.find(s => s.id === studentId);
     if (!st) return;
     state.certStudent = st;
+    const autoGender = detectFemaleName(st.name) ? "female" : "male";
     document.getElementById("modal-cert").classList.remove("hidden");
+    setCertGender(autoGender);
+  }
+
+  function setCertGender(gender) {
+    state.certGender = gender;
+    const btnM = document.getElementById("btn-gender-male");
+    const btnF = document.getElementById("btn-gender-female");
+    const reasonInput = document.getElementById("cert-reason");
+
+    if (gender === "female") {
+      btnF.classList.add("active-female");
+      btnM.classList.remove("active-male");
+      if (reasonInput.value.includes("لتفوّقه")) {
+        reasonInput.value = "لتفوّقها العلمي واجتهادها المتميّز في رحاب اللغة العربية";
+      }
+    } else {
+      btnM.classList.add("active-male");
+      btnF.classList.remove("active-female");
+      if (reasonInput.value.includes("لتفوّقها")) {
+        reasonInput.value = "لتفوّقه العلمي واجتهاده المتميّز في رحاب اللغة العربية";
+      }
+    }
     drawCertificateCanvas();
   }
 
   function drawCertificateCanvas() {
     const st = state.certStudent;
     if (!st) return;
+    const isFemale = state.certGender === "female";
     const canvas = document.getElementById("cert-canvas");
     const ctx = canvas.getContext("2d");
     const w = canvas.width;
     const h = canvas.height;
 
-    // خلفية كريمية فاخرة
-    const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, "#fdfbf7");
-    grad.addColorStop(1, "#f4efe4");
-    ctx.fillStyle = grad;
+    const bgGrad = ctx.createRadialGradient(w / 2, h / 2, 60, w / 2, h / 2, 650);
+    bgGrad.addColorStop(0, "#fffdf9");
+    bgGrad.addColorStop(0.65, "#faf4e6");
+    bgGrad.addColorStop(1, "#efe5d1");
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // إطار خارجي كحلي وداخلي ذهبي
-    ctx.strokeStyle = "#0c3b47";
-    ctx.lineWidth = 14;
-    ctx.strokeRect(20, 20, w - 40, h - 40);
+    function drawRoyalCorner(cx, cy, rot) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+
+      ctx.fillStyle = "#102a4c";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(190, 0);
+      ctx.lineTo(0, 190);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = "#c59b27";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(190, 0);
+      ctx.lineTo(0, 190);
+      ctx.stroke();
+
+      ctx.fillStyle = "#6b1426";
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(130, 0);
+      ctx.lineTo(0, 130);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#fde68a";
+      ctx.beginPath();
+      ctx.arc(42, 42, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    drawRoyalCorner(24, 24, 0);
+    drawRoyalCorner(w - 24, 24, Math.PI / 2);
+    drawRoyalCorner(w - 24, h - 24, Math.PI);
+    drawRoyalCorner(24, h - 24, -Math.PI / 2);
+
+    ctx.strokeStyle = "#102a4c";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(24, 24, w - 48, h - 48);
 
     ctx.strokeStyle = "#c59b27";
     ctx.lineWidth = 4;
-    ctx.strokeRect(36, 36, w - 72, h - 72);
+    ctx.strokeRect(40, 40, w - 80, h - 80);
 
-    // علامة مائية خفيفة لحرف الضاد
-    ctx.fillStyle = "rgba(197, 155, 39, 0.08)";
-    ctx.font = "bold 280px Amiri, serif";
+    ctx.strokeStyle = "#6b1426";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(50, 50, w - 100, h - 100);
+
+    ctx.fillStyle = "rgba(197, 155, 39, 0.09)";
+    ctx.font = "bold 340px Amiri, serif";
     ctx.textAlign = "center";
-    ctx.fillText("ض", w / 2, h / 2 + 95);
+    ctx.fillText("ض", w / 2, h / 2 + 115);
 
-    // الترويسة
-    ctx.fillStyle = "#c59b27";
-    ctx.font = "bold 22px Cairo, sans-serif";
-    ctx.fillText("✒️ ديوان اللغة العربية - مركز الريادة (جبلة)", w / 2, 95);
-
-    ctx.fillStyle = "#0c3b47";
-    ctx.font = "bold 52px Amiri, serif";
-    ctx.fillText("شهادة شكر وتقدير", w / 2, 165);
-
-    // خط زخرفي
+    const pillW = 480;
+    const pillH = 44;
+    ctx.fillStyle = "#6b1426";
     ctx.beginPath();
-    ctx.moveTo(260, 188);
-    ctx.lineTo(w - 260, 188);
+    ctx.roundRect((w - pillW) / 2, 74, pillW, pillH, 22);
+    ctx.fill();
+    ctx.strokeStyle = "#c59b27";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#fde68a";
+    ctx.font = "bold 20px Cairo, sans-serif";
+    ctx.fillText("✒️ ديوان اللغة العربية — مركز الريادة (جبلة)", w / 2, 103);
+
+    ctx.fillStyle = "#102a4c";
+    ctx.font = "bold 62px Amiri, serif";
+    ctx.fillText("بطاقة شكر وتقدير", w / 2, 185);
+
+    ctx.strokeStyle = "#c59b27";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(280, 210);
+    ctx.lineTo(w - 280, 210);
+    ctx.stroke();
+
+    ctx.fillStyle = "#6b1426";
+    ctx.font = "bold 20px serif";
+    ctx.fillText("❖", w / 2, 217);
+
+    ctx.fillStyle = "#334155";
+    ctx.font = "bold 25px Cairo, sans-serif";
+    ctx.fillText("يتقدّم مدرّس اللغة العربية إحسان قسّام بخالص التقدير والثناء إلى:", w / 2, 268);
+
+    ctx.fillStyle = "#6b1426";
+    ctx.font = "bold 36px Amiri, serif";
+    ctx.fillText(isFemale ? "« طالبتي المتميّزة »" : "« طالبي المتميّز »", w / 2, 325);
+
+    const nameBoxW = 720;
+    const nameBoxH = 82;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.roundRect((w - nameBoxW) / 2, 348, nameBoxW, nameBoxH, 16);
+    ctx.fill();
     ctx.strokeStyle = "#c59b27";
     ctx.lineWidth = 3;
     ctx.stroke();
 
-    // عبارة طالبي المتميز
-    ctx.fillStyle = "#475569";
-    ctx.font = "bold 24px Cairo, sans-serif";
-    ctx.fillText("يسرّ مدرس اللغة العربية إحسان قسّام أن يتقدّم بخالص التقدير إلى:", w / 2, 240);
+    ctx.fillStyle = "#102a4c";
+    ctx.font = "bold 52px Amiri, serif";
+    ctx.fillText(st.name, w / 2, 405);
 
-    ctx.fillStyle = "#b45309";
-    ctx.font = "bold 30px Cairo, sans-serif";
-    ctx.fillText("طالبي المتميز", w / 2, 290);
-
-    // اسم الطالب بخط بارز
-    ctx.fillStyle = "#0c3b47";
-    ctx.font = "bold 46px Amiri, serif";
-    ctx.fillText(st.name, w / 2, 355);
-
-    // سبب التكريم
-    const reason = document.getElementById("cert-reason").value.trim() || "لتفوقه العلمي واجتهاده المتميز في مادة اللغة العربية";
+    const defaultReason = isFemale
+      ? "لتفوّقها العلمي واجتهادها المتميّز في رحاب اللغة العربية"
+      : "لتفوّقه العلمي واجتهاده المتميّز في رحاب اللغة العربية";
+    const reason = document.getElementById("cert-reason").value.trim() || defaultReason;
     ctx.fillStyle = "#1e293b";
-    ctx.font = "600 22px Cairo, sans-serif";
-    ctx.fillText(reason, w / 2, 415);
+    ctx.font = "700 24px Cairo, sans-serif";
+    ctx.fillText(reason, w / 2, 478);
 
-    ctx.fillStyle = "#64748b";
-    ctx.font = "600 19px Cairo, sans-serif";
     const courseLabel = st.branch ? `${st.course} (${st.branch})` : st.course;
-    ctx.fillText(`دورة: ${courseLabel} — متمنياً له دوام التوفيق والتألق`, w / 2, 458);
+    const wishPhrase = isFemale ? "متمنّياً لها دوام التألّق والنجاح" : "متمنّياً له دوام التألّق والنجاح";
+    ctx.fillStyle = "#6b1426";
+    ctx.font = "700 21px Cairo, sans-serif";
+    ctx.fillText(`دورة: ${courseLabel} — ${wishPhrase}`, w / 2, 522);
 
-    // التوقيع والتاريخ في الأسفل
+    ctx.strokeStyle = "rgba(197, 155, 39, 0.5)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(140, 565);
+    ctx.lineTo(w - 140, 565);
+    ctx.stroke();
+
     const today = new Date().toLocaleDateString("ar-SY");
-    ctx.fillStyle = "#0c3b47";
-    ctx.font = "bold 22px Amiri, serif";
-    ctx.fillText("مدرس اللغة العربية: إحسان قسّام", 240, 540);
-    ctx.font = "600 18px Cairo, sans-serif";
-    ctx.fillText(`التاريخ: ${today}`, w - 220, 540);
+    ctx.fillStyle = "#102a4c";
+    ctx.font = "bold 26px Amiri, serif";
+    ctx.fillText("مدرّس اللغة العربية: إحسان قسّام", 280, 615);
+
+    ctx.fillStyle = "#6b1426";
+    ctx.font = "700 20px Cairo, sans-serif";
+    ctx.fillText(`التاريخ: ${today}`, w - 250, 615);
   }
 
   function downloadCertificate() {
@@ -990,7 +1585,7 @@
     if (!st) return;
     const canvas = document.getElementById("cert-canvas");
     const link = document.createElement("a");
-    link.download = `شهادة_${st.name}.png`;
+    link.download = `بطاقة_تكريم_${st.name}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
   }
@@ -998,44 +1593,76 @@
   function shareCertificateWA() {
     const st = state.certStudent;
     if (!st) return;
+    const isFemale = state.certGender === "female";
     downloadCertificate();
-    const msg = `مبارك التفوق طالبي المتميز *${st.name}* 🏆🌹\n` +
-      `يسعدني منحك هذه الشهادة التقديرية لجهودك المتميزة في مادة اللغة العربية.\n` +
-      `إلى مزيد من النجاح والتألق دائماً،\n*مدرس اللغة العربية إحسان قسّام*`;
+    const msg = isFemale
+      ? `مبارك التفوّق طالبتي المتميّزة *${st.name}* 🏆🌹\n` +
+        `يسعدني منحكِ هذه البطاقة التقديرية لجهودكِ المتميّزة في رحاب اللغة العربية.\n` +
+        `إلى مزيد من النجاح والتألّق دائماً،\n*مدرّس اللغة العربية إحسان قسّام*`
+      : `مبارك التفوّق طالبي المتميّز *${st.name}* 🏆🌹\n` +
+        `يسعدني منحك هذه البطاقة التقديرية لجهودك المتميّزة في رحاب اللغة العربية.\n` +
+        `إلى مزيد من النجاح والتألّق دائماً،\n*مدرّس اللغة العربية إحسان قسّام*`;
     setTimeout(() => {
       window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
     }, 400);
   }
 
-  // --- تبويب الدورات وطلاب كل دورة + الملخص المالي الشامل ---
+  // --- تبويب الدورات وطلاب كل دورة ---
   function renderCourses() {
     const curMonth = String(new Date().getMonth() + 1);
     const container = document.getElementById("courses-list");
     if (state.courses.length === 0) {
-      container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">لا توجد دورات حالياً، اضغط على (+ دورة) لإضافة دورة جديدة.</div>`;
+      container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">لا توجد دورات حالياً، اضغط على (+ دورة جديدة) لإضافة دورة.</div>`;
       return;
     }
     container.innerHTML = state.courses.map(c => {
       const cStudents = state.students.filter(s => s.course === c.name);
-      const paidNow = cStudents.filter(s => s.payments && s.payments[curMonth]).length;
+      const bType = getCourseBillingType(c);
       const waBadge = c.waLink ? `<span class="badge" style="background:#dcfce7;color:#166534;">💬 واتساب</span>` : "";
+
+      let typeBadge = "";
+      if (bType === "session") typeBadge = `<span class="badge badge-private">🗓️ بالجلسة</span>`;
+      else if (bType === "installments") typeBadge = `<span class="badge badge-tasmee">💰 دفعات مرنة</span>`;
+
+      let bottomStats = "";
+      let feeTitle = "القسط";
+      if (bType === "session") {
+        feeTitle = "سعر الجلسة";
+        const totalSessions = cStudents.reduce((acc, s) => acc + getStudentMonthStatus(s, curMonth).sessionCount, 0);
+        const totalAmount = cStudents.reduce((acc, s) => acc + getStudentMonthStatus(s, curMonth).totalAmount, 0);
+        bottomStats = `<span>الشهر الحالي (${curMonth}): <b style="color:var(--primary);">${totalSessions} جلسة</b> (${formatSYP(totalAmount)})</span>`;
+      } else if (bType === "installments") {
+        feeTitle = "الرسم الكلي";
+        const fullCount = cStudents.filter(s => getStudentMonthStatus(s, curMonth).isFullPaid).length;
+        const partCount = cStudents.filter(s => getStudentMonthStatus(s, curMonth).isPartial).length;
+        const unpCount = cStudents.length - fullCount - partCount;
+        bottomStats = `<span>🟢 كامل: ${fullCount} | 🟡 جزئي: ${partCount} | 🔴 غير مسدد: ${unpCount}</span>`;
+      } else {
+        const paidNow = cStudents.filter(s => s.payments && s.payments[curMonth]).length;
+        bottomStats = `<span>الشهر الحالي (${curMonth}): <span style="color:var(--success);">🟢 ${paidNow}</span> / <span style="color:var(--danger);">🔴 ${cStudents.length - paidNow}</span></span>`;
+      }
+
+      const scheduleLine = (bType === "session")
+        ? `⏰ مواعيد فردية مخصصة لكل طالب`
+        : `⏰ ${c.schedule || "الأيام غير محددة"} (${c.time || "الساعة غير محددة"})`;
+
       return `
         <div class="course-card" onclick="openCourseDetail('${c.name}')">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px;">
-            <div class="amiri" style="font-weight:700; font-size:19px; color:var(--primary);">📚 ${c.name} ${waBadge}</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px; flex-wrap:wrap;">
+            <div class="amiri" style="font-weight:700; font-size:19px; color:var(--primary);">📚 ${c.name} ${typeBadge} ${waBadge}</div>
             <div style="display:flex; align-items:center; gap:6px;">
               <span class="badge" style="background:#f6f4ef; color:var(--text); border:1px solid var(--border);">👥 ${cStudents.length} طالب</span>
               <button class="btn btn-sm" style="background:#f1f5f9; padding:4px 8px;" onclick="event.stopPropagation(); openCourseModal('${c.id}')" title="تعديل أو حذف الدورة">⚙️</button>
             </div>
           </div>
           <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">
-            💰 القسط: ${formatSYP(c.fee)} | 🗓️ الانطلاق: ${c.startDate || "غير محدد"}
+            💰 ${feeTitle}: ${formatSYP(c.fee)} | 🗓️ الانطلاق: ${c.startDate || "غير محدد"}
           </div>
           <div style="font-size:12px; color:var(--text); margin-bottom:8px;">
-            ⏰ ${c.schedule || "الأيام غير محددة"} (${c.time || "الساعة غير محددة"})
+            ${scheduleLine}
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px dashed var(--border); font-size:12px; font-weight:700;">
-            <span>الشهر الحالي (${curMonth}): <span style="color:var(--success);">🟢 ${paidNow}</span> / <span style="color:var(--danger);">🔴 ${cStudents.length - paidNow}</span></span>
+            ${bottomStats}
             <span style="color:var(--primary);">عرض الطلاب ⬅️</span>
           </div>
         </div>
@@ -1046,11 +1673,36 @@
   function openCourseDetail(courseName) {
     cancelBulkMode();
     state.openedCourseName = courseName;
+    state.coursePayFilter = "all";
     const c = state.courses.find(item => item.name === courseName) || {};
+    const bType = getCourseBillingType(c);
+
     document.getElementById("courses-overview").classList.add("hidden");
     document.getElementById("course-detail-view").classList.remove("hidden");
     document.getElementById("cd-title").innerText = `دورة: ${courseName}`;
-    document.getElementById("cd-meta").innerText = `🗓️ ${c.schedule || "الأيام غير محددة"} | ⏰ ${c.time || "الساعة غير محددة"} | 💰 القسط: ${formatSYP(c.fee)}`;
+
+    if (bType === "session") {
+      document.getElementById("cd-meta").innerText = `🗓️ نظام الجلسات الفردية | 💰 سعر الجلسة: ${formatSYP(c.fee)}`;
+    } else if (bType === "installments") {
+      document.getElementById("cd-meta").innerText = `🗓️ ${c.schedule || "الأيام غير محددة"} | ⏰ ${c.time || "الساعة غير محددة"} | 💰 الرسم الكلي: ${formatSYP(c.fee)}`;
+    } else {
+      document.getElementById("cd-meta").innerText = `🗓️ ${c.schedule || "الأيام غير محددة"} | ⏰ ${c.time || "الساعة غير محددة"} | 💰 القسط: ${formatSYP(c.fee)}`;
+    }
+
+    // إظهار أو إخفاء قائمة الشهر وزر الدفعة الجزئية حسب نوع الدورة
+    const monthSel = document.getElementById("cd-month");
+    const partBtn = document.getElementById("cd-filter-partial");
+    if (bType === "installments") {
+      monthSel.classList.add("hidden");
+      partBtn.style.display = "inline-block";
+    } else {
+      monthSel.classList.remove("hidden");
+      partBtn.style.display = "none";
+    }
+
+    ["all", "paid", "partial", "unpaid"].forEach(k => {
+      document.getElementById(`cd-filter-${k}`).classList.toggle("active", k === "all");
+    });
 
     const waBar = document.getElementById("cd-wa-group-bar");
     if (c.waLink) {
@@ -1078,7 +1730,7 @@
 
   function setCoursePayFilter(f) {
     state.coursePayFilter = f;
-    ["all", "paid", "unpaid"].forEach(k => {
+    ["all", "paid", "partial", "unpaid"].forEach(k => {
       document.getElementById(`cd-filter-${k}`).classList.toggle("active", k === f);
     });
     renderCourseStudents();
@@ -1089,46 +1741,113 @@
     const query = document.getElementById("cd-search").value.trim().toLowerCase();
     return state.students.filter(st => {
       if (st.course !== state.openedCourseName) return false;
-      if (query && !st.name.toLowerCase().includes(query) && !String(st.phone).includes(query)) return false;
-      const isPaid = !!(st.payments && st.payments[monthFilter]);
-      if (state.coursePayFilter === "paid") return isPaid;
-      if (state.coursePayFilter === "unpaid") return !isPaid;
+      if (query && !st.name.toLowerCase().includes(query) && !String(st.phone).includes(query) && !String(st.privSchedule || "").includes(query)) return false;
+      const mStat = getStudentMonthStatus(st, monthFilter);
+      if (state.coursePayFilter === "paid") return mStat.isFullPaid;
+      if (state.coursePayFilter === "partial") return mStat.isPartial;
+      if (state.coursePayFilter === "unpaid") return !mStat.hasActivity;
       return true;
     });
   }
 
   function renderCourseStudents() {
     const monthFilter = document.getElementById("cd-month").value;
+    const cObj = state.courses.find(item => item.name === state.openedCourseName) || {};
+    const bType = getCourseBillingType(cObj);
     const allInCourse = state.students.filter(s => s.course === state.openedCourseName);
-    const paidStudents = allInCourse.filter(s => s.payments && s.payments[monthFilter]);
-    const paidCount = paidStudents.length;
+    const board = document.getElementById("cd-private-schedule-board");
 
-    // حساب الملخص المالي الشامل للدورة في الشهر المختار
-    const totalExpected = allInCourse.reduce((sum, s) => sum + Number(s.fee || 0), 0);
-    const totalCollected = paidStudents.reduce((sum, s) => sum + Number(s.payments[monthFilter].amount || s.fee || 0), 0);
-    const totalRemaining = Math.max(0, totalExpected - totalCollected);
+    if (bType === "session") {
+      if (allInCourse.length > 0) {
+        board.classList.remove("hidden");
+        board.innerHTML = `
+          <div class="priv-board-title">
+            <span>📅 جدول مواعيد طلاب الخاص الأسبوعي (${allInCourse.length})</span>
+          </div>
+          ${allInCourse.map(s => `
+            <div class="priv-board-row">
+              <span style="font-weight:700; color:var(--primary);">👤 ${s.name}</span>
+              <span style="color:${s.privSchedule ? '#075985' : '#94a3b8'}; font-weight:700;">
+                ${s.privSchedule || "لم تُحدد مواعيد بعد"}
+              </span>
+            </div>
+          `).join("")}
+        `;
+      } else {
+        board.classList.add("hidden");
+      }
 
-    document.getElementById("cd-financial-summary").innerHTML = `
-      <div class="fin-box">
-        <div class="f-lbl">إجمالي الشهر (${monthFilter})</div>
-        <div class="f-val" style="color:var(--primary);">${formatSYP(totalExpected)}</div>
-      </div>
-      <div class="fin-box" style="background:#f0fdf4; border-color:#bbf7d0;">
-        <div class="f-lbl">🟢 المحصّل فعلياً</div>
-        <div class="f-val" style="color:var(--success);">${formatSYP(totalCollected)}</div>
-      </div>
-      <div class="fin-box" style="background:#fef2f2; border-color:#fecaca;">
-        <div class="f-lbl">🔴 المتبقي</div>
-        <div class="f-val" style="color:var(--danger);">${formatSYP(totalRemaining)}</div>
-      </div>
-    `;
+      const totalSessions = allInCourse.reduce((sum, s) => sum + getStudentMonthStatus(s, monthFilter).sessionCount, 0);
+      const totalCollected = allInCourse.reduce((sum, s) => sum + getStudentMonthStatus(s, monthFilter).totalAmount, 0);
+      document.getElementById("cd-financial-summary").innerHTML = `
+        <div class="fin-box">
+          <div class="f-lbl">عدد الطلاب</div>
+          <div class="f-val" style="color:var(--primary);">${allInCourse.length} طالب</div>
+        </div>
+        <div class="fin-box" style="background:#e0f2fe; border-color:#bae6fd;">
+          <div class="f-lbl">🗓️ جلسات شهر (${monthFilter})</div>
+          <div class="f-val" style="color:#075985;">${totalSessions} جلسة</div>
+        </div>
+        <div class="fin-box" style="background:#f0fdf4; border-color:#bbf7d0;">
+          <div class="f-lbl">💰 الإجمالي المستحق</div>
+          <div class="f-val" style="color:var(--success);">${formatSYP(totalCollected)}</div>
+        </div>
+      `;
+      document.getElementById("cd-summary").innerText = `إجمالي طلاب الخاص: ${allInCourse.length} | مجموع جلسات شهر (${monthFilter}): ${totalSessions} جلسة`;
+    } else if (bType === "installments") {
+      board.classList.add("hidden");
+      const totalExpected = allInCourse.reduce((sum, s) => sum + Number(s.fee || 0), 0);
+      const totalCollected = allInCourse.reduce((sum, s) => sum + getStudentMonthStatus(s, monthFilter).totalAmount, 0);
+      const totalRemaining = allInCourse.reduce((sum, s) => sum + getStudentMonthStatus(s, monthFilter).remainingAmount, 0);
 
-    document.getElementById("cd-summary").innerText = `إجمالي طلاب الدورة: ${allInCourse.length} | 🟢 مسددون (${monthFilter}): ${paidCount} | 🔴 غير مسددين: ${allInCourse.length - paidCount}`;
+      const fullCount = allInCourse.filter(s => getStudentMonthStatus(s, monthFilter).isFullPaid).length;
+      const partCount = allInCourse.filter(s => getStudentMonthStatus(s, monthFilter).isPartial).length;
+      const unpCount = allInCourse.length - fullCount - partCount;
+
+      document.getElementById("cd-financial-summary").innerHTML = `
+        <div class="fin-box">
+          <div class="f-lbl">إجمالي رسوم الدورة</div>
+          <div class="f-val" style="color:var(--primary);">${formatSYP(totalExpected)}</div>
+        </div>
+        <div class="fin-box" style="background:#f0fdf4; border-color:#bbf7d0;">
+          <div class="f-lbl">🟢 المحصّل فعلياً</div>
+          <div class="f-val" style="color:var(--success);">${formatSYP(totalCollected)}</div>
+        </div>
+        <div class="fin-box" style="background:#fef2f2; border-color:#fecaca;">
+          <div class="f-lbl">🔴 المتبقي</div>
+          <div class="f-val" style="color:var(--danger);">${formatSYP(totalRemaining)}</div>
+        </div>
+      `;
+      document.getElementById("cd-summary").innerText = `الطلاب: ${allInCourse.length} | 🟢 مسدد بالكامل: ${fullCount} | 🟡 دفعة جزئية: ${partCount} | 🔴 غير مسدد: ${unpCount}`;
+    } else {
+      board.classList.add("hidden");
+      const paidStudents = allInCourse.filter(s => s.payments && s.payments[monthFilter]);
+      const paidCount = paidStudents.length;
+      const totalExpected = allInCourse.reduce((sum, s) => sum + Number(s.fee || 0), 0);
+      const totalCollected = paidStudents.reduce((sum, s) => sum + Number(s.payments[monthFilter].amount || s.fee || 0), 0);
+      const totalRemaining = Math.max(0, totalExpected - totalCollected);
+
+      document.getElementById("cd-financial-summary").innerHTML = `
+        <div class="fin-box">
+          <div class="f-lbl">إجمالي الشهر (${monthFilter})</div>
+          <div class="f-val" style="color:var(--primary);">${formatSYP(totalExpected)}</div>
+        </div>
+        <div class="fin-box" style="background:#f0fdf4; border-color:#bbf7d0;">
+          <div class="f-lbl">🟢 المحصّل فعلياً</div>
+          <div class="f-val" style="color:var(--success);">${formatSYP(totalCollected)}</div>
+        </div>
+        <div class="fin-box" style="background:#fef2f2; border-color:#fecaca;">
+          <div class="f-lbl">🔴 المتبقي</div>
+          <div class="f-val" style="color:var(--danger);">${formatSYP(totalRemaining)}</div>
+        </div>
+      `;
+      document.getElementById("cd-summary").innerText = `إجمالي طلاب الدورة: ${allInCourse.length} | 🟢 مسددون (${monthFilter}): ${paidCount} | 🔴 غير مسددين: ${allInCourse.length - paidCount}`;
+    }
 
     const list = getFilteredCourseStudents();
     const container = document.getElementById("cd-students-list");
     if (list.length === 0) {
-      container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">لا يوجد طلاب مسجلون في هذه الدورة حالياً.</div>`;
+      container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">لا يوجد طلاب مطابقون في هذه الدورة حالياً.</div>`;
       return;
     }
     container.innerHTML = list.map(st => buildStudentCardHTML(st, monthFilter, false)).join("");
@@ -1148,7 +1867,7 @@
     const monthFilter = document.getElementById("cd-month").value;
     let list = state.students.filter(s => s.course === state.openedCourseName);
     if (target === "unpaid") {
-      list = list.filter(s => !(s.payments && s.payments[monthFilter]));
+      list = list.filter(s => !getStudentMonthStatus(s, monthFilter).isFullPaid);
     }
 
     const box = document.getElementById("bc-students-list");
@@ -1206,9 +1925,9 @@
     return state.students.filter(st => {
       if (courseFilter !== "ALL" && st.course !== courseFilter) return false;
       if (query && !st.name.toLowerCase().includes(query) && !String(st.phone).includes(query)) return false;
-      const isPaid = !!(st.payments && st.payments[monthFilter]);
-      if (state.payFilter === "paid") return isPaid;
-      if (state.payFilter === "unpaid") return !isPaid;
+      const mStat = getStudentMonthStatus(st, monthFilter);
+      if (state.payFilter === "paid") return mStat.isFullPaid;
+      if (state.payFilter === "unpaid") return !mStat.isFullPaid;
       return true;
     });
   }
@@ -1218,8 +1937,8 @@
     const monthFilter = document.getElementById("filter-month").value;
 
     const scoped = state.students.filter(s => courseFilter === "ALL" || s.course === courseFilter);
-    const paidCount = scoped.filter(s => s.payments && s.payments[monthFilter]).length;
-    document.getElementById("students-summary").innerText = `العدد: ${scoped.length} | 🟢 مسددون (${monthFilter}): ${paidCount} | 🔴 غير مسددين: ${scoped.length - paidCount}`;
+    const activeCount = scoped.filter(s => getStudentMonthStatus(s, monthFilter).isFullPaid).length;
+    document.getElementById("students-summary").innerText = `العدد: ${scoped.length} | 🟢 مسددون بالكامل: ${activeCount} | 🔴 متبقون / جزئي: ${scoped.length - activeCount}`;
 
     const list = getFilteredAllStudents();
     const container = document.getElementById("students-list");
@@ -1292,11 +2011,12 @@
     if (await pushToCloud()) renderAll();
   }
 
-  // --- إضافة وتعديل طالب ---
+  // --- إضافة وتعديل طالب + كاشف تضارب المواعيد ---
   function openStudentModal(id = null, defaultCourse = null) {
     if (state.courses.length === 0) return alert("يرجى إضافة دورة واحدة على الأقل أولاً.");
     const cSel = document.getElementById("st-course");
-    cSel.innerHTML = state.courses.map(c => `<option value="${c.name}" data-fee="${c.fee}">${c.name}</option>`).join("");
+    cSel.innerHTML = state.courses.map(c => `<option value="${c.name}" data-fee="${c.fee}" data-type="${c.billingType}">${c.name}</option>`).join("");
+    document.getElementById("st-conflict-alert").classList.add("hidden");
 
     if (id) {
       const st = state.students.find(s => s.id === id);
@@ -1308,17 +2028,37 @@
       document.getElementById("st-course").value = st.course;
       toggleBranchField("st-branch-wrap", st.course);
       if (st.branch) document.getElementById("st-branch").value = st.branch;
+      updateStudentCourseUI(st.course);
+      document.getElementById("st-private-schedule").value = st.privSchedule || "";
       document.getElementById("st-fee").value = st.fee;
+      checkPrivateScheduleConflict();
     } else {
       document.getElementById("st-modal-title").innerText = "إضافة طالب جديد";
       document.getElementById("st-id").value = "";
       document.getElementById("st-name").value = "";
       document.getElementById("st-phone").value = "";
       document.getElementById("st-parent-phone").value = "";
+      document.getElementById("st-private-schedule").value = "";
       if (defaultCourse) document.getElementById("st-course").value = defaultCourse;
       onStudentCourseChange();
     }
     document.getElementById("modal-student").classList.remove("hidden");
+  }
+
+  function updateStudentCourseUI(courseName) {
+    const cObj = state.courses.find(c => c.name === courseName);
+    const bType = getCourseBillingType(cObj);
+    if (bType === "session") {
+      document.getElementById("st-fee-label").innerText = "سعر الجلسة الواحدة (بالليرة السورية ل.س) *";
+    } else if (bType === "installments") {
+      document.getElementById("st-fee-label").innerText = "إجمالي رسم الدورة الكلي للطالب (بالليرة السورية ل.س) *";
+    } else {
+      document.getElementById("st-fee-label").innerText = "القسط الشهري الثابت (بالليرة السورية ل.س) *";
+    }
+
+    const schedWrap = document.getElementById("st-private-schedule-wrap");
+    if (bType === "session") schedWrap.classList.remove("hidden");
+    else schedWrap.classList.add("hidden");
   }
 
   function toggleBranchField(wrapId, courseName) {
@@ -1333,6 +2073,69 @@
     if (opt) {
       document.getElementById("st-fee").value = opt.getAttribute("data-fee") || 0;
       toggleBranchField("st-branch-wrap", opt.value);
+      updateStudentCourseUI(opt.value);
+    }
+  }
+
+  function extractDayTimePairs(text) {
+    const daysList = ["السبت", "الاحد", "الأحد", "الاثنين", "الإثنين", "الثلاثاء", "الاربعاء", "الأربعاء", "الخميس", "الجمعة"];
+    const norm = String(text || "").replace(/[أإآ]/g, "ا");
+    const pairs = [];
+    let currentDay = "";
+
+    const tokens = norm.split(/[\s،,\-\/]+/);
+    tokens.forEach(tok => {
+      const foundDay = daysList.find(d => tok.includes(d.replace(/[أإآ]/g, "ا")));
+      if (foundDay) {
+        currentDay = foundDay.replace(/[أإآ]/g, "ا");
+      } else if (currentDay && /\d{1,2}/.test(tok)) {
+        const hourMatch = tok.match(/\d{1,2}/);
+        if (hourMatch) pairs.push(`${currentDay}-${hourMatch[0]}`);
+      }
+    });
+    return pairs;
+  }
+
+  function checkPrivateScheduleConflict() {
+    const alertBox = document.getElementById("st-conflict-alert");
+    const courseName = document.getElementById("st-course").value;
+    const cObj = state.courses.find(c => c.name === courseName);
+    if (!isSessionCourse(cObj)) {
+      alertBox.classList.add("hidden");
+      return;
+    }
+
+    const currentId = document.getElementById("st-id").value;
+    const inputSched = document.getElementById("st-private-schedule").value.trim();
+    if (!inputSched) {
+      alertBox.classList.add("hidden");
+      return;
+    }
+
+    const newPairs = extractDayTimePairs(inputSched);
+    if (newPairs.length === 0) {
+      alertBox.classList.add("hidden");
+      return;
+    }
+
+    const conflicts = [];
+    state.students.forEach(other => {
+      if (other.id === currentId || !other.privSchedule) return;
+      const otherCourse = state.courses.find(c => c.name === other.course);
+      if (!isSessionCourse(otherCourse)) return;
+
+      const otherPairs = extractDayTimePairs(other.privSchedule);
+      const overlap = newPairs.filter(p => otherPairs.includes(p));
+      if (overlap.length > 0) {
+        conflicts.push(`الطالب (${other.name}) محجوز في نفس الوقت (${other.privSchedule})`);
+      }
+    });
+
+    if (conflicts.length > 0) {
+      alertBox.innerHTML = `⚠️ تنبيه تعارض مواعيد:<br>• ${conflicts.join("<br>• ")}`;
+      alertBox.classList.remove("hidden");
+    } else {
+      alertBox.classList.add("hidden");
     }
   }
 
@@ -1342,7 +2145,9 @@
     const phone = document.getElementById("st-phone").value.trim();
     const parentPhone = document.getElementById("st-parent-phone").value.trim();
     const course = document.getElementById("st-course").value;
+    const cObj = state.courses.find(c => c.name === course);
     const branch = isBaccalaureateCourse(course) ? document.getElementById("st-branch").value : "";
+    const privSchedule = isSessionCourse(cObj) ? document.getElementById("st-private-schedule").value.trim() : "";
     const fee = Number(document.getElementById("st-fee").value || 0);
 
     if (!name || !phone) return alert("يرجى إدخال اسم الطالب ورقم هاتفه.");
@@ -1350,12 +2155,12 @@
     if (id) {
       const idx = state.students.findIndex(s => s.id === id);
       if (idx > -1) {
-        state.students[idx] = { ...state.students[idx], name, phone, parentPhone, course, branch, fee };
+        state.students[idx] = { ...state.students[idx], name, phone, parentPhone, course, branch, privSchedule, fee };
       }
     } else {
       state.students.push({
         id: "ST-" + Date.now(),
-        name, phone, parentPhone, course, branch, fee,
+        name, phone, parentPhone, course, branch, privSchedule, fee,
         status: "نشط",
         token: "TK-" + Math.random().toString(36).substring(2, 10) + Date.now().toString(36),
         payments: {}
@@ -1366,20 +2171,237 @@
     if (await pushToCloud()) renderAll();
   }
 
-  // --- إدارة الدفعات وإرسال الإيصالات ورابط مجموعة الواتساب ---
+  // --- إدارة الدفعات (شهري / جلسات خاص / دفعات مرنة للتسميع) ---
   function openPaymentsModal(studentId) {
     state.activeStudentId = studentId;
     const st = state.students.find(s => s.id === studentId);
     const c = state.courses.find(item => item.name === st.course) || {};
-    document.getElementById("pay-modal-title").innerText = `أقساط: ${st.name}`;
-    document.getElementById("pay-modal-sub").innerText = `الدورة: ${st.course} ${st.branch ? `(${st.branch})` : ""} | القسط: ${formatSYP(st.fee)}`;
-    
+    const bType = getCourseBillingType(c);
+
     const groupBtn = document.getElementById("btn-send-group-wa");
     if (c.waLink) groupBtn.classList.remove("hidden");
     else groupBtn.classList.add("hidden");
 
-    renderMonthsGrid(st);
+    document.getElementById("standard-payments-view").classList.add("hidden");
+    document.getElementById("private-sessions-view").classList.add("hidden");
+    document.getElementById("tasmee-payments-view").classList.add("hidden");
+
+    if (bType === "session") {
+      document.getElementById("pay-modal-title").innerText = `جلسات الخاص: ${st.name}`;
+      document.getElementById("pay-modal-sub").innerText = `سعر الجلسة: ${formatSYP(st.fee)} ${st.privSchedule ? `| ⏰ ${st.privSchedule}` : ""}`;
+      document.getElementById("private-sessions-view").classList.remove("hidden");
+
+      const activeMonth = state.openedCourseName
+        ? document.getElementById("cd-month").value
+        : document.getElementById("filter-month").value;
+      document.getElementById("ps-month-select").value = activeMonth;
+      renderPrivateDaysGrid();
+    } else if (bType === "installments") {
+      document.getElementById("pay-modal-title").innerText = `دفعات: ${st.name}`;
+      document.getElementById("pay-modal-sub").innerText = `دورة: ${st.course} | الرسم الكلي المطلوب: ${formatSYP(st.fee)}`;
+      document.getElementById("tasmee-payments-view").classList.remove("hidden");
+      renderTasmeeInstallmentsView();
+    } else {
+      document.getElementById("pay-modal-title").innerText = `أقساط: ${st.name}`;
+      document.getElementById("pay-modal-sub").innerText = `الدورة: ${st.course} ${st.branch ? `(${st.branch})` : ""} | القسط: ${formatSYP(st.fee)}`;
+      document.getElementById("standard-payments-view").classList.remove("hidden");
+      renderMonthsGrid(st);
+    }
+
     document.getElementById("modal-payments").classList.remove("hidden");
+  }
+
+  // --- عرض وإدارة الدفعات المرنة لدورة التسميع ---
+  function renderTasmeeInstallmentsView() {
+    const st = state.students.find(s => s.id === state.activeStudentId);
+    if (!st) return;
+    const mStat = getStudentMonthStatus(st, "1");
+    const totalRequired = Number(st.fee || 0);
+    const paidSum = mStat.totalAmount;
+    const remaining = mStat.remainingAmount;
+
+    document.getElementById("tasmee-modal-summary").innerHTML = `
+      <div class="fin-box">
+        <div class="f-lbl">الرسم الكلي</div>
+        <div class="f-val" style="color:var(--primary);">${formatSYP(totalRequired)}</div>
+      </div>
+      <div class="fin-box" style="background:#f0fdf4; border-color:#bbf7d0;">
+        <div class="f-lbl">🟢 المسدد</div>
+        <div class="f-val" style="color:var(--success);">${formatSYP(paidSum)}</div>
+      </div>
+      <div class="fin-box" style="background:${remaining > 0 ? '#fef2f2' : '#f0fdf4'}; border-color:${remaining > 0 ? '#fecaca' : '#bbf7d0'};">
+        <div class="f-lbl">${remaining > 0 ? '🔴 المتبقي' : '✅ مكتمل'}</div>
+        <div class="f-val" style="color:${remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${formatSYP(remaining)}</div>
+      </div>
+    `;
+
+    // اقتراح نصف المبلغ أو المبلغ المتبقي تلقائياً لتسهيل الإدخال السريع
+    const suggested = remaining > 0 ? Math.min(remaining, Math.round(totalRequired / 2) || remaining) : "";
+    document.getElementById("ts-new-amount").value = suggested;
+    document.getElementById("ts-new-note").value = `دفعة رقم ${mStat.installments.length + 1}`;
+
+    const listBox = document.getElementById("tasmee-installments-list");
+    if (mStat.installments.length === 0) {
+      listBox.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:12px; padding:14px; border:1px dashed var(--border); border-radius:10px;">لم يسدد الطالب أي دفعة بعد.</div>`;
+      return;
+    }
+
+    listBox.innerHTML = mStat.installments.map((inst, idx) => `
+      <div class="inst-row">
+        <div class="inst-row-info">
+          <div style="font-weight:800; color:#14532d;">✅ ${formatSYP(inst.amount)} <span style="font-weight:600; font-size:11px; color:var(--muted);">(${inst.note || `دفعة ${idx + 1}`})</span></div>
+          <div style="font-size:11px; color:var(--muted);">📅 التاريخ: ${inst.date}</div>
+        </div>
+        <button class="btn btn-sm" style="background:#fee2e2; color:var(--danger);" onclick="deleteFlexibleInstallment(${idx})" title="حذف هذه الدفعة">🗑️</button>
+      </div>
+    `).join("");
+  }
+
+  async function addFlexibleInstallment() {
+    const st = state.students.find(s => s.id === state.activeStudentId);
+    if (!st) return;
+    const amount = Number(document.getElementById("ts-new-amount").value || 0);
+    const note = document.getElementById("ts-new-note").value.trim();
+
+    if (amount <= 0) return alert("يرجى إدخال مبلغ صحيح أكبر من الصفر.");
+
+    if (!st.payments) st.payments = {};
+    if (!Array.isArray(st.payments.installments)) st.payments.installments = [];
+
+    const today = new Date().toLocaleDateString("ar-SY");
+    st.payments.installments.push({
+      amount,
+      note: note || `دفعة رقم ${st.payments.installments.length + 1}`,
+      date: today
+    });
+
+    if (await pushToCloud()) {
+      renderTasmeeInstallmentsView();
+      renderAll();
+
+      const mStat = getStudentMonthStatus(st, "1");
+      if (confirm(`تم تثبيت دفعة بقيمة (${formatSYP(amount)}) بنجاح.\nالمتبقي بذمة الطالب: ${formatSYP(mStat.remainingAmount)}.\n\nهل تريد إرسال إيصال الدفعة وكشف الرصيد للطالب عبر واتساب الآن؟`)) {
+        sendFlexibleReceiptWA(st, amount, today, mStat.totalAmount, mStat.remainingAmount);
+      }
+    }
+  }
+
+  async function deleteFlexibleInstallment(idx) {
+    const st = state.students.find(s => s.id === state.activeStudentId);
+    if (!st || !st.payments || !Array.isArray(st.payments.installments)) return;
+    const item = st.payments.installments[idx];
+    if (!confirm(`هل تريد حذف هذه الدفعة (${formatSYP(item.amount)})؟`)) return;
+
+    st.payments.installments.splice(idx, 1);
+    if (await pushToCloud()) {
+      renderTasmeeInstallmentsView();
+      renderAll();
+    }
+  }
+
+  function sendFlexibleReceiptWA(st, paidNow, dateStr, totalPaid, remaining) {
+    const statementLink = `${getBaseAppUrl()}?mode=statement&token=${st.token}`;
+    const statusLine = remaining <= 0
+      ? "✅ *الحالة:* تم تسديد كامل رسم الدورة بنجاح."
+      : `⏳ *المبلغ المتبقي:* ${formatSYP(remaining)}`;
+
+    const msg = `السلام عليكم طالبي المتميز *${st.name}* 🌹\n` +
+      `نثبت لكم استلام دفعة مالية لدورة *(${st.course})*:\n` +
+      `• *قيمة الدفعة الحالية:* ${formatSYP(paidNow)}\n` +
+      `• *تاريخ الدفع:* ${dateStr}\n` +
+      `• *إجمالي الرسم الكلي:* ${formatSYP(st.fee)}\n` +
+      `• *إجمالي المدفوع حتى الآن:* ${formatSYP(totalPaid)}\n` +
+      `${statusLine}\n\n` +
+      `📊 لمتابعة سجل دفعاتك الدائم ومواعيد الدورة، ادخل عبر رابطك الخاص:\n${statementLink}\n\n` +
+      `*مدرس اللغة العربية إحسان قسّام*`;
+    window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
+  }
+
+  // شبكة أيام الدروس الخاصة (1 - 31)
+  function renderPrivateDaysGrid() {
+    const st = state.students.find(s => s.id === state.activeStudentId);
+    if (!st) return;
+    const mId = document.getElementById("ps-month-select").value;
+    const mObj = MONTHS.find(m => m.id === mId) || { days: 31 };
+    const payEntry = st.payments && st.payments[mId];
+    const attendedDays = new Set((payEntry && Array.isArray(payEntry.days)) ? payEntry.days : []);
+
+    let cellsHtml = "";
+    for (let d = 1; d <= mObj.days; d++) {
+      const isAtt = attendedDays.has(d);
+      cellsHtml += `<div class="day-cell ${isAtt ? "attended" : ""}" onclick="togglePrivateDay(${d})">${d}</div>`;
+    }
+    document.getElementById("ps-days-grid").innerHTML = cellsHtml;
+
+    const count = attendedDays.size;
+    const total = count * Number(st.fee || 0);
+    document.getElementById("ps-summary-box").innerHTML = `
+      <div>
+        <div style="font-size:12px; color:#166534; font-weight:700;">الجلسات المحضورة: <b>${count} جلسة</b></div>
+        <div style="font-size:11px; color:var(--muted);">الأيام: ${count > 0 ? Array.from(attendedDays).sort((a,b)=>a-b).join(" ، ") : "لا يوجد"}</div>
+      </div>
+      <div style="text-align:left;">
+        <div style="font-size:11px; color:var(--muted);">المبلغ الإجمالي</div>
+        <div style="font-size:15px; font-weight:800; color:var(--success);">${formatSYP(total)}</div>
+      </div>
+    `;
+  }
+
+  function togglePrivateDay(dayNum) {
+    const st = state.students.find(s => s.id === state.activeStudentId);
+    if (!st) return;
+    if (!st.payments) st.payments = {};
+    const mId = document.getElementById("ps-month-select").value;
+
+    let currentDays = (st.payments[mId] && Array.isArray(st.payments[mId].days)) ? [...st.payments[mId].days] : [];
+    const idx = currentDays.indexOf(dayNum);
+    if (idx > -1) {
+      currentDays.splice(idx, 1);
+    } else {
+      currentDays.push(dayNum);
+      currentDays.sort((a, b) => a - b);
+    }
+
+    if (currentDays.length > 0) {
+      st.payments[mId] = {
+        days: currentDays,
+        amount: currentDays.length * Number(st.fee || 0),
+        date: new Date().toLocaleDateString("ar-SY")
+      };
+    } else {
+      delete st.payments[mId];
+    }
+
+    renderPrivateDaysGrid();
+  }
+
+  async function savePrivateSessions() {
+    if (await pushToCloud()) {
+      renderAll();
+      alert("تم حفظ جدول الجلسات في السحابة بنجاح!");
+    }
+  }
+
+  function sendPrivateReceiptWA() {
+    const st = state.students.find(s => s.id === state.activeStudentId);
+    if (!st) return;
+    const mId = document.getElementById("ps-month-select").value;
+    const mObj = MONTHS.find(m => m.id === mId) || { name: mId };
+    const mStat = getStudentMonthStatus(st, mId);
+    const statementLink = `${getBaseAppUrl()}?mode=statement&token=${st.token}`;
+
+    const daysText = mStat.daysArr.length > 0 ? mStat.daysArr.join(" ، ") : "لا يوجد";
+    const schedText = st.privSchedule ? `\n• *المواعيد الأسبوعية:* ${st.privSchedule}` : "";
+    const msg = `السلام عليكم طالبي المتميز *${st.name}* 🌹\n` +
+      `كشف جلسات الدروس الخاصة لشهر *(${mObj.name})*:` +
+      schedText + `\n` +
+      `• *عدد الجلسات:* ${mStat.sessionCount} جلسة\n` +
+      `• *أيام الحضور:* (${daysText})\n` +
+      `• *سعر الجلسة:* ${formatSYP(st.fee)}\n` +
+      `• *المبلغ الإجمالي:* ${formatSYP(mStat.totalAmount)}\n\n` +
+      `📊 لمتابعة سجل جلساتك الدائم، ادخل عبر رابطك الخاص:\n${statementLink}\n\n` +
+      `*مدرس اللغة العربية إحسان قسّام*`;
+    window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
   function renderMonthsGrid(st) {
@@ -1437,7 +2459,7 @@
     const st = state.students.find(s => s.id === state.activeStudentId);
     const statementLink = `${getBaseAppUrl()}?mode=statement&token=${st.token}`;
     const msg = `مرحباً طالبي المتميز *${st.name}* 🌹\n` +
-      `يمكنك الاطلاع على كشف أقساطك الشهرية المسددة والمتبقية ومواعيد دورة (${st.course}) من خلال الرابط الخاص بك:\n${statementLink}\n\n` +
+      `يمكنك الاطلاع على كشفك المالي والأكاديمي ومواعيد (${st.course}) من خلال الرابط الخاص بك:\n${statementLink}\n\n` +
       `*مدرس اللغة العربية إحسان قسّام*`;
     window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
@@ -1542,6 +2564,7 @@
       parentPhone: "",
       course: courseName,
       branch: branch,
+      privSchedule: "",
       fee: fee,
       status: "نشط",
       token: "TK-" + Math.random().toString(36).substring(2, 10) + Date.now().toString(36),
@@ -1579,6 +2602,17 @@
   }
 
   // --- تعديل وحذف الدورات ---
+  function onCourseBillingTypeChange() {
+    const bType = document.getElementById("c-billing-type").value;
+    if (bType === "session") {
+      document.getElementById("c-fee-label").innerText = "سعر الجلسة الواحدة الافتراضي (ل.س)";
+    } else if (bType === "installments") {
+      document.getElementById("c-fee-label").innerText = "إجمالي رسم الدورة الكلي الافتراضي (ل.س)";
+    } else {
+      document.getElementById("c-fee-label").innerText = "القسط الشهري الافتراضي (ل.س)";
+    }
+  }
+
   function openCourseModal(id = null) {
     const delBtn = document.getElementById("btn-delete-course");
     if (id) {
@@ -1586,6 +2620,8 @@
       document.getElementById("c-modal-title").innerText = `تعديل دورة: ${c.name}`;
       document.getElementById("c-id").value = c.id;
       document.getElementById("c-name").value = c.name;
+      document.getElementById("c-billing-type").value = c.billingType || "monthly";
+      onCourseBillingTypeChange();
       document.getElementById("c-fee").value = c.fee;
       document.getElementById("c-start").value = c.startDate || "";
       document.getElementById("c-schedule").value = c.schedule || "";
@@ -1596,6 +2632,8 @@
       document.getElementById("c-modal-title").innerText = "إضافة دورة جديدة";
       document.getElementById("c-id").value = "";
       document.getElementById("c-name").value = "";
+      document.getElementById("c-billing-type").value = "monthly";
+      onCourseBillingTypeChange();
       document.getElementById("c-fee").value = "";
       document.getElementById("c-start").value = "";
       document.getElementById("c-schedule").value = "";
@@ -1609,6 +2647,7 @@
   async function saveCourse() {
     const id = document.getElementById("c-id").value;
     const name = document.getElementById("c-name").value.trim();
+    const billingType = document.getElementById("c-billing-type").value;
     const fee = Number(document.getElementById("c-fee").value || 0);
     const startDate = document.getElementById("c-start").value.trim();
     const schedule = document.getElementById("c-schedule").value.trim();
@@ -1621,14 +2660,14 @@
       const idx = state.courses.findIndex(c => c.id === id);
       if (idx > -1) {
         const oldName = state.courses[idx].name;
-        state.courses[idx] = { id, name, fee, startDate, schedule, time, waLink };
+        state.courses[idx] = { id, name, fee, startDate, schedule, time, waLink, billingType };
         if (oldName !== name) {
           state.students.forEach(st => { if (st.course === oldName) st.course = name; });
           if (state.openedCourseName === oldName) state.openedCourseName = name;
         }
       }
     } else {
-      state.courses.push({ id: "C-" + Date.now(), name, fee, startDate, schedule, time, waLink });
+      state.courses.push({ id: "C-" + Date.now(), name, fee, startDate, schedule, time, waLink, billingType });
     }
 
     closeModal("modal-course");
@@ -1694,7 +2733,7 @@
 
   function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
-  // --- واجهة الطالب (التسجيل الذاتي لمرة واحدة + كشف الحساب) ---
+  // --- واجهة الطالب (التسجيل الذاتي + كشف الحساب المالي بجميع الأنظمة) ---
   let publicCoursesCache = [];
   async function initOneTimeRegisterPage(inviteCode) {
     const body = document.getElementById("reg-form-body");
@@ -1799,27 +2838,86 @@
       }
 
       const cInfo = parseCourseData(data.courseInfo || {});
-      const monthsHtml = MONTHS.map(m => {
-        const p = data.payments && data.payments[m.id];
-        return `
-          <div class="month-box ${p ? "paid" : ""}" style="cursor:default;">
-            <div class="m-name">${m.name}</div>
-            <div class="m-status">${p ? `✅ مسدد (${p.date})` : "غير مسدد"}</div>
-          </div>
-        `;
-      }).join("");
+      const bType = getCourseBillingType(cInfo);
 
       const groupBtn = cInfo.waLink
         ? `<div style="margin-top:14px;"><a href="${cInfo.waLink}" target="_blank" class="btn btn-success">💬 الانضمام إلى مجموعة واتساب الدورة</a></div>`
         : "";
 
+      if (bType === "installments") {
+        const instList = (data.payments && Array.isArray(data.payments.installments)) ? data.payments.installments : [];
+        const totalRequired = Number(data.fee || 0);
+        const paidSum = instList.reduce((acc, item) => acc + Number(item.amount || 0), 0);
+        const remaining = Math.max(0, totalRequired - paidSum);
+
+        const instRowsHtml = instList.length > 0
+          ? instList.map((inst, idx) => `
+              <div class="inst-row">
+                <div class="inst-row-info">
+                  <div style="font-weight:800; color:#14532d;">✅ ${formatSYP(inst.amount)} <span style="font-weight:600; font-size:11px; color:var(--muted);">(${inst.note || `دفعة ${idx + 1}`})</span></div>
+                  <div style="font-size:11px; color:var(--muted);">📅 التاريخ: ${inst.date}</div>
+                </div>
+              </div>
+            `).join("")
+          : `<div style="text-align:center; color:var(--muted); font-size:12px; padding:12px; border:1px dashed var(--border); border-radius:10px;">لا توجد دفعات مسجلة حتى الآن.</div>`;
+
+        box.innerHTML = `
+          <div style="background:#faf8f5; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px; font-size:13px;">
+            <div>👤 <b>الطالب:</b> ${data.name}</div>
+            <div style="margin-top:4px;">📚 <b>الدورة:</b> ${data.course}</div>
+            <div style="margin-top:4px; color:var(--primary);">🗓️ <b>المواعيد:</b> ${cInfo.schedule || "غير محدد"} | ⏰ ${cInfo.time || "غير محدد"}</div>
+          </div>
+          <div class="fin-grid">
+            <div class="fin-box">
+              <div class="f-lbl">الرسم الكلي</div>
+              <div class="f-val" style="color:var(--primary);">${formatSYP(totalRequired)}</div>
+            </div>
+            <div class="fin-box" style="background:#f0fdf4; border-color:#bbf7d0;">
+              <div class="f-lbl">🟢 المسدد</div>
+              <div class="f-val" style="color:var(--success);">${formatSYP(paidSum)}</div>
+            </div>
+            <div class="fin-box" style="background:${remaining > 0 ? '#fef2f2' : '#f0fdf4'}; border-color:${remaining > 0 ? '#fecaca' : '#bbf7d0'};">
+              <div class="f-lbl">${remaining > 0 ? '🔴 المتبقي' : '✅ مكتمل'}</div>
+              <div class="f-val" style="color:${remaining > 0 ? 'var(--danger)' : 'var(--success)'};">${formatSYP(remaining)}</div>
+            </div>
+          </div>
+          <div style="font-weight:800; font-size:14px; margin:12px 0 8px;">سجل الدفعات المسددة:</div>
+          ${instRowsHtml}
+          ${groupBtn}
+        `;
+        return;
+      }
+
+      const isPriv = (bType === "session");
+      const monthsHtml = MONTHS.map(m => {
+        const p = data.payments && data.payments[m.id];
+        if (isPriv) {
+          const daysArr = (p && Array.isArray(p.days)) ? p.days : [];
+          const count = daysArr.length;
+          const total = count * Number(data.fee || 0);
+          return `
+            <div class="month-box ${count > 0 ? "paid" : ""}" style="cursor:default;">
+              <div class="m-name">${m.name}</div>
+              <div class="m-status">${count > 0 ? `✅ ${count} جلسة (${formatSYP(total)})` : "0 جلسات"}</div>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="month-box ${p ? "paid" : ""}" style="cursor:default;">
+              <div class="m-name">${m.name}</div>
+              <div class="m-status">${p ? `✅ مسدد (${p.date})` : "غير مسدد"}</div>
+            </div>
+          `;
+        }
+      }).join("");
+
       box.innerHTML = `
         <div style="background:#faf8f5; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px; font-size:13px;">
           <div>👤 <b>الطالب:</b> ${data.name}</div>
-          <div style="margin-top:4px;">📚 <b>الدورة:</b> ${data.course} | 💰 <b>القسط الشهري:</b> ${formatSYP(data.fee)}</div>
+          <div style="margin-top:4px;">📚 <b>الدورة:</b> ${data.course} | 💰 <b>${isPriv ? "سعر الجلسة" : "القسط الشهري"}:</b> ${formatSYP(data.fee)}</div>
           <div style="margin-top:4px; color:var(--primary);">🗓️ <b>المواعيد:</b> ${cInfo.schedule || "غير محدد"} | ⏰ ${cInfo.time || "غير محدد"}</div>
         </div>
-        <div style="font-weight:800; font-size:14px; margin-bottom:8px;">سجل الأقساط الشهرية:</div>
+        <div style="font-weight:800; font-size:14px; margin-bottom:8px;">${isPriv ? "سجل الجلسات الشهرية:" : "سجل الأقساط الشهرية:"}</div>
         <div class="months-grid">${monthsHtml}</div>
         ${groupBtn}
       `;
