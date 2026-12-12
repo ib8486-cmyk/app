@@ -3,147 +3,156 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0c3b47" />
+  <meta name="theme-color" content="#0d1f3c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="إحسان قسّام" />
-  <title>مدرس اللغة العربية إحسان قسّام</title>
-  <link id="pwa-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230c3b47'/%3E%3Crect x='24' y='24' width='464' height='464' rx='90' fill='none' stroke='%23c59b27' stroke-width='14'/%3E%3Ctext x='256' y='315' font-size='240' font-family='serif' font-weight='bold' fill='%23fde68a' text-anchor='middle'%3E%D8%B6%3C/text%3E%3C/svg%3E" />
-  <link id="pwa-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230c3b47'/%3E%3Crect x='24' y='24' width='464' height='464' rx='90' fill='none' stroke='%23c59b27' stroke-width='14'/%3E%3Ctext x='256' y='315' font-size='240' font-family='serif' font-weight='bold' fill='%23fde68a' text-anchor='middle'%3E%D8%B6%3C/text%3E%3C/svg%3E" />
+  <title>مدرّس اللغة العربية إحسان قسّام</title>
+  <link id="pwa-icon" rel="icon" type="image/png" href="logo.png" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0c3b47;
-      --primary-light: #16596b;
+      --navy: #0d1f3c;
+      --navy-light: #16325c;
       --burgundy: #6b1426;
-      --royal-blue: #102a4c;
+      --burgundy-light: #8c1d34;
       --gold: #c59b27;
+      --gold-bright: #eab308;
       --gold-light: #fef3c7;
       --ivory: #fbf8f1;
       --cream: #f4eee1;
-      --bg: #f6f4ef;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
+      --bg: #f8f4ea;
+      --card: #fffdf9;
+      --text: #1a202c;
+      --muted: #5c667a;
       --success: #15803d;
-      --warning: #b45309;
-      --danger: #dc2626;
-      --border: #e5e0d5;
+      --danger: #b91c1c;
+      --border: #e3d8c1;
     }
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; background-color: var(--bg); color: var(--text); padding-bottom: 85px;
-      background-image: radial-gradient(#d6cfc2 0.7px, transparent 0.7px);
-      background-size: 18px 18px;
+      margin: 0; background-color: var(--bg); color: var(--text); padding-bottom: 88px;
+      /* خلفية عاجية مزينة بنقش هندسي إسلامي ناعم */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23c59b27' stroke-width='0.6' stroke-opacity='0.14'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z'/%3E%3Crect x='9' y='9' width='42' height='42'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3C/g%3E%3C/svg%3E");
     }
     .hidden { display: none !important; }
     .amiri { font-family: 'Amiri', serif; letter-spacing: 0; }
 
-    /* Decorative Arabic Calligraphy Watermark */
-    .arabic-pattern-bg { position: relative; overflow: hidden; }
-    .arabic-pattern-bg::before {
-      content: "ض  ق  ن  ع  ب  ل  ا  ء  ي  م";
-      position: absolute; top: -8px; left: -10px; right: -10px;
-      font-family: 'Amiri', serif; font-size: 38px; font-weight: 700;
-      color: rgba(255, 255, 255, 0.06); white-space: nowrap; pointer-events: none;
-      letter-spacing: 14px;
+    /* إطار زخرفي إسلامي للبطاقات والنوافذ */
+    .islamic-frame {
+      position: relative;
+      background-color: var(--card);
+      border: 1.5px solid var(--border);
+      border-top: 3px solid var(--gold);
+      box-shadow: 0 4px 14px rgba(13, 31, 60, 0.06);
+    }
+    .islamic-corner-ornament {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c59b27' stroke-width='1' stroke-opacity='0.12'%3E%3Cpolygon points='40,5 50,30 75,40 50,50 40,75 30,50 5,40 30,30'/%3E%3Ccircle cx='40' cy='40' r='18'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
     }
 
-    /* Header */
+    /* Header الملكي (كحلي + برغندي + ذهبي) */
     .header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: white; padding: 14px 16px; position: sticky; top: 0; z-index: 50;
-      box-shadow: 0 3px 12px rgba(12, 59, 71, 0.22); border-bottom: 3px solid var(--gold);
-      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(135deg, var(--navy) 0%, #152b4f 55%, var(--burgundy) 100%);
+      color: white; padding: 12px 16px; position: sticky; top: 0; z-index: 50;
+      box-shadow: 0 4px 16px rgba(13, 31, 60, 0.28); border-bottom: 3px solid var(--gold);
+      display: flex; align-items: center; justify-content: space-between; overflow: hidden;
+    }
+    .header::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fde68a' stroke-width='0.7' stroke-opacity='0.09'%3E%3Cpath d='M28 0 L56 28 L28 56 L0 28 Z'/%3E%3Crect x='8' y='8' width='40' height='40'/%3E%3C/g%3E%3C/svg%3E");
     }
     .profile-box { display: flex; align-items: center; gap: 12px; position: relative; z-index: 2; }
-    .avatar {
-      width: 50px; height: 50px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--gold); background: #fff; display: flex; align-items: center; justify-content: center;
-      color: var(--primary); font-family: 'Amiri', serif; font-weight: 700; font-size: 24px; overflow: hidden; flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    .brand-logo-circle {
+      width: 54px; height: 54px; border-radius: 50%; object-fit: cover;
+      border: 2.5px solid var(--gold); background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      color: #fde68a; font-family: 'Amiri', serif; font-weight: 700; font-size: 13px;
+      overflow: hidden; flex-shrink: 0; box-shadow: 0 3px 10px rgba(0,0,0,0.35);
     }
-    .header-title h1 { margin: 0; font-family: 'Amiri', serif; font-size: 20px; font-weight: 700; color: #fff; }
-    .header-title p { margin: 1px 0 0; font-size: 11px; color: #fde68a; font-weight: 600; }
+    .header-title h1 { margin: 0; font-family: 'Amiri', serif; font-size: 21px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+    .header-title p { margin: 1px 0 0; font-size: 11px; color: #fde68a; font-weight: 700; letter-spacing: 0.3px; }
     .sync-btn {
-      background: rgba(255,255,255,0.15); border: 1px solid rgba(253, 230, 138, 0.4); color: white;
-      padding: 7px 11px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; position: relative; z-index: 2;
+      background: rgba(197, 155, 39, 0.22); border: 1.5px solid var(--gold); color: #fde68a;
+      padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; position: relative; z-index: 2;
     }
 
     /* Container & Cards */
     .container { max-width: 600px; margin: 0 auto; padding: 14px; }
     .card {
       background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.04); border: 1px solid var(--border);
+      box-shadow: 0 3px 12px rgba(13, 31, 60, 0.05); border: 1px solid var(--border);
     }
-    .card-title { font-size: 15px; font-weight: 800; color: var(--primary); margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-title { font-size: 15px; font-weight: 800; color: var(--navy); margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Financial Summary Grid */
     .fin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
     .fin-box {
-      background: #faf8f5; border: 1px solid var(--border); border-radius: 10px; padding: 8px 6px; text-align: center;
+      background: var(--ivory); border: 1px solid var(--border); border-radius: 10px; padding: 8px 6px; text-align: center;
     }
     .fin-box .f-lbl { font-size: 10px; color: var(--muted); font-weight: 700; }
     .fin-box .f-val { font-size: 12px; font-weight: 800; margin-top: 2px; }
 
     /* Inputs & Buttons */
-    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--text); }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--navy); }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
-      font-size: 14px; margin-bottom: 12px; background: #fff; outline: none;
+      width: 100%; padding: 10px 12px; border: 1.5px solid #d5c9b1; border-radius: 10px;
+      font-size: 14px; margin-bottom: 12px; background: #fff; outline: none; color: var(--text);
     }
-    input[type="checkbox"] { width: 19px; height: 19px; margin: 0; accent-color: var(--danger); cursor: pointer; }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(12,59,71,0.1); }
+    input[type="checkbox"] { width: 19px; height: 19px; margin: 0; accent-color: var(--burgundy); cursor: pointer; }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.15); }
     .btn {
       width: 100%; padding: 11px; border: none; border-radius: 10px; font-size: 14px;
       font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       text-decoration: none; transition: 0.15s;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: white; }
-    .btn-gold { background: linear-gradient(135deg, #b45309, var(--gold)); color: white; }
-    .btn-burgundy { background: linear-gradient(135deg, var(--burgundy), #8f1d35); color: white; }
+    .btn-primary { background: linear-gradient(135deg, var(--navy), var(--navy-light)); color: #fff; border: 1px solid rgba(197,155,39,0.4); }
+    .btn-gold { background: linear-gradient(135deg, #9a6b13, var(--gold)); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+    .btn-burgundy { background: linear-gradient(135deg, var(--burgundy), var(--burgundy-light)); color: #fde68a; border: 1px solid var(--gold); }
     .btn-success { background: var(--success); color: white; }
     .btn-danger { background: var(--danger); color: white; }
-    .btn-outline { background: #fff; border: 1px solid var(--primary); color: var(--primary); }
+    .btn-outline { background: var(--ivory); border: 1px solid var(--navy); color: var(--navy); }
     .btn-sm { padding: 6px 9px; font-size: 11px; width: auto; border-radius: 8px; }
 
     /* Badges & Filters */
     .pill {
-      padding: 6px 12px; border-radius: 20px; background: #e7e2d8; color: var(--text);
-      font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; border: none;
+      padding: 6px 12px; border-radius: 20px; background: #ebe3d3; color: var(--navy);
+      font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; border: 1px solid transparent;
     }
-    .pill.active { background: var(--primary); color: white; }
+    .pill.active { background: var(--burgundy); color: #fde68a; border-color: var(--gold); }
     .badge { padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap; }
     .badge-paid { background: #dcfce7; color: #166534; }
     .badge-partial { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
     .badge-unpaid { background: #fee2e2; color: #991b1b; }
     .badge-branch { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .badge-private { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
-    .badge-tasmee { background: #f3e8ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+    .badge-private { background: #e0e7ff; color: var(--navy); border: 1px solid #c7d2fe; }
+    .badge-tasmee { background: #fae8ff; color: var(--burgundy); border: 1px solid #f5d0fe; }
 
     /* Student Item & Dynamic Name Colors */
     .student-item {
       border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px;
-      background: #fff; position: relative; transition: 0.2s;
+      background: var(--card); position: relative; transition: 0.2s;
+      box-shadow: 0 2px 8px rgba(13,31,60,0.03);
     }
     .student-item.is-paid { border-right: 4px solid var(--success); }
     .student-item.is-partial { border-right: 4px solid #d97706; }
-    .student-item.is-unpaid { border-right: 4px solid var(--danger); }
+    .student-item.is-unpaid { border-right: 4px solid var(--burgundy); }
     .student-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
     .student-name { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .name-paid { color: #15803d !important; }
     .name-partial { color: #b45309 !important; }
-    .name-unpaid { color: #dc2626 !important; }
+    .name-unpaid { color: var(--burgundy) !important; }
     .student-meta { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.5; }
     .student-schedule-pill {
       display: inline-block; margin-top: 5px; padding: 4px 9px; border-radius: 8px;
-      background: #e0f2fe; color: #075985; font-size: 11px; font-weight: 700; border: 1px solid #bae6fd;
+      background: #eef2ff; color: var(--navy); font-size: 11px; font-weight: 700; border: 1px solid #c7d2fe;
     }
     .actions-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
 
-    /* Installment History Item (Tasmee / Flexible) */
+    /* Installment History Item */
     .inst-row {
       display: flex; justify-content: space-between; align-items: center; padding: 9px 12px;
       border: 1px solid #bbf7d0; background: #f0fdf4; border-radius: 10px; margin-bottom: 6px;
@@ -152,164 +161,171 @@
 
     /* Private Schedule Board */
     .priv-board {
-      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+      background: #f3f6fc; border: 1px solid #cbd5e1; border-right: 3px solid var(--navy); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
     }
-    .priv-board-title { font-size: 12px; font-weight: 800; color: #075985; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .priv-board-title { font-size: 12px; font-weight: 800; color: var(--navy); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
     .priv-board-row {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       font-size: 12px; padding: 4px 0; border-bottom: 1px dashed #cbd5e1;
     }
     .priv-board-row:last-child { border-bottom: none; }
 
-    /* Course Folder Card */
+    /* Course Folder Card مع شعار مائي */
     .course-card {
-      border: 1px solid var(--border); border-right: 4px solid var(--gold); border-radius: 14px;
-      padding: 14px; margin-bottom: 10px; background: #fff; cursor: pointer; transition: 0.15s;
+      border: 1px solid var(--border); border-right: 4px solid var(--burgundy); border-radius: 14px;
+      padding: 14px; margin-bottom: 10px; background: var(--card); cursor: pointer; transition: 0.15s;
       position: relative; overflow: hidden;
+      box-shadow: 0 3px 10px rgba(13,31,60,0.04);
     }
-    .course-card::after {
-      content: "ض"; position: absolute; left: 12px; bottom: -10px;
-      font-family: 'Amiri', serif; font-size: 64px; color: rgba(197, 155, 39, 0.08); pointer-events: none;
+    .course-card-watermark {
+      position: absolute; left: 10px; bottom: 6px; width: 64px; height: 64px;
+      border-radius: 50%; object-fit: cover; opacity: 0.11; pointer-events: none;
+      border: 1px solid var(--gold);
     }
-    .course-card:active { transform: scale(0.99); background: #faf8f5; }
+    .course-card:active { transform: scale(0.99); background: var(--cream); }
 
     /* Months Grid */
     .months-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     .month-box {
       border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center;
-      cursor: pointer; background: #faf8f5; transition: 0.2s;
+      cursor: pointer; background: var(--ivory); transition: 0.2s;
     }
     .month-box.paid { background: #dcfce7; border-color: #22c55e; color: #14532d; }
     .month-box .m-name { font-weight: 800; font-size: 13px; }
     .month-box .m-status { font-size: 11px; margin-top: 2px; }
 
-    /* Private Sessions Days Grid (1 to 31) */
-    .days-grid {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px;
-    }
+    /* Private Sessions Days Grid */
+    .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
     .day-cell {
       border: 1px solid var(--border); border-radius: 10px; padding: 9px 2px; text-align: center;
-      cursor: pointer; background: #faf8f5; font-weight: 800; font-size: 14px; color: var(--text);
+      cursor: pointer; background: var(--ivory); font-weight: 800; font-size: 14px; color: var(--navy);
       transition: 0.15s; user-select: none;
     }
     .day-cell:active { transform: scale(0.94); }
     .day-cell.attended {
-      background: #15803d; border-color: #166534; color: #ffffff;
-      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
+      background: var(--burgundy); border-color: var(--gold); color: #fde68a;
+      box-shadow: 0 2px 6px rgba(107, 20, 38, 0.3);
     }
     .session-summary-card {
-      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 12px;
+      background: var(--ivory); border: 1px solid var(--gold); border-radius: 12px; padding: 12px;
       margin-top: 12px; display: flex; justify-content: space-between; align-items: center;
     }
 
     /* Bottom Nav */
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 2px solid var(--gold); display: flex; justify-content: space-around;
-      padding: 8px 4px; z-index: 50; box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--navy);
+      border-top: 2.5px solid var(--gold); display: flex; justify-content: space-around;
+      padding: 8px 4px; z-index: 50; box-shadow: 0 -3px 14px rgba(13,31,60,0.2);
     }
     .nav-item {
-      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
+      background: none; border: none; color: #cbd5e1; font-size: 11px; font-weight: 700;
       display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; flex: 1;
     }
-    .nav-item.active { color: var(--primary); }
+    .nav-item.active { color: #fde68a; }
     .nav-icon { font-size: 18px; }
 
     /* Bulk Bar */
     .bulk-bar {
-      position: fixed; bottom: 66px; left: 12px; right: 12px; max-width: 576px; margin: 0 auto;
-      background: var(--primary); color: #fff; padding: 10px 14px; border-radius: 12px;
+      position: fixed; bottom: 68px; left: 12px; right: 12px; max-width: 576px; margin: 0 auto;
+      background: var(--burgundy); color: #fde68a; padding: 10px 14px; border-radius: 12px;
       display: flex; justify-content: space-between; align-items: center; z-index: 60;
-      border: 1px solid var(--gold); box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      border: 1.5px solid var(--gold); box-shadow: 0 4px 15px rgba(0,0,0,0.3);
     }
 
-    /* Modal & Loader */
+    /* Modal المزخرف بطابع إسلامي عربي */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100;
+      position: fixed; inset: 0; background: rgba(13, 31, 60, 0.72); backdrop-filter: blur(2px); z-index: 100;
       display: flex; align-items: center; justify-content: center; padding: 14px;
     }
     .modal-box {
-      background: #fff; border-radius: 16px; width: 100%; max-width: 480px; max-height: 90vh;
-      overflow-y: auto; padding: 16px; position: relative; border-top: 4px solid var(--gold);
+      background-color: var(--card);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c59b27' stroke-width='0.7' stroke-opacity='0.1'%3E%3Cpolygon points='36,4 45,27 68,36 45,45 36,68 27,45 4,36 27,27'/%3E%3Ccircle cx='36' cy='36' r='16'/%3E%3C/g%3E%3C/svg%3E");
+      border-radius: 18px; width: 100%; max-width: 480px; max-height: 90vh;
+      overflow-y: auto; padding: 18px; position: relative;
+      border: 2px solid var(--gold); border-top: 6px solid var(--burgundy);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
     }
+    .modal-header-arch {
+      background: linear-gradient(135deg, var(--navy), var(--burgundy));
+      color: #fde68a; margin: -18px -18px 14px -18px; padding: 12px 16px;
+      border-bottom: 2px solid var(--gold);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-header-arch span { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+    .modal-close-btn {
+      background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(253,230,138,0.4);
+      border-radius: 8px; padding: 4px 10px; font-weight: 800; cursor: pointer; font-size: 13px;
+    }
+
     .loader-overlay {
-      position: fixed; inset: 0; background: rgba(246, 244, 239, 0.9); z-index: 200;
+      position: fixed; inset: 0; background: rgba(251, 248, 241, 0.94); z-index: 200;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-weight: 800; color: var(--primary);
+      font-weight: 800; color: var(--navy);
     }
     .login-screen {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(145deg, #07262e, var(--primary)); padding: 20px; position: relative; overflow: hidden;
+      background: radial-gradient(circle at top, #183461 0%, var(--navy) 60%, #071224 100%);
+      padding: 20px; position: relative; overflow: hidden;
     }
     .login-screen::before {
-      content: "أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي";
-      position: absolute; inset: 10px; font-family: 'Amiri', serif; font-size: 42px; line-height: 2.2;
-      color: rgba(255,255,255,0.04); text-align: center; pointer-events: none;
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c59b27' stroke-width='0.8' stroke-opacity='0.12'%3E%3Cpolygon points='40,4 50,30 76,40 50,50 40,76 30,50 4,40 30,30'/%3E%3Crect x='12' y='12' width='56' height='56'/%3E%3C/g%3E%3C/svg%3E");
     }
     .login-card {
-      background: #fff; border-radius: 20px; padding: 26px; width: 100%; max-width: 380px;
-      text-align: center; border: 2px solid var(--gold); position: relative; z-index: 2;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      background: var(--card); border-radius: 22px; padding: 26px; width: 100%; max-width: 380px;
+      text-align: center; border: 2.5px solid var(--gold); position: relative; z-index: 2;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
     }
     .ornament-divider {
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      color: var(--gold); font-size: 14px; margin: 8px 0 14px;
+      color: var(--burgundy); font-size: 14px; margin: 8px 0 14px;
     }
     .ornament-divider::before, .ornament-divider::after {
-      content: ""; height: 1px; flex: 1; background: linear-gradient(to left, transparent, var(--gold), transparent);
+      content: ""; height: 1.5px; flex: 1; background: linear-gradient(to left, transparent, var(--gold), transparent);
     }
 
     /* Broadcast Queue Item */
     .bc-item {
       display: flex; justify-content: space-between; align-items: center; padding: 8px 10px;
-      border: 1px solid var(--border); border-radius: 10px; margin-bottom: 6px; background: #faf8f5;
+      border: 1px solid var(--border); border-radius: 10px; margin-bottom: 6px; background: var(--ivory);
     }
     .bc-item.sent { background: #dcfce7; border-color: #86efac; }
 
     /* Gender Switcher in Certificate Modal */
-    .gender-toggle {
-      display: flex; gap: 8px; margin-bottom: 10px;
-    }
+    .gender-toggle { display: flex; gap: 8px; margin-bottom: 10px; }
     .gender-btn {
-      flex: 1; padding: 8px; border-radius: 10px; border: 1px solid var(--border);
-      background: #faf8f5; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text);
+      flex: 1; padding: 8px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: var(--ivory); font-size: 13px; font-weight: 700; cursor: pointer; color: var(--navy);
     }
-    .gender-btn.active-male {
-      background: var(--royal-blue); color: #fff; border-color: var(--royal-blue);
-    }
-    .gender-btn.active-female {
-      background: var(--burgundy); color: #fde68a; border-color: var(--burgundy);
-    }
+    .gender-btn.active-male { background: var(--navy); color: #fde68a; border-color: var(--gold); }
+    .gender-btn.active-female { background: var(--burgundy); color: #fde68a; border-color: var(--gold); }
   </style>
 </head>
 <body>
 
 <div id="loader" class="loader-overlay hidden">
-  <div style="font-size: 36px; margin-bottom: 8px;">✒️</div>
+  <img src="logo.png" onerror="this.style.display='none'" style="width:74px; height:74px; border-radius:50%; border:2.5px solid var(--gold); margin-bottom:10px; object-fit:cover;" />
   <div id="loader-text">جارٍ المزامنة مع السحابة...</div>
 </div>
 
 <!-- 1. شاشة تسجيل الدخول للإدارة -->
 <div id="view-login" class="login-screen hidden">
-  <div class="login-card">
-    <div id="login-avatar" class="avatar" style="width:84px;height:84px;margin:0 auto 12px;font-size:34px;">ض</div>
-    <div style="font-size:12px; color:var(--gold); font-weight:800;">✒️ ديوان اللغة العربية</div>
-    <h2 class="amiri" style="margin:2px 0; color:var(--primary); font-size:24px;">مدرس اللغة العربية إحسان قسّام</h2>
-    <p style="margin:0; color:var(--muted); font-size:12px;">مركز الريادة - جبلة</p>
-    <div class="ornament-divider">❖</div>
+  <div class="login-card islamic-corner-ornament">
+    <div id="login-avatar" class="brand-logo-circle" style="width:104px;height:104px;margin:0 auto 12px;font-size:16px;"></div>
+    <h2 class="amiri" style="margin:2px 0; color:var(--navy); font-size:24px;">مدرّس اللغة العربية إحسان قسّام</h2>
+    <div class="ornament-divider">❖ ✒️ ❖</div>
     <input type="password" id="login-pass" placeholder="أدخل كلمة المرور" style="text-align:center; font-size:16px;" />
-    <button class="btn btn-primary" onclick="attemptLogin()">دخول إلى لوحة الإدارة</button>
+    <button class="btn btn-burgundy" onclick="attemptLogin()">دخول إلى لوحة الإدارة</button>
   </div>
 </div>
 
 <!-- 2. شاشة استمارة التسجيل الذاتي لمرة واحدة -->
 <div id="view-register" class="container hidden" style="padding-top:24px;">
-  <div class="card" style="text-align:center; border-top:4px solid var(--gold);">
-    <div id="reg-avatar" class="avatar" style="width:76px;height:76px;margin:0 auto 10px;font-size:30px;">ض</div>
-    <div style="font-size:12px; color:var(--gold); font-weight:800;">✒️ دعوة تسجيل خاصة</div>
-    <h2 class="amiri" style="margin:2px 0; color:var(--primary); font-size:22px;">مدرس اللغة العربية إحسان قسّام</h2>
-    <p style="margin:0; color:var(--muted); font-size:12px;">استمارة التسجيل الأولي - مركز الريادة (جبلة)</p>
-    <div class="ornament-divider">❖</div>
+  <div class="card islamic-corner-ornament" style="text-align:center; border:2px solid var(--gold); border-top:5px solid var(--burgundy);">
+    <div id="reg-avatar" class="brand-logo-circle" style="width:92px;height:92px;margin:0 auto 10px;font-size:15px;"></div>
+    <h2 class="amiri" style="margin:2px 0; color:var(--navy); font-size:23px;">مدرّس اللغة العربية إحسان قسّام</h2>
+    <p style="margin:0; color:var(--burgundy); font-size:12px; font-weight:700;">استمارة التسجيل الأولي</p>
+    <div class="ornament-divider">❖ ✒️ ❖</div>
     <div id="reg-form-body" style="text-align:right;">
       <p style="text-align:center; color:var(--muted); font-size:13px;">جارٍ التحقق من صلاحية رابط الدعوة...</p>
     </div>
@@ -318,12 +334,12 @@
 
 <!-- 3. شاشة كشف حساب الطالب الشخصي -->
 <div id="view-statement" class="container hidden" style="padding-top:24px;">
-  <div class="card" style="border-top:4px solid var(--gold);">
-    <div style="text-align:center; padding-bottom:8px;">
-      <div style="font-size:12px; color:var(--gold); font-weight:800;">✒️ السجل الأكاديمي والمالي</div>
-      <h2 class="amiri" style="margin:2px 0; color:var(--primary); font-size:22px;">مدرس اللغة العربية إحسان قسّام</h2>
-      <p style="margin:0; color:var(--muted); font-size:12px;">كشف الأقساط والجلسات ومواعيد الدورة</p>
-      <div class="ornament-divider">❖</div>
+  <div class="card islamic-corner-ornament" style="border:2px solid var(--gold); border-top:5px solid var(--burgundy);">
+    <div style="text-align:center; padding-bottom:6px;">
+      <div id="stmt-avatar" class="brand-logo-circle" style="width:82px;height:82px;margin:0 auto 8px;font-size:14px;"></div>
+      <h2 class="amiri" style="margin:2px 0; color:var(--navy); font-size:23px;">مدرّس اللغة العربية إحسان قسّام</h2>
+      <p style="margin:0; color:var(--burgundy); font-size:12px; font-weight:700;">كشف الأقساط والجلسات ومواعيد الدورة</p>
+      <div class="ornament-divider">❖ ✒️ ❖</div>
     </div>
     <div id="statement-content">جارٍ التحقق من البيانات...</div>
   </div>
@@ -331,12 +347,12 @@
 
 <!-- 4. لوحة الإدارة الرئيسية -->
 <div id="view-admin" class="hidden">
-  <div class="header arabic-pattern-bg">
+  <div class="header">
     <div class="profile-box">
-      <div id="header-avatar" class="avatar">ض</div>
+      <div id="header-avatar" class="brand-logo-circle"></div>
       <div class="header-title">
-        <h1>مدرس اللغة العربية إحسان قسّام</h1>
-        <p id="header-subtitle">✒️ مركز الريادة - جبلة</p>
+        <h1>مدرّس اللغة العربية إحسان قسّام</h1>
+        <p id="header-subtitle">❖ نظام إدارة الدورات والمتابعة</p>
       </div>
     </div>
     <button class="sync-btn" onclick="syncFromCloud()">🔄 تحديث</button>
@@ -346,12 +362,12 @@
     <!-- تبويب 1: الدورات والمواعيد وطلاب كل دورة -->
     <div id="tab-courses">
       <div id="courses-overview">
-        <div class="card" style="padding:12px 15px;">
+        <div class="card" style="padding:12px 15px; border-right:4px solid var(--gold);">
           <div class="card-title" style="margin:0;">
             <span>📚 الدورات والتسميع والخاص</span>
             <div style="display:flex; gap:6px;">
               <button class="btn btn-gold btn-sm" onclick="openMasterScheduleModal()">📅 البرنامج الأسبوعي</button>
-              <button class="btn btn-primary btn-sm" onclick="openCourseModal()">+ دورة جديدة</button>
+              <button class="btn btn-burgundy btn-sm" onclick="openCourseModal()">+ دورة جديدة</button>
             </div>
           </div>
         </div>
@@ -361,24 +377,21 @@
       <div id="course-detail-view" class="hidden">
         <div class="card" style="padding:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:6px; flex-wrap:wrap;">
-            <button class="btn btn-sm" style="background:#e7e2d8;" onclick="closeCourseDetail()">➡️ رجوع للدورات</button>
+            <button class="btn btn-sm" style="background:#ebe3d3; color:var(--navy);" onclick="closeCourseDetail()">➡️ رجوع للدورات</button>
             <div style="display:flex; gap:5px; flex-wrap:wrap;">
               <button class="btn btn-gold btn-sm" onclick="openBroadcastModal()">📢 رسالة جماعية</button>
               <button class="btn btn-outline btn-sm" onclick="editActiveCourse()">✏️ تعديل / حذف</button>
-              <button class="btn btn-primary btn-sm" onclick="openStudentModal(null, state.openedCourseName)">+ طالب</button>
+              <button class="btn btn-burgundy btn-sm" onclick="openStudentModal(null, state.openedCourseName)">+ طالب</button>
             </div>
           </div>
-          <h3 id="cd-title" class="amiri" style="margin:0 0 2px; color:var(--primary); font-size:20px;"></h3>
+          <h3 id="cd-title" class="amiri" style="margin:0 0 2px; color:var(--navy); font-size:21px;"></h3>
           <p id="cd-meta" style="margin:0 0 6px; font-size:12px; color:var(--muted);"></p>
           <div id="cd-wa-group-bar" class="hidden" style="margin-bottom:8px; padding:6px 10px; background:#dcfce7; border-radius:8px; font-size:11px; color:#166534; display:flex; justify-content:space-between; align-items:center;">
             <span>💬 مرتبطة بمجموعة واتساب</span>
             <a id="cd-wa-group-link" href="#" target="_blank" style="color:#15803d; font-weight:800; text-decoration:none;">فتح المجموعة ↗️</a>
           </div>
 
-          <!-- لوحة جدول مواعيد طلاب الدروس الخاصة -->
           <div id="cd-private-schedule-board" class="priv-board hidden"></div>
-
-          <!-- الملخص المالي الشامل للدورة -->
           <div class="fin-grid" id="cd-financial-summary"></div>
           
           <div style="display:flex; gap:6px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
@@ -413,7 +426,7 @@
         </div>
         <div style="display:flex; gap:8px;">
           <input type="text" id="search-student" oninput="renderStudents()" placeholder="🔍 ابحث باسم الطالب أو رقمه..." style="margin:0; flex:1;" />
-          <button class="btn btn-primary btn-sm" onclick="openStudentModal()">+ طالب</button>
+          <button class="btn btn-burgundy btn-sm" onclick="openStudentModal()">+ طالب</button>
         </div>
       </div>
       <div id="students-summary" style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:8px; padding:0 4px;"></div>
@@ -422,7 +435,7 @@
 
     <!-- تبويب 3: طلبات التسجيل الجديدة وروابط الدعوة لمرة واحدة -->
     <div id="tab-requests" class="hidden">
-      <div class="card" style="border-right:4px solid var(--gold);">
+      <div class="card islamic-corner-ornament" style="border-right:4px solid var(--gold);">
         <div class="card-title">
           <span>🎟️ توليد رابط تسجيل خاص (صالح لمرة واحدة فقط)</span>
         </div>
@@ -440,21 +453,24 @@
 
     <!-- تبويب 4: الإعدادات والحماية وتثبيت التطبيق -->
     <div id="tab-settings" class="hidden">
-      <div class="card">
-        <div class="card-title">⚙️ إعدادات الحساب والحماية</div>
-        <label>صورتك الشخصية (تظهر في الواجهة واستمارة الطلاب)</label>
+      <div class="card islamic-corner-ornament">
+        <div class="card-title">⚙️ إعدادات الحساب والهوية</div>
+        <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
+          التطبيق مضبوط افتراضياً على شعارك المخطوط <b>(إحسان قسّام)</b>، ويمكنك تغييره هنا متى شئت:
+        </p>
+        <label>رفع شعار أو صورة بديلة (اختياري)</label>
         <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" />
         <label>تغيير كلمة المرور الخاصة بالتطبيق</label>
         <input type="password" id="new-password" placeholder="أدخل كلمة مرور قوية (أحرف وأرقام)" />
-        <button class="btn btn-success" onclick="saveSettings()">حفظ الإعدادات والصورة في السحابة</button>
+        <button class="btn btn-burgundy" onclick="saveSettings()">حفظ الإعدادات في السحابة</button>
       </div>
       <div class="card" id="install-pwa-card">
-        <div class="card-title">📲 تثبيت التطبيق كأيقونة مستقلة على الهاتف</div>
+        <div class="card-title">📲 تثبيت التطبيق بالشعار المخصص على الهاتف</div>
         <p style="font-size:12px; color:var(--muted); margin:0 0 10px; line-height:1.6;">
-          يعمل هذا التطبيق بتقنية <b>PWA</b>؛ يمكنك تثبيته على شاشة هاتفك ليعمل ملء الشاشة بدون شريط المتصفح وبأيقونة <b>"مدرس اللغة العربية إحسان قسّام"</b>:
+          يعمل هذا التطبيق بتقنية <b>PWA</b>؛ يمكنك تثبيته على شاشة هاتفك ليعمل ملء الشاشة بشعارك المخطوط <b>"إحسان قسّام"</b>:
         </p>
         <button id="btn-install-pwa" class="btn btn-gold hidden" onclick="triggerInstallPWA()">⬇️ تثبيت التطبيق الآن على الهاتف</button>
-        <div id="manual-install-hint" style="font-size:12px; background:#faf8f5; padding:10px; border-radius:8px; border:1px solid var(--border); color:var(--text);">
+        <div id="manual-install-hint" style="font-size:12px; background:var(--ivory); padding:10px; border-radius:8px; border:1px solid var(--border); color:var(--text);">
           • <b>أندرويد (Chrome):</b> اضغط على النقاط الثلاث (⋮) في أعلى المتصفح ← <b>الإضافة إلى الشاشة الرئيسية / تثبيت التطبيق</b>.<br>
           • <b>آيفون (Safari):</b> اضغط زر المشاركة (⬆️) في الأسفل ← <b>إضافة إلى الصفحة الرئيسية</b>.
         </div>
@@ -488,7 +504,7 @@
       <span class="nav-icon">👥</span><span>كل الطلاب</span>
     </button>
     <button class="nav-item" id="nav-requests" onclick="switchTab('requests')">
-      <span class="nav-icon">📩</span><span>طلبات جديدة <span id="req-badge" style="color:var(--danger);"></span></span>
+      <span class="nav-icon">📩</span><span>طلبات جديدة <span id="req-badge" style="color:#fde68a;"></span></span>
     </button>
     <button class="nav-item" id="nav-settings" onclick="switchTab('settings')">
       <span class="nav-icon">⚙️</span><span>الإعدادات</span>
@@ -499,24 +515,24 @@
 <!-- نافذة البرنامج الأسبوعي الشامل -->
 <div id="modal-master-schedule" class="modal-bg hidden">
   <div class="modal-box" style="text-align:center;">
-    <div class="card-title">
-      <span>📅 البرنامج الأسبوعي الشامل للدورات والخاص</span>
-      <button class="btn btn-sm" style="background:#eee;" onclick="closeModal('modal-master-schedule')">✕</button>
+    <div class="modal-header-arch">
+      <span>📅 البرنامج الأسبوعي الشامل</span>
+      <button class="modal-close-btn" onclick="closeModal('modal-master-schedule')">✕</button>
     </div>
-    <p style="font-size:11px; color:var(--muted); margin:-6px 0 10px;">
+    <p style="font-size:11px; color:var(--muted); margin:0 0 10px;">
       يجمع تلقائياً مواعيد جميع الدورات والتسميع والدروس الخاصة موزعة على أيام الأسبوع:
     </p>
     <canvas id="schedule-canvas" width="1080" height="1350" style="width:100%; border-radius:12px; border:2px solid var(--gold); margin-bottom:12px; box-shadow:0 4px 14px rgba(0,0,0,0.12);"></canvas>
-    <button class="btn btn-gold" onclick="downloadMasterSchedule()">⬇️ حفظ البرنامج الأسبوعي كصورة على الهاتف</button>
+    <button class="btn btn-burgundy" onclick="downloadMasterSchedule()">⬇️ حفظ البرنامج الأسبوعي كصورة على الهاتف</button>
   </div>
 </div>
 
 <!-- نافذة إضافة / تعديل طالب -->
 <div id="modal-student" class="modal-bg hidden">
   <div class="modal-box">
-    <div class="card-title">
-      <span id="st-modal-title">إضافة طالب جديد</span>
-      <button class="btn btn-sm" style="background:#eee;" onclick="closeModal('modal-student')">✕</button>
+    <div class="modal-header-arch">
+      <span id="st-modal-title">❖ إضافة طالب جديد</span>
+      <button class="modal-close-btn" onclick="closeModal('modal-student')">✕</button>
     </div>
     <input type="hidden" id="st-id" />
     <label>الاسم الثلاثي للطالب *</label>
@@ -541,32 +557,30 @@
     </div>
     <label id="st-fee-label">القسط الشهري الثابت (بالليرة السورية ل.س) *</label>
     <input type="number" id="st-fee" placeholder="مثال: 200000" />
-    <button class="btn btn-primary" onclick="saveStudent()">حفظ بيانات الطالب</button>
+    <button class="btn btn-burgundy" onclick="saveStudent()">حفظ بيانات الطالب</button>
   </div>
 </div>
 
-<!-- نافذة إدارة دفعات الطالب (شهري / جلسات خاص / دفعات مرنة للتسميع) -->
+<!-- نافذة إدارة دفعات الطالب -->
 <div id="modal-payments" class="modal-bg hidden">
   <div class="modal-box">
-    <div class="card-title">
-      <span id="pay-modal-title">سجل الأقساط والدفعات</span>
-      <button class="btn btn-sm" style="background:#eee;" onclick="closeModal('modal-payments')">✕</button>
+    <div class="modal-header-arch">
+      <span id="pay-modal-title">❖ سجل الأقساط والدفعات</span>
+      <button class="modal-close-btn" onclick="closeModal('modal-payments')">✕</button>
     </div>
-    <p id="pay-modal-sub" style="font-size:12px; color:var(--muted); margin:-6px 0 12px;"></p>
+    <p id="pay-modal-sub" style="font-size:12px; color:var(--muted); margin:0 0 12px;"></p>
 
-    <!-- 1. وضع الدورات الشهرية العادية -->
     <div id="standard-payments-view">
       <div class="months-grid" id="pay-months-grid"></div>
     </div>
 
-    <!-- 2. وضع الدروس الخاصة (شبكة أيام الشهر 1 - 31) -->
     <div id="private-sessions-view" class="hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
         <label style="margin:0;">اختر الشهر لتسجيل الجلسات:</label>
         <select id="ps-month-select" onchange="renderPrivateDaysGrid()" style="margin:0; width:155px; padding:6px 10px; font-size:13px;"></select>
       </div>
       <div style="font-size:11px; color:var(--muted); margin-bottom:6px;">
-        اضغط على رقم اليوم لتثبيت حضور الجلسة (بالأخضر)، واضغط مجدداً للتراجع:
+        اضغط على رقم اليوم لتثبيت حضور الجلسة، واضغط مجدداً للتراجع:
       </div>
       <div class="days-grid" id="ps-days-grid"></div>
       <div class="session-summary-card" id="ps-summary-box"></div>
@@ -576,20 +590,19 @@
       </div>
     </div>
 
-    <!-- 3. وضع دورة التسميع / الدفعات المرنة المفتوحة -->
     <div id="tasmee-payments-view" class="hidden">
       <div class="fin-grid" id="tasmee-modal-summary" style="margin-top:0;"></div>
 
-      <div style="background:#faf8f5; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
-        <label style="color:var(--primary);">➕ تسجيل دفعة جديدة للطالب (أي مبلغ يسدده):</label>
+      <div style="background:var(--ivory); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
+        <label style="color:var(--navy);">➕ تسجيل دفعة جديدة للطالب (أي مبلغ يسدده):</label>
         <div style="display:flex; gap:8px; margin-bottom:8px;">
           <input type="number" id="ts-new-amount" placeholder="المبلغ المدفوع (ل.س)" style="margin:0; flex:1;" />
           <input type="text" id="ts-new-note" placeholder="ملاحظة (مثال: دفعة أولى)" style="margin:0; flex:1;" />
         </div>
-        <button class="btn btn-success btn-sm" style="width:100%;" onclick="addFlexibleInstallment()">✅ تثبيت الدفعة وحساب المتبقي</button>
+        <button class="btn btn-burgundy btn-sm" style="width:100%;" onclick="addFlexibleInstallment()">✅ تثبيت الدفعة وحساب المتبقي</button>
       </div>
 
-      <div style="font-size:12px; font-weight:800; color:var(--primary); margin-bottom:6px;">سجل الدفعات المسددة:</div>
+      <div style="font-size:12px; font-weight:800; color:var(--navy); margin-bottom:6px;">سجل الدفعات المسددة:</div>
       <div id="tasmee-installments-list" style="max-height:190px; overflow-y:auto;"></div>
     </div>
 
@@ -603,9 +616,9 @@
 <!-- نافذة إضافة / تعديل / حذف دورة -->
 <div id="modal-course" class="modal-bg hidden">
   <div class="modal-box">
-    <div class="card-title">
-      <span id="c-modal-title">تعديل الدورة ومواعيدها</span>
-      <button class="btn btn-sm" style="background:#eee;" onclick="closeModal('modal-course')">✕</button>
+    <div class="modal-header-arch">
+      <span id="c-modal-title">❖ تعديل الدورة ومواعيدها</span>
+      <button class="modal-close-btn" onclick="closeModal('modal-course')">✕</button>
     </div>
     <input type="hidden" id="c-id" />
     <label>اسم الدورة *</label>
@@ -626,7 +639,7 @@
     <input type="text" id="c-time" placeholder="4:00 عصراً" />
     <label>رابط مجموعة / مجتمع الواتساب للدورة (اختياري)</label>
     <input type="url" id="c-wa-link" placeholder="https://chat.whatsapp.com/..." dir="ltr" />
-    <button class="btn btn-primary" onclick="saveCourse()">حفظ بيانات الدورة</button>
+    <button class="btn btn-burgundy" onclick="saveCourse()">حفظ بيانات الدورة</button>
     <button id="btn-delete-course" class="btn btn-danger hidden" style="margin-top:8px;" onclick="deleteCourse()">🗑️ حذف الدورة بالكامل مع طلابها</button>
   </div>
 </div>
@@ -634,9 +647,9 @@
 <!-- نافذة إرسال رسالة جماعية لطلاب الدورة -->
 <div id="modal-broadcast" class="modal-bg hidden">
   <div class="modal-box">
-    <div class="card-title">
-      <span id="bc-modal-title">📢 إرسال رسالة جماعية لطلاب الدورة</span>
-      <button class="btn btn-sm" style="background:#eee;" onclick="closeModal('modal-broadcast')">✕</button>
+    <div class="modal-header-arch">
+      <span id="bc-modal-title">📢 إرسال رسالة جماعية</span>
+      <button class="modal-close-btn" onclick="closeModal('modal-broadcast')">✕</button>
     </div>
     <label>الفئة المستهدفة</label>
     <select id="bc-target" onchange="renderBroadcastList()">
@@ -652,12 +665,12 @@
   </div>
 </div>
 
-<!-- نافذة بطاقة الشكر والتقدير الملكية (مذكّر / مؤنّث) -->
+<!-- نافذة بطاقة الشكر والتقدير الملكية -->
 <div id="modal-cert" class="modal-bg hidden">
   <div class="modal-box" style="text-align:center;">
-    <div class="card-title">
+    <div class="modal-header-arch">
       <span>🏆 بطاقة شكر وتقدير ملكية</span>
-      <button class="btn btn-sm" style="background:#eee;" onclick="closeModal('modal-cert')">✕</button>
+      <button class="modal-close-btn" onclick="closeModal('modal-cert')">✕</button>
     </div>
     <div class="gender-toggle">
       <button type="button" id="btn-gender-male" class="gender-btn active-male" onclick="setCertGender('male')">👦 طالب (مذكّر)</button>
@@ -665,7 +678,7 @@
     </div>
     <label style="text-align:right;">عبارة التقدير (قابلة للتعديل)</label>
     <input type="text" id="cert-reason" oninput="drawCertificateCanvas()" value="لتفوّقه العلمي واجتهاده المتميّز في رحاب اللغة العربية" />
-    <canvas id="cert-canvas" width="1080" height="760" style="width:100%; border-radius:12px; border:2px solid var(--gold); margin-bottom:12px; box-shadow:0 6px 18px rgba(107,20,38,0.2);"></canvas>
+    <canvas id="cert-canvas" width="1080" height="760" style="width:100%; border-radius:12px; border:2.5px solid var(--gold); margin-bottom:12px; box-shadow:0 8px 22px rgba(13,31,60,0.25);"></canvas>
     <div style="display:flex; gap:8px;">
       <button class="btn btn-burgundy" style="flex:1;" onclick="downloadCertificate()">⬇️ حفظ البطاقة كصورة</button>
       <button class="btn btn-success" style="flex:1;" onclick="shareCertificateWA()">📲 إرسال عبر واتساب</button>
@@ -675,6 +688,13 @@
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbxn7vCd-HaK8cK_xv45pXwsG88GeJDoiKsMRGbfG5UsUtv0RRHDjAxdWBJkurEv5RG8NA/exec";
+  const DEFAULT_LOGO_FILE = "logo.png";
+
+  // صورة الشعار المحمّلة في الذاكرة لرسمها داخل الكانفاس (الشهادات والبرنامج الأسبوعي)
+  const brandLogoImg = new Image();
+  let isBrandLogoLoaded = false;
+  brandLogoImg.onload = function() { isBrandLogoLoaded = true; };
+  brandLogoImg.src = DEFAULT_LOGO_FILE;
 
   const MONTHS = [
     { id: "1", name: "كانون الثاني (1)", days: 31 }, { id: "2", name: "شباط (2)", days: 29 },
@@ -707,17 +727,20 @@
     bcSentIds: new Set()
   };
 
-  // --- تهيئة PWA Manifest الديناميكي ---
+  // --- تهيئة PWA Manifest الديناميكي بالشعار المخصص ---
   (function setupDynamicPWA() {
-    const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230c3b47'/%3E%3Crect x='24' y='24' width='464' height='464' rx='90' fill='none' stroke='%23c59b27' stroke-width='14'/%3E%3Ctext x='256' y='315' font-size='240' font-family='serif' font-weight='bold' fill='%23fde68a' text-anchor='middle'%3E%D8%B6%3C/text%3E%3C/svg%3E";
+    const absLogoUrl = new URL(DEFAULT_LOGO_FILE, window.location.href).href;
     const manifest = {
-      name: "مدرس اللغة العربية إحسان قسّام",
+      name: "مدرّس اللغة العربية إحسان قسّام",
       short_name: "إحسان قسّام",
       start_url: window.location.href.split("?")[0],
       display: "standalone",
-      background_color: "#0c3b47",
-      theme_color: "#0c3b47",
-      icons: [{ src: iconSvg, sizes: "512x512", type: "image/svg+xml" }]
+      background_color: "#0d1f3c",
+      theme_color: "#0d1f3c",
+      icons: [
+        { src: absLogoUrl, sizes: "192x192", type: "image/png" },
+        { src: absLogoUrl, sizes: "512x512", type: "image/png" }
+      ]
     };
     const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
     const link = document.createElement("link");
@@ -780,10 +803,6 @@
     return getCourseBillingType(courseObj) === "session";
   }
 
-  function isInstallmentCourse(courseObj) {
-    return getCourseBillingType(courseObj) === "installments";
-  }
-
   function parseStudentMeta(st) {
     let parentPhone = st.parentPhone || "";
     let branch = st.branch || "";
@@ -842,7 +861,21 @@
     return res.trim();
   }
 
+  // تطبيق الشعار المخطوط في كل الواجهات فور التحميل
+  function updateAvatars() {
+    const activeSrc = state.photo || DEFAULT_LOGO_FILE;
+    if (state.photo) {
+      brandLogoImg.src = state.photo;
+    }
+    ["header-avatar", "login-avatar", "reg-avatar", "stmt-avatar"].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = `<img src="${activeSrc}" alt="إحسان قسّام" onerror="this.parentElement.innerHTML='<span class=\\'amiri\\'>إحسان</span>'" style="width:100%;height:100%;object-fit:cover;transform:scale(1.18);">`;
+    });
+  }
+
   window.onload = async function() {
+    updateAvatars();
     const params = new URLSearchParams(window.location.search);
     const mode = params.get("mode");
     const token = params.get("token");
@@ -962,18 +995,6 @@
     }
   }
 
-  function updateAvatars() {
-    ["header-avatar", "login-avatar", "reg-avatar"].forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      if (state.photo) {
-        el.innerHTML = `<img src="${state.photo}" style="width:100%;height:100%;object-fit:cover;">`;
-      } else {
-        el.innerText = "ض";
-      }
-    });
-  }
-
   function switchTab(tab) {
     cancelBulkMode();
     ["courses", "students", "requests", "settings"].forEach(t => {
@@ -1007,7 +1028,6 @@
     document.getElementById("req-badge").innerText = pendingCount > 0 ? `(${pendingCount})` : "";
   }
 
-  // حساب الحالة المالية للطالب حسب نوع الدورة (شهري / جلسات خاص / دفعات مرنة للتسميع)
   function getStudentMonthStatus(st, monthId) {
     const cObj = state.courses.find(c => c.name === st.course);
     const bType = getCourseBillingType(cObj);
@@ -1040,7 +1060,6 @@
       };
     }
 
-    // شهري ثابت
     const payEntry = st.payments && st.payments[monthId];
     return {
       billingType: "monthly",
@@ -1055,7 +1074,6 @@
     };
   }
 
-  // --- بناء بطاقة الطالب الموحدة ---
   function buildStudentCardHTML(st, monthFilter, showCourseName = true) {
     const mStat = getStudentMonthStatus(st, monthFilter);
     let nameClass = "name-unpaid";
@@ -1097,7 +1115,7 @@
       : "";
 
     const parentLine = st.parentPhone
-      ? `<div class="student-meta">👨‍👩‍👦 ولي الأمر: <b>${st.parentPhone}</b> — <a href="tel:${st.parentPhone}" style="color:var(--primary);text-decoration:none;font-weight:700;">اتصال</a> | <a href="sms:${st.parentPhone}" style="color:var(--primary);text-decoration:none;font-weight:700;">رسالة نصية</a> | <a href="javascript:void(0)" onclick="chatParentWA('${st.id}')" style="color:#15803d;text-decoration:none;font-weight:700;">واتساب</a></div>`
+      ? `<div class="student-meta">👨‍👩‍👦 ولي الأمر: <b>${st.parentPhone}</b> — <a href="tel:${st.parentPhone}" style="color:var(--navy);text-decoration:none;font-weight:700;">اتصال</a> | <a href="sms:${st.parentPhone}" style="color:var(--navy);text-decoration:none;font-weight:700;">رسالة نصية</a> | <a href="javascript:void(0)" onclick="chatParentWA('${st.id}')" style="color:#15803d;text-decoration:none;font-weight:700;">واتساب</a></div>`
       : "";
 
     const remindBtn = (mStat.billingType !== "session" && !mStat.isFullPaid)
@@ -1135,14 +1153,14 @@
           <a href="tel:${st.phone}" class="btn btn-outline btn-sm">📞 اتصال</a>
           <a href="sms:${st.phone}" class="btn btn-outline btn-sm">✉️ نصية</a>
           <button class="btn btn-outline btn-sm" onclick="chatStudentWA('${st.id}')">💬 واتساب</button>
-          <button class="btn btn-sm" style="background:#f1f5f9;" onclick="openStudentModal('${st.id}')">✏️ تعديل</button>
+          <button class="btn btn-sm" style="background:#ebe3d3; color:var(--navy);" onclick="openStudentModal('${st.id}')">✏️ تعديل</button>
           <button class="btn btn-sm" style="background:#fee2e2; color:var(--danger);" onclick="deleteSingleStudent('${st.id}')">🗑️ حذف</button>
         </div>
       </div>
     `;
   }
 
-  // --- البرنامج الأسبوعي الشامل ---
+  // --- البرنامج الأسبوعي الشامل (بالكحلي والبرغندي والذهبي والعاجي + شعارك المخطوط) ---
   function normalizeArabicDay(d) {
     return String(d || "").replace(/[أإآ]/g, "ا").trim();
   }
@@ -1233,7 +1251,7 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
-    ctx.strokeStyle = "#102a4c";
+    ctx.strokeStyle = "#0d1f3c";
     ctx.lineWidth = 14;
     ctx.strokeRect(20, 20, w - 40, h - 40);
     ctx.strokeStyle = "#c59b27";
@@ -1241,7 +1259,7 @@
     ctx.strokeRect(36, 36, w - 72, h - 72);
 
     const headGrad = ctx.createLinearGradient(50, 50, w - 50, 195);
-    headGrad.addColorStop(0, "#102a4c");
+    headGrad.addColorStop(0, "#0d1f3c");
     headGrad.addColorStop(1, "#6b1426");
     ctx.fillStyle = headGrad;
     ctx.beginPath();
@@ -1251,18 +1269,29 @@
     ctx.lineWidth = 3;
     ctx.stroke();
 
+    // رسم شعارك المخطوط على يمين الترويسة
+    if (isBrandLogoLoaded) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(w - 135, 126, 52, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(brandLogoImg, w - 195, 66, 120, 120);
+      ctx.restore();
+      ctx.strokeStyle = "#c59b27";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(w - 135, 126, 52, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
     ctx.fillStyle = "#fde68a";
     ctx.font = "bold 24px Cairo, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("✒️ ديوان اللغة العربية — مركز الريادة (جبلة)", w / 2, 102);
+    ctx.fillText("❖ مدرّس اللغة العربية إحسان قسّام ❖", w / 2 - 20, 102);
 
     ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 44px Amiri, serif";
-    ctx.fillText("البرنامج الأسبوعي الشامل للدورات والدروس الخاصة", w / 2, 155);
-
-    ctx.fillStyle = "#e2e8f0";
-    ctx.font = "600 20px Cairo, sans-serif";
-    ctx.fillText("إعداد وإشراف: مدرس اللغة العربية إحسان قسّام", w / 2, 186);
+    ctx.font = "bold 42px Amiri, serif";
+    ctx.fillText("البرنامج الأسبوعي الشامل للدورات والدروس الخاصة", w / 2 - 20, 162);
 
     let startY = 220;
     const rowHeight = 145;
@@ -1308,14 +1337,14 @@
           }
 
           ctx.fillStyle = sl.type === "course" ? "#eef2ff" : "#fef9c3";
-          ctx.strokeStyle = sl.type === "course" ? "#102a4c" : "#c59b27";
+          ctx.strokeStyle = sl.type === "course" ? "#0d1f3c" : "#c59b27";
           ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.roundRect(curX - boxW, curY, boxW, boxH, 10);
           ctx.fill();
           ctx.stroke();
 
-          ctx.fillStyle = sl.type === "course" ? "#102a4c" : "#6b1426";
+          ctx.fillStyle = sl.type === "course" ? "#0d1f3c" : "#6b1426";
           ctx.font = slots.length <= 2 ? "bold 21px Cairo, sans-serif" : "bold 17px Cairo, sans-serif";
           const titleShort = sl.title.length > 26 ? sl.title.substring(0, 26) + "..." : sl.title;
           ctx.fillText(titleShort, curX - 14, curY + (slots.length <= 2 ? 42 : 22));
@@ -1335,7 +1364,7 @@
     ctx.font = "600 18px Cairo, sans-serif";
     ctx.textAlign = "center";
     const todayStr = new Date().toLocaleDateString("ar-SY");
-    ctx.fillText(`تم التوليد تلقائياً من نظام الإدارة الذكي — ${todayStr}`, w / 2, h - 46);
+    ctx.fillText(`مدرّس اللغة العربية إحسان قسّام — ${todayStr}`, w / 2, h - 46);
   }
 
   function downloadMasterSchedule() {
@@ -1360,7 +1389,7 @@
         `• *المبلغ المسدد حتى الآن:* ${formatSYP(mStat.totalAmount)}\n` +
         `• *المبلغ المتبقي:* ${formatSYP(mStat.remainingAmount)}\n\n` +
         `📊 للاطلاع على سجل دفعاتك ومواعيد الدورة، تفضل بزيارة رابطك الخاص:\n${statementLink}\n\n` +
-        `مع تمنياتي لك بالتوفيق والنجاح،\n*مدرس اللغة العربية إحسان قسّام*`;
+        `مع تمنياتي لك بالتوفيق والنجاح،\n*مدرّس اللغة العربية إحسان قسّام*`;
       window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
       return;
     }
@@ -1372,11 +1401,11 @@
       `• *الشهر المستحق:* ${monthName}\n` +
       `• *قيمة القسط:* ${formatSYP(st.fee)}\n\n` +
       `📊 للاطلاع على سجل أقساطك ومواعيد الدورة، تفضل بزيارة رابطك الخاص:\n${statementLink}\n\n` +
-      `مع تمنياتي لك بالتوفيق والنجاح،\n*مدرس اللغة العربية إحسان قسّام*`;
+      `مع تمنياتي لك بالتوفيق والنجاح،\n*مدرّس اللغة العربية إحسان قسّام*`;
     window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
-  // --- بطاقة التقدير والتفوق الملكية (مذكّر / مؤنّث تلقائي + يدوي) ---
+  // --- بطاقة الشكر والتقدير الملكية الفاخرة (بشعارك المخطوط + البرغندي والكحلي والذهبي والعاجي) ---
   function detectFemaleName(fullName) {
     const firstName = String(fullName || "").trim().split(/\s+/)[0] || "";
     if (!firstName) return false;
@@ -1433,44 +1462,61 @@
     const w = canvas.width;
     const h = canvas.height;
 
-    const bgGrad = ctx.createRadialGradient(w / 2, h / 2, 60, w / 2, h / 2, 650);
-    bgGrad.addColorStop(0, "#fffdf9");
-    bgGrad.addColorStop(0.65, "#faf4e6");
-    bgGrad.addColorStop(1, "#efe5d1");
+    // 1. خلفية عاجية فاخرة بتدرج ملكي ناعم
+    const bgGrad = ctx.createRadialGradient(w / 2, h / 2, 60, w / 2, h / 2, 680);
+    bgGrad.addColorStop(0, "#fffef9");
+    bgGrad.addColorStop(0.65, "#faf3e3");
+    bgGrad.addColorStop(1, "#ede1c8");
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
+    // 2. زخارف إسلامية هندسية خفيفة في الخلفية
+    ctx.save();
+    ctx.strokeStyle = "rgba(197, 155, 39, 0.14)";
+    ctx.lineWidth = 1.5;
+    for (let gx = 120; gx < w - 80; gx += 160) {
+      for (let gy = 120; gy < h - 80; gy += 160) {
+        ctx.beginPath();
+        ctx.arc(gx, gy, 42, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeRect(gx - 30, gy - 30, 60, 60);
+      }
+    }
+    ctx.restore();
+
+    // 3. زوايا هندسية ملكية بالبرغندي والكحلي والذهبي
     function drawRoyalCorner(cx, cy, rot) {
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(rot);
 
-      ctx.fillStyle = "#102a4c";
+      ctx.fillStyle = "#0d1f3c";
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.lineTo(190, 0);
-      ctx.lineTo(0, 190);
+      ctx.lineTo(195, 0);
+      ctx.lineTo(0, 195);
       ctx.closePath();
       ctx.fill();
 
       ctx.strokeStyle = "#c59b27";
       ctx.lineWidth = 5;
       ctx.beginPath();
-      ctx.moveTo(190, 0);
-      ctx.lineTo(0, 190);
+      ctx.moveTo(195, 0);
+      ctx.lineTo(0, 195);
       ctx.stroke();
 
       ctx.fillStyle = "#6b1426";
       ctx.beginPath();
       ctx.moveTo(0, 0);
-      ctx.lineTo(130, 0);
-      ctx.lineTo(0, 130);
+      ctx.lineTo(132, 0);
+      ctx.lineTo(0, 132);
       ctx.closePath();
       ctx.fill();
 
+      // نجمة ثمانية ذهبية صغيرة في الزاوية
       ctx.fillStyle = "#fde68a";
       ctx.beginPath();
-      ctx.arc(42, 42, 8, 0, Math.PI * 2);
+      ctx.arc(44, 44, 9, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.restore();
@@ -1481,7 +1527,8 @@
     drawRoyalCorner(w - 24, h - 24, Math.PI);
     drawRoyalCorner(24, h - 24, -Math.PI / 2);
 
-    ctx.strokeStyle = "#102a4c";
+    // 4. إطارات ثلاثية بالبرغندي والكحلي والذهبي
+    ctx.strokeStyle = "#0d1f3c";
     ctx.lineWidth = 10;
     ctx.strokeRect(24, 24, w - 48, h - 48);
 
@@ -1493,91 +1540,118 @@
     ctx.lineWidth = 1.5;
     ctx.strokeRect(50, 50, w - 100, h - 100);
 
-    ctx.fillStyle = "rgba(197, 155, 39, 0.09)";
-    ctx.font = "bold 340px Amiri, serif";
+    // 5. علامة مائية شفافة لشعارك المخطوط في المنتصف (بدلاً من حرف الضاد)
+    if (isBrandLogoLoaded) {
+      ctx.save();
+      ctx.globalAlpha = 0.08;
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2 + 25, 195, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(brandLogoImg, w / 2 - 230, h / 2 - 190, 460, 430);
+      ctx.restore();
+    }
+
+    // 6. ميدالية شعارك المخطوط المذهّبة في أعلى البطاقة
+    if (isBrandLogoLoaded) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(w / 2, 112, 54, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(brandLogoImg, w / 2 - 64, 48, 128, 128);
+      ctx.restore();
+
+      ctx.strokeStyle = "#c59b27";
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.arc(w / 2, 112, 54, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#6b1426";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(w / 2, 112, 59, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // 7. عنوان البطاقة الملكي
+    ctx.fillStyle = "#0d1f3c";
+    ctx.font = "bold 56px Amiri, serif";
     ctx.textAlign = "center";
-    ctx.fillText("ض", w / 2, h / 2 + 115);
-
-    const pillW = 480;
-    const pillH = 44;
-    ctx.fillStyle = "#6b1426";
-    ctx.beginPath();
-    ctx.roundRect((w - pillW) / 2, 74, pillW, pillH, 22);
-    ctx.fill();
-    ctx.strokeStyle = "#c59b27";
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-
-    ctx.fillStyle = "#fde68a";
-    ctx.font = "bold 20px Cairo, sans-serif";
-    ctx.fillText("✒️ ديوان اللغة العربية — مركز الريادة (جبلة)", w / 2, 103);
-
-    ctx.fillStyle = "#102a4c";
-    ctx.font = "bold 62px Amiri, serif";
-    ctx.fillText("بطاقة شكر وتقدير", w / 2, 185);
+    ctx.fillText("بطاقة شكر وتقدير", w / 2, 222);
 
     ctx.strokeStyle = "#c59b27";
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(280, 210);
-    ctx.lineTo(w - 280, 210);
+    ctx.moveTo(290, 242);
+    ctx.lineTo(w - 290, 242);
     ctx.stroke();
 
     ctx.fillStyle = "#6b1426";
     ctx.font = "bold 20px serif";
-    ctx.fillText("❖", w / 2, 217);
+    ctx.fillText("❖", w / 2, 249);
 
+    // 8. نص التقديم باسمك فقط
     ctx.fillStyle = "#334155";
-    ctx.font = "bold 25px Cairo, sans-serif";
-    ctx.fillText("يتقدّم مدرّس اللغة العربية إحسان قسّام بخالص التقدير والثناء إلى:", w / 2, 268);
+    ctx.font = "bold 24px Cairo, sans-serif";
+    ctx.fillText("يتقدّم مدرّس اللغة العربية إحسان قسّام بخالص التقدير والثناء إلى:", w / 2, 294);
 
+    // 9. لقب "طالبي المتميّز" أو "طالبتي المتميّزة" بالبرغندي
     ctx.fillStyle = "#6b1426";
-    ctx.font = "bold 36px Amiri, serif";
-    ctx.fillText(isFemale ? "« طالبتي المتميّزة »" : "« طالبي المتميّز »", w / 2, 325);
+    ctx.font = "bold 35px Amiri, serif";
+    ctx.fillText(isFemale ? "« طالبتي المتميّزة »" : "« طالبي المتميّز »", w / 2, 348);
 
-    const nameBoxW = 720;
+    // 10. شريط عاجي مؤطر بالذهبي والبرغندي لاسم الطالب/الطالبة
+    const nameBoxW = 730;
     const nameBoxH = 82;
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
-    ctx.roundRect((w - nameBoxW) / 2, 348, nameBoxW, nameBoxH, 16);
+    ctx.roundRect((w - nameBoxW) / 2, 368, nameBoxW, nameBoxH, 16);
     ctx.fill();
     ctx.strokeStyle = "#c59b27";
     ctx.lineWidth = 3;
     ctx.stroke();
 
-    ctx.fillStyle = "#102a4c";
-    ctx.font = "bold 52px Amiri, serif";
-    ctx.fillText(st.name, w / 2, 405);
+    // زخرفة جانبية صغيرة داخل شريط الاسم
+    ctx.fillStyle = "#6b1426";
+    ctx.font = "bold 22px serif";
+    ctx.fillText("❖", (w - nameBoxW) / 2 + 28, 416);
+    ctx.fillText("❖", (w + nameBoxW) / 2 - 28, 416);
 
+    ctx.fillStyle = "#0d1f3c";
+    ctx.font = "bold 50px Amiri, serif";
+    ctx.fillText(st.name, w / 2, 424);
+
+    // 11. عبارة التكريم والدورة بصيغة المذكر أو المؤنث
     const defaultReason = isFemale
       ? "لتفوّقها العلمي واجتهادها المتميّز في رحاب اللغة العربية"
       : "لتفوّقه العلمي واجتهاده المتميّز في رحاب اللغة العربية";
     const reason = document.getElementById("cert-reason").value.trim() || defaultReason;
     ctx.fillStyle = "#1e293b";
-    ctx.font = "700 24px Cairo, sans-serif";
-    ctx.fillText(reason, w / 2, 478);
+    ctx.font = "700 23px Cairo, sans-serif";
+    ctx.fillText(reason, w / 2, 495);
 
     const courseLabel = st.branch ? `${st.course} (${st.branch})` : st.course;
     const wishPhrase = isFemale ? "متمنّياً لها دوام التألّق والنجاح" : "متمنّياً له دوام التألّق والنجاح";
     ctx.fillStyle = "#6b1426";
     ctx.font = "700 21px Cairo, sans-serif";
-    ctx.fillText(`دورة: ${courseLabel} — ${wishPhrase}`, w / 2, 522);
+    ctx.fillText(`دورة: ${courseLabel} — ${wishPhrase}`, w / 2, 538);
 
-    ctx.strokeStyle = "rgba(197, 155, 39, 0.5)";
+    // 12. خط ذهبي فاصل ومنطقة التوقيع والتاريخ
+    ctx.strokeStyle = "rgba(197, 155, 39, 0.55)";
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.moveTo(140, 565);
-    ctx.lineTo(w - 140, 565);
+    ctx.moveTo(140, 578);
+    ctx.lineTo(w - 140, 578);
     ctx.stroke();
 
     const today = new Date().toLocaleDateString("ar-SY");
-    ctx.fillStyle = "#102a4c";
+    ctx.fillStyle = "#0d1f3c";
     ctx.font = "bold 26px Amiri, serif";
-    ctx.fillText("مدرّس اللغة العربية: إحسان قسّام", 280, 615);
+    ctx.fillText("مدرّس اللغة العربية: إحسان قسّام", 285, 628);
 
     ctx.fillStyle = "#6b1426";
     ctx.font = "700 20px Cairo, sans-serif";
-    ctx.fillText(`التاريخ: ${today}`, w - 250, 615);
+    ctx.fillText(`التاريخ: ${today}`, w - 250, 628);
   }
 
   function downloadCertificate() {
@@ -1611,6 +1685,8 @@
   function renderCourses() {
     const curMonth = String(new Date().getMonth() + 1);
     const container = document.getElementById("courses-list");
+    const activeLogo = state.photo || DEFAULT_LOGO_FILE;
+
     if (state.courses.length === 0) {
       container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);font-size:13px;">لا توجد دورات حالياً، اضغط على (+ دورة جديدة) لإضافة دورة.</div>`;
       return;
@@ -1630,7 +1706,7 @@
         feeTitle = "سعر الجلسة";
         const totalSessions = cStudents.reduce((acc, s) => acc + getStudentMonthStatus(s, curMonth).sessionCount, 0);
         const totalAmount = cStudents.reduce((acc, s) => acc + getStudentMonthStatus(s, curMonth).totalAmount, 0);
-        bottomStats = `<span>الشهر الحالي (${curMonth}): <b style="color:var(--primary);">${totalSessions} جلسة</b> (${formatSYP(totalAmount)})</span>`;
+        bottomStats = `<span>الشهر الحالي (${curMonth}): <b style="color:var(--navy);">${totalSessions} جلسة</b> (${formatSYP(totalAmount)})</span>`;
       } else if (bType === "installments") {
         feeTitle = "الرسم الكلي";
         const fullCount = cStudents.filter(s => getStudentMonthStatus(s, curMonth).isFullPaid).length;
@@ -1648,22 +1724,23 @@
 
       return `
         <div class="course-card" onclick="openCourseDetail('${c.name}')">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px; flex-wrap:wrap;">
-            <div class="amiri" style="font-weight:700; font-size:19px; color:var(--primary);">📚 ${c.name} ${typeBadge} ${waBadge}</div>
+          <img src="${activeLogo}" class="course-card-watermark" onerror="this.style.display='none'" />
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px; flex-wrap:wrap; position:relative; z-index:2;">
+            <div class="amiri" style="font-weight:700; font-size:19px; color:var(--navy);">📚 ${c.name} ${typeBadge} ${waBadge}</div>
             <div style="display:flex; align-items:center; gap:6px;">
-              <span class="badge" style="background:#f6f4ef; color:var(--text); border:1px solid var(--border);">👥 ${cStudents.length} طالب</span>
-              <button class="btn btn-sm" style="background:#f1f5f9; padding:4px 8px;" onclick="event.stopPropagation(); openCourseModal('${c.id}')" title="تعديل أو حذف الدورة">⚙️</button>
+              <span class="badge" style="background:var(--ivory); color:var(--navy); border:1px solid var(--gold);">👥 ${cStudents.length} طالب</span>
+              <button class="btn btn-sm" style="background:#ebe3d3; color:var(--navy); padding:4px 8px;" onclick="event.stopPropagation(); openCourseModal('${c.id}')" title="تعديل أو حذف الدورة">⚙️</button>
             </div>
           </div>
-          <div style="font-size:12px; color:var(--muted); margin-bottom:4px;">
+          <div style="font-size:12px; color:var(--muted); margin-bottom:4px; position:relative; z-index:2;">
             💰 ${feeTitle}: ${formatSYP(c.fee)} | 🗓️ الانطلاق: ${c.startDate || "غير محدد"}
           </div>
-          <div style="font-size:12px; color:var(--text); margin-bottom:8px;">
+          <div style="font-size:12px; color:var(--text); margin-bottom:8px; position:relative; z-index:2;">
             ${scheduleLine}
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px dashed var(--border); font-size:12px; font-weight:700;">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px dashed var(--border); font-size:12px; font-weight:700; position:relative; z-index:2;">
             ${bottomStats}
-            <span style="color:var(--primary);">عرض الطلاب ⬅️</span>
+            <span style="color:var(--burgundy);">عرض الطلاب ⬅️</span>
           </div>
         </div>
       `;
@@ -1689,7 +1766,6 @@
       document.getElementById("cd-meta").innerText = `🗓️ ${c.schedule || "الأيام غير محددة"} | ⏰ ${c.time || "الساعة غير محددة"} | 💰 القسط: ${formatSYP(c.fee)}`;
     }
 
-    // إظهار أو إخفاء قائمة الشهر وزر الدفعة الجزئية حسب نوع الدورة
     const monthSel = document.getElementById("cd-month");
     const partBtn = document.getElementById("cd-filter-partial");
     if (bType === "installments") {
@@ -1766,8 +1842,8 @@
           </div>
           ${allInCourse.map(s => `
             <div class="priv-board-row">
-              <span style="font-weight:700; color:var(--primary);">👤 ${s.name}</span>
-              <span style="color:${s.privSchedule ? '#075985' : '#94a3b8'}; font-weight:700;">
+              <span style="font-weight:700; color:var(--navy);">👤 ${s.name}</span>
+              <span style="color:${s.privSchedule ? '#6b1426' : '#94a3b8'}; font-weight:700;">
                 ${s.privSchedule || "لم تُحدد مواعيد بعد"}
               </span>
             </div>
@@ -1782,11 +1858,11 @@
       document.getElementById("cd-financial-summary").innerHTML = `
         <div class="fin-box">
           <div class="f-lbl">عدد الطلاب</div>
-          <div class="f-val" style="color:var(--primary);">${allInCourse.length} طالب</div>
+          <div class="f-val" style="color:var(--navy);">${allInCourse.length} طالب</div>
         </div>
-        <div class="fin-box" style="background:#e0f2fe; border-color:#bae6fd;">
+        <div class="fin-box" style="background:#eef2ff; border-color:#c7d2fe;">
           <div class="f-lbl">🗓️ جلسات شهر (${monthFilter})</div>
-          <div class="f-val" style="color:#075985;">${totalSessions} جلسة</div>
+          <div class="f-val" style="color:var(--navy);">${totalSessions} جلسة</div>
         </div>
         <div class="fin-box" style="background:#f0fdf4; border-color:#bbf7d0;">
           <div class="f-lbl">💰 الإجمالي المستحق</div>
@@ -1807,7 +1883,7 @@
       document.getElementById("cd-financial-summary").innerHTML = `
         <div class="fin-box">
           <div class="f-lbl">إجمالي رسوم الدورة</div>
-          <div class="f-val" style="color:var(--primary);">${formatSYP(totalExpected)}</div>
+          <div class="f-val" style="color:var(--navy);">${formatSYP(totalExpected)}</div>
         </div>
         <div class="fin-box" style="background:#f0fdf4; border-color:#bbf7d0;">
           <div class="f-lbl">🟢 المحصّل فعلياً</div>
@@ -1830,7 +1906,7 @@
       document.getElementById("cd-financial-summary").innerHTML = `
         <div class="fin-box">
           <div class="f-lbl">إجمالي الشهر (${monthFilter})</div>
-          <div class="f-val" style="color:var(--primary);">${formatSYP(totalExpected)}</div>
+          <div class="f-val" style="color:var(--navy);">${formatSYP(totalExpected)}</div>
         </div>
         <div class="fin-box" style="background:#f0fdf4; border-color:#bbf7d0;">
           <div class="f-lbl">🟢 المحصّل فعلياً</div>
@@ -1902,9 +1978,9 @@
     renderBroadcastList();
 
     const msg = `السلام عليكم طالبي المتميز *${st.name}* 🌹\n` +
-      `*(دورة ${st.course} - مركز الريادة)*\n\n` +
+      `*(دورة ${st.course})*\n\n` +
       `${txt}\n\n` +
-      `*مدرس اللغة العربية إحسان قسّام*`;
+      `*مدرّس اللغة العربية إحسان قسّام*`;
     window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
@@ -2020,7 +2096,7 @@
 
     if (id) {
       const st = state.students.find(s => s.id === id);
-      document.getElementById("st-modal-title").innerText = "تعديل بيانات الطالب";
+      document.getElementById("st-modal-title").innerText = "❖ تعديل بيانات الطالب";
       document.getElementById("st-id").value = st.id;
       document.getElementById("st-name").value = st.name;
       document.getElementById("st-phone").value = st.phone;
@@ -2033,7 +2109,7 @@
       document.getElementById("st-fee").value = st.fee;
       checkPrivateScheduleConflict();
     } else {
-      document.getElementById("st-modal-title").innerText = "إضافة طالب جديد";
+      document.getElementById("st-modal-title").innerText = "❖ إضافة طالب جديد";
       document.getElementById("st-id").value = "";
       document.getElementById("st-name").value = "";
       document.getElementById("st-phone").value = "";
@@ -2171,7 +2247,7 @@
     if (await pushToCloud()) renderAll();
   }
 
-  // --- إدارة الدفعات (شهري / جلسات خاص / دفعات مرنة للتسميع) ---
+  // --- إدارة الدفعات ---
   function openPaymentsModal(studentId) {
     state.activeStudentId = studentId;
     const st = state.students.find(s => s.id === studentId);
@@ -2187,7 +2263,7 @@
     document.getElementById("tasmee-payments-view").classList.add("hidden");
 
     if (bType === "session") {
-      document.getElementById("pay-modal-title").innerText = `جلسات الخاص: ${st.name}`;
+      document.getElementById("pay-modal-title").innerText = `❖ جلسات الخاص: ${st.name}`;
       document.getElementById("pay-modal-sub").innerText = `سعر الجلسة: ${formatSYP(st.fee)} ${st.privSchedule ? `| ⏰ ${st.privSchedule}` : ""}`;
       document.getElementById("private-sessions-view").classList.remove("hidden");
 
@@ -2197,12 +2273,12 @@
       document.getElementById("ps-month-select").value = activeMonth;
       renderPrivateDaysGrid();
     } else if (bType === "installments") {
-      document.getElementById("pay-modal-title").innerText = `دفعات: ${st.name}`;
+      document.getElementById("pay-modal-title").innerText = `❖ دفعات: ${st.name}`;
       document.getElementById("pay-modal-sub").innerText = `دورة: ${st.course} | الرسم الكلي المطلوب: ${formatSYP(st.fee)}`;
       document.getElementById("tasmee-payments-view").classList.remove("hidden");
       renderTasmeeInstallmentsView();
     } else {
-      document.getElementById("pay-modal-title").innerText = `أقساط: ${st.name}`;
+      document.getElementById("pay-modal-title").innerText = `❖ أقساط: ${st.name}`;
       document.getElementById("pay-modal-sub").innerText = `الدورة: ${st.course} ${st.branch ? `(${st.branch})` : ""} | القسط: ${formatSYP(st.fee)}`;
       document.getElementById("standard-payments-view").classList.remove("hidden");
       renderMonthsGrid(st);
@@ -2211,7 +2287,6 @@
     document.getElementById("modal-payments").classList.remove("hidden");
   }
 
-  // --- عرض وإدارة الدفعات المرنة لدورة التسميع ---
   function renderTasmeeInstallmentsView() {
     const st = state.students.find(s => s.id === state.activeStudentId);
     if (!st) return;
@@ -2223,7 +2298,7 @@
     document.getElementById("tasmee-modal-summary").innerHTML = `
       <div class="fin-box">
         <div class="f-lbl">الرسم الكلي</div>
-        <div class="f-val" style="color:var(--primary);">${formatSYP(totalRequired)}</div>
+        <div class="f-val" style="color:var(--navy);">${formatSYP(totalRequired)}</div>
       </div>
       <div class="fin-box" style="background:#f0fdf4; border-color:#bbf7d0;">
         <div class="f-lbl">🟢 المسدد</div>
@@ -2235,7 +2310,6 @@
       </div>
     `;
 
-    // اقتراح نصف المبلغ أو المبلغ المتبقي تلقائياً لتسهيل الإدخال السريع
     const suggested = remaining > 0 ? Math.min(remaining, Math.round(totalRequired / 2) || remaining) : "";
     document.getElementById("ts-new-amount").value = suggested;
     document.getElementById("ts-new-note").value = `دفعة رقم ${mStat.installments.length + 1}`;
@@ -2313,11 +2387,10 @@
       `• *إجمالي المدفوع حتى الآن:* ${formatSYP(totalPaid)}\n` +
       `${statusLine}\n\n` +
       `📊 لمتابعة سجل دفعاتك الدائم ومواعيد الدورة، ادخل عبر رابطك الخاص:\n${statementLink}\n\n` +
-      `*مدرس اللغة العربية إحسان قسّام*`;
+      `*مدرّس اللغة العربية إحسان قسّام*`;
     window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
-  // شبكة أيام الدروس الخاصة (1 - 31)
   function renderPrivateDaysGrid() {
     const st = state.students.find(s => s.id === state.activeStudentId);
     if (!st) return;
@@ -2337,7 +2410,7 @@
     const total = count * Number(st.fee || 0);
     document.getElementById("ps-summary-box").innerHTML = `
       <div>
-        <div style="font-size:12px; color:#166534; font-weight:700;">الجلسات المحضورة: <b>${count} جلسة</b></div>
+        <div style="font-size:12px; color:var(--burgundy); font-weight:700;">الجلسات المحضورة: <b>${count} جلسة</b></div>
         <div style="font-size:11px; color:var(--muted);">الأيام: ${count > 0 ? Array.from(attendedDays).sort((a,b)=>a-b).join(" ، ") : "لا يوجد"}</div>
       </div>
       <div style="text-align:left;">
@@ -2400,7 +2473,7 @@
       `• *سعر الجلسة:* ${formatSYP(st.fee)}\n` +
       `• *المبلغ الإجمالي:* ${formatSYP(mStat.totalAmount)}\n\n` +
       `📊 لمتابعة سجل جلساتك الدائم، ادخل عبر رابطك الخاص:\n${statementLink}\n\n` +
-      `*مدرس اللغة العربية إحسان قسّام*`;
+      `*مدرّس اللغة العربية إحسان قسّام*`;
     window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
@@ -2451,7 +2524,7 @@
       `• *المبلغ:* ${formatSYP(st.fee)}\n` +
       `• *تاريخ الدفع:* ${dateStr}\n\n` +
       `📊 لمتابعة سجل أقساطك الشهرية ومواعيد الدورة، ادخل عبر رابطك الخاص:\n${statementLink}\n\n` +
-      `مع أطيب التمنيات بالتفوق،\n*مدرس اللغة العربية إحسان قسّام*`;
+      `مع أطيب التمنيات بالتفوق،\n*مدرّس اللغة العربية إحسان قسّام*`;
     window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
@@ -2460,7 +2533,7 @@
     const statementLink = `${getBaseAppUrl()}?mode=statement&token=${st.token}`;
     const msg = `مرحباً طالبي المتميز *${st.name}* 🌹\n` +
       `يمكنك الاطلاع على كشفك المالي والأكاديمي ومواعيد (${st.course}) من خلال الرابط الخاص بك:\n${statementLink}\n\n` +
-      `*مدرس اللغة العربية إحسان قسّام*`;
+      `*مدرّس اللغة العربية إحسان قسّام*`;
     window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
@@ -2470,7 +2543,7 @@
     if (!c.waLink) return;
     const msg = `أهلاً بك طالبي المتميز *${st.name}* 🌹\n` +
       `يرجى الانضمام إلى مجموعة الواتساب الرسمية الخاصة بدورة *(${st.course})* لمتابعة التنبيهات وأوراق العمل:\n${c.waLink}\n\n` +
-      `*مدرس اللغة العربية إحسان قسّام*`;
+      `*مدرّس اللغة العربية إحسان قسّام*`;
     window.open(`https://wa.me/${cleanPhone(st.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
@@ -2483,7 +2556,7 @@
   function chatParentWA(id) {
     const st = state.students.find(s => s.id === id);
     if (!st || !st.parentPhone) return;
-    const msg = `السلام عليكم، معك الأستاذ إحسان قسّام مدرس اللغة العربية للطالب ${st.name}...`;
+    const msg = `السلام عليكم، معك الأستاذ إحسان قسّام مدرّس اللغة العربية للطالب ${st.name}...`;
     window.open(`https://wa.me/${cleanPhone(st.parentPhone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
@@ -2508,7 +2581,7 @@
         navigator.clipboard.writeText(inviteLink);
         alert("تم توليد رابط الدعوة ونسخه! أرسله الآن للطالب (صالح للاستخدام مرة واحدة فقط).");
       } else {
-        const msg = `أهلاً بك في دورات *مدرس اللغة العربية إحسان قسّام* (مركز الريادة - جبلة) 🌹\nيرجى تعبئة بياناتك عبر هذا الرابط الخاص (صالح للاستخدام مرة واحدة فقط) لتثبيت تسجيلك المبدئي:\n${inviteLink}`;
+        const msg = `أهلاً بك في دورات *مدرّس اللغة العربية إحسان قسّام* 🌹\nيرجى تعبئة بياناتك عبر هذا الرابط الخاص (صالح للاستخدام مرة واحدة فقط) لتثبيت تسجيلك المبدئي:\n${inviteLink}`;
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
       }
     } catch (e) {
@@ -2586,12 +2659,12 @@
     const groupPart = c.waLink ? `\n\n💬 *رابط مجموعة الواتساب الخاصة بالدورة:*\n${c.waLink}` : "";
 
     const msg = `السلام عليكم طالبي المتميز *${r.name}* 🌹\n` +
-      `نرحب بك في دورة *(${r.course})* في مركز الريادة - جبلة، ونعلمك بمواعيد الدورة المعتمدة:\n` +
+      `نرحب بك في دورة *(${r.course})*، ونعلمك بمواعيد الدورة المعتمدة:\n` +
       `• *تاريخ الانطلاق:* ${c.startDate || "سيحدد قريباً"}\n` +
       `• *أيام الدوام:* ${c.schedule || "ستحدد قريباً"}\n` +
       `• *الساعة:* ${c.time || "ستحدد قريباً"}` +
       groupPart + `\n\n` +
-      `نرجو تأكيد الحضور، مع تمنياتي لك بالتوفيق،\n*مدرس اللغة العربية إحسان قسّام*`;
+      `نرجو تأكيد الحضور، مع تمنياتي لك بالتوفيق،\n*مدرّس اللغة العربية إحسان قسّام*`;
     window.open(`https://wa.me/${cleanPhone(r.phone)}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
@@ -2617,7 +2690,7 @@
     const delBtn = document.getElementById("btn-delete-course");
     if (id) {
       const c = state.courses.find(item => item.id === id);
-      document.getElementById("c-modal-title").innerText = `تعديل دورة: ${c.name}`;
+      document.getElementById("c-modal-title").innerText = `❖ تعديل دورة: ${c.name}`;
       document.getElementById("c-id").value = c.id;
       document.getElementById("c-name").value = c.name;
       document.getElementById("c-billing-type").value = c.billingType || "monthly";
@@ -2629,7 +2702,7 @@
       document.getElementById("c-wa-link").value = c.waLink || "";
       delBtn.classList.remove("hidden");
     } else {
-      document.getElementById("c-modal-title").innerText = "إضافة دورة جديدة";
+      document.getElementById("c-modal-title").innerText = "❖ إضافة دورة جديدة";
       document.getElementById("c-id").value = "";
       document.getElementById("c-name").value = "";
       document.getElementById("c-billing-type").value = "monthly";
@@ -2710,13 +2783,13 @@
       const img = new Image();
       img.onload = function() {
         const canvas = document.createElement("canvas");
-        const max = 220;
+        const max = 260;
         const scale = max / Math.max(img.width, img.height);
         canvas.width = img.width * scale;
         canvas.height = img.height * scale;
         canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-        state.tempPhoto = canvas.toDataURL("image/jpeg", 0.75);
-        alert("تم تجهيز الصورة، اضغط الآن على زر (حفظ الإعدادات والصورة في السحابة).");
+        state.tempPhoto = canvas.toDataURL("image/jpeg", 0.8);
+        alert("تم تجهيز الصورة، اضغط الآن على زر (حفظ الإعدادات في السحابة).");
       };
       img.src = ev.target.result;
     };
@@ -2727,13 +2800,13 @@
     const newPass = document.getElementById("new-password").value.trim();
     if (await pushToCloud(newPass)) {
       document.getElementById("new-password").value = "";
-      alert("تم حفظ الإعدادات والصورة في السحابة بنجاح!");
+      alert("تم حفظ الإعدادات في السحابة بنجاح!");
     }
   }
 
   function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
-  // --- واجهة الطالب (التسجيل الذاتي + كشف الحساب المالي بجميع الأنظمة) ---
+  // --- واجهة الطالب ---
   let publicCoursesCache = [];
   async function initOneTimeRegisterPage(inviteCode) {
     const body = document.getElementById("reg-form-body");
@@ -2769,8 +2842,8 @@
             <option value="أدبي">أدبي</option>
           </select>
         </div>
-        <div id="reg-course-info" style="font-size:12px; color:var(--primary); margin-bottom:12px; background:#f0f9ff; padding:8px; border-radius:8px;" class="hidden"></div>
-        <button class="btn btn-success" onclick="submitRegistration()">إرسال طلب التسجيل</button>
+        <div id="reg-course-info" style="font-size:12px; color:var(--navy); margin-bottom:12px; background:var(--ivory); padding:8px; border-radius:8px; border:1px solid var(--border);" class="hidden"></div>
+        <button class="btn btn-burgundy" onclick="submitRegistration()">إرسال طلب التسجيل</button>
       `;
 
       const sel = document.getElementById("reg-course");
@@ -2862,15 +2935,15 @@
           : `<div style="text-align:center; color:var(--muted); font-size:12px; padding:12px; border:1px dashed var(--border); border-radius:10px;">لا توجد دفعات مسجلة حتى الآن.</div>`;
 
         box.innerHTML = `
-          <div style="background:#faf8f5; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px; font-size:13px;">
+          <div style="background:var(--ivory); padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px; font-size:13px;">
             <div>👤 <b>الطالب:</b> ${data.name}</div>
             <div style="margin-top:4px;">📚 <b>الدورة:</b> ${data.course}</div>
-            <div style="margin-top:4px; color:var(--primary);">🗓️ <b>المواعيد:</b> ${cInfo.schedule || "غير محدد"} | ⏰ ${cInfo.time || "غير محدد"}</div>
+            <div style="margin-top:4px; color:var(--navy);">🗓️ <b>المواعيد:</b> ${cInfo.schedule || "غير محدد"} | ⏰ ${cInfo.time || "غير محدد"}</div>
           </div>
           <div class="fin-grid">
             <div class="fin-box">
               <div class="f-lbl">الرسم الكلي</div>
-              <div class="f-val" style="color:var(--primary);">${formatSYP(totalRequired)}</div>
+              <div class="f-val" style="color:var(--navy);">${formatSYP(totalRequired)}</div>
             </div>
             <div class="fin-box" style="background:#f0fdf4; border-color:#bbf7d0;">
               <div class="f-lbl">🟢 المسدد</div>
@@ -2912,10 +2985,10 @@
       }).join("");
 
       box.innerHTML = `
-        <div style="background:#faf8f5; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px; font-size:13px;">
+        <div style="background:var(--ivory); padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px; font-size:13px;">
           <div>👤 <b>الطالب:</b> ${data.name}</div>
           <div style="margin-top:4px;">📚 <b>الدورة:</b> ${data.course} | 💰 <b>${isPriv ? "سعر الجلسة" : "القسط الشهري"}:</b> ${formatSYP(data.fee)}</div>
-          <div style="margin-top:4px; color:var(--primary);">🗓️ <b>المواعيد:</b> ${cInfo.schedule || "غير محدد"} | ⏰ ${cInfo.time || "غير محدد"}</div>
+          <div style="margin-top:4px; color:var(--navy);">🗓️ <b>المواعيد:</b> ${cInfo.schedule || "غير محدد"} | ⏰ ${cInfo.time || "غير محدد"}</div>
         </div>
         <div style="font-weight:800; font-size:14px; margin-bottom:8px;">${isPriv ? "سجل الجلسات الشهرية:" : "سجل الأقساط الشهرية:"}</div>
         <div class="months-grid">${monthsHtml}</div>
